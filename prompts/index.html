@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ALVVO Prompts — the prompts behind the films</title>
+<meta name="description" content="The exact prompts behind ALVVO's films and sites, each one shown next to what it makes. Paste into Claude Code and build your own.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#06060A">
+<link rel="icon" href="/favicon-blob.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400&family=Michroma&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --midnight:#06060A; --bone:#F5E9D8; --halo:#FFB36A;
+  --muted:rgba(245,233,216,.66); --faint:rgba(245,233,216,.4); --line:rgba(245,233,216,.12);
+  --chrome:linear-gradient(172deg,#ffffff 0%,#f5e9d8 14%,#9da3ab 34%,#f5e9d8 46%,#8fd3ff 58%,#7a5cff 72%,#ffb36a 86%,#f5e9d8 100%);
+  --glass:linear-gradient(160deg,rgba(60,64,80,.42),rgba(16,17,26,.62));
+  --gut:clamp(16px,3.4vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--midnight);scroll-behavior:smooth}
+body{color:var(--bone);font-family:Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.5}
+.ar{font-family:Tajawal,Geist,sans-serif;direction:rtl}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--halo);outline-offset:3px}
+#ink{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+
+.chrome{color:transparent;-webkit-background-clip:text;background-clip:text;
+  background-image:linear-gradient(100deg,transparent 38%,rgba(255,255,255,.95) 50%,transparent 62%),var(--chrome);
+  background-size:300% 100%,100% 100%;background-position:100% 0,0 0;animation:sheen 9s ease-in-out infinite}
+@keyframes sheen{0%,66%{background-position:100% 0,0 0}100%{background-position:0% 0,0 0}}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--gut)}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);
+  border:1px solid rgba(245,233,216,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 34px rgba(0,0,0,.45)}
+.rim{position:relative}
+.rim::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:var(--chrome);opacity:.65;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+
+/* header */
+header{display:flex;align-items:center;justify-content:space-between;padding:clamp(12px,2.2vh,22px) 0}
+.lockup{display:flex;align-items:center;gap:14px}
+.mark{display:grid;place-items:center;width:clamp(84px,7vw,120px);aspect-ratio:1.04;border-radius:18px}
+.mark img{width:92%;height:auto;display:block;filter:drop-shadow(0 4px 14px rgba(122,92,255,.4))}
+.wm{font-family:Michroma,Geist,sans-serif;font-size:clamp(15px,1.5vw,22px);letter-spacing:.34em;margin-right:-.34em;
+  background:linear-gradient(172deg,#fff 0%,#f5e9d8 30%,#b9bec6 62%,#f5e9d8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wm-ar{display:block;font-family:Tajawal,sans-serif;font-size:15px;color:var(--muted);margin-top:6px}
+.top-cta{font-size:14px;font-weight:500;padding:10px 16px;border-radius:12px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:0 24px;border-radius:13px;font-size:15.5px;font-weight:600;
+  color:var(--midnight);background:linear-gradient(172deg,#fff,#f5e9d8 40%,#c4c8cf 70%,#f5e9d8);transition:transform .25s,filter .25s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.btn .ar{font-weight:500;color:rgba(6,6,10,.66)}
+.ghost{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:0 22px;border-radius:13px;font-size:15px;font-weight:500}
+.ghost .ar{color:var(--muted)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(18px,5vh,64px) 0 clamp(40px,8vh,96px)}
+.kick{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.kick i{width:28px;height:1px;background:var(--chrome)}
+h1{font-weight:500;font-size:clamp(40px,6.4vw,82px);line-height:1.02;letter-spacing:-.04em;margin:18px 0 10px}
+.h1-ar{font-family:Tajawal,sans-serif;direction:rtl;text-align:left;font-size:clamp(26px,3.4vw,42px);line-height:1.3;color:rgba(245,233,216,.92)}
+.lede{max-width:540px;margin-top:18px;color:var(--muted);font-size:clamp(16px,1.25vw,18px)}
+.lede-ar{max-width:540px;margin-top:8px;color:rgba(245,233,216,.72);font-size:17px;text-align:left}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:24px;font-size:13.5px;color:var(--faint)}
+.facts b{color:var(--bone);font-weight:500}
+
+/* a phone made of chrome */
+.phone{position:relative;width:min(340px,78vw);aspect-ratio:9/16;margin:0 auto;border-radius:34px;padding:7px;background:var(--chrome);
+  box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(122,92,255,.18)}
+.phone video,.phone img{width:100%;height:100%;object-fit:cover;border-radius:28px;display:block;background:#000}
+.phone .tag{position:absolute;left:18px;bottom:18px;font-size:12px;letter-spacing:.08em;padding:7px 11px;border-radius:10px;color:var(--bone)}
+
+section{padding:clamp(48px,9vh,110px) 0 0}
+h2{font-weight:500;font-size:clamp(28px,3.6vw,46px);letter-spacing:-.03em;line-height:1.08}
+.h2-ar{font-family:Tajawal,sans-serif;direction:rtl;text-align:left;font-size:clamp(20px,2vw,26px);color:rgba(245,233,216,.86);margin-top:6px}
+.sub{color:var(--muted);max-width:620px;margin-top:12px}
+
+/* the free prompt */
+.free{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(18px,3vw,36px);margin-top:30px;border-radius:24px;padding:clamp(14px,2.4vw,26px)}
+.free .phone{width:100%;border-radius:22px;padding:5px}
+.free .phone video{border-radius:18px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
+.pill{font-size:12.5px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.free h3{font-size:clamp(22px,2.2vw,28px);font-weight:500;letter-spacing:-.02em}
+.free h3 .ar{display:block;font-size:.8em;color:var(--muted);text-align:left;margin-top:2px}
+.prompt{position:relative;margin-top:14px;border-radius:16px;background:rgba(6,6,10,.72);border:1px solid var(--line);
+  font:400 13.5px/1.65 "Geist Mono",ui-monospace,monospace;color:rgba(245,233,216,.9);padding:18px 18px 64px;white-space:pre-wrap;max-height:360px;overflow:auto}
+.copy{position:absolute;right:12px;bottom:12px;min-height:40px;padding:0 16px;font:600 13.5px/1 Geist,sans-serif;border-radius:10px}
+.tweak{margin-top:12px;font-size:14px;color:var(--muted)}
+.tweak b{color:var(--bone);font-weight:500}
+
+/* inside the pack */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);margin-top:30px}
+.card{border-radius:22px;padding:8px;text-align:left;display:flex;flex-direction:column;transition:transform .3s}
+.card:hover{transform:translateY(-3px)}
+.card .shot{position:relative;aspect-ratio:9/12;border-radius:16px;overflow:hidden;background:#000}
+.card .shot video,.card .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .n{position:absolute;top:10px;left:10px;font:400 11px/1 "Geist Mono",monospace;letter-spacing:.1em;padding:6px 8px;border-radius:8px;color:var(--bone)}
+.card .body{padding:12px 8px 8px}
+.card h3{font-size:17px;font-weight:500;letter-spacing:-.01em}
+.card h3 .ar{display:block;font-size:15px;color:var(--muted);text-align:left;margin-top:2px;font-weight:400}
+.card p{font-size:13.5px;color:var(--muted);margin-top:8px}
+.card .tool{font-size:12px;color:var(--faint);margin-top:10px;letter-spacing:.04em}
+
+/* locked prompt sheet */
+dialog{margin:auto;border:0;padding:0;background:transparent;color:var(--bone);max-width:min(720px,calc(100vw - 32px));width:100%}
+dialog::backdrop{background:rgba(6,6,10,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sheet{border-radius:24px;padding:clamp(18px,3vw,28px)}
+.sheet .x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:12px;font-size:20px;color:var(--muted)}
+.sheet h3{font-size:24px;font-weight:500;padding-right:44px}
+.sheet h3 .ar{display:block;font-size:18px;color:var(--muted);text-align:left;font-weight:400}
+.lock{position:relative;margin-top:16px;border-radius:16px;background:rgba(6,6,10,.72);border:1px solid var(--line);font:400 13.5px/1.65 "Geist Mono",monospace;padding:18px;color:rgba(245,233,216,.9);overflow:hidden;max-height:230px}
+.lock .rest{filter:blur(5px);user-select:none;opacity:.7}
+.lock::after{content:"";position:absolute;inset:auto 0 0 0;height:60%;background:linear-gradient(transparent,rgba(6,6,10,.95))}
+.lock .badge{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:2;font:500 13.5px/1 Geist,sans-serif;padding:11px 16px;border-radius:12px;white-space:nowrap}
+.sheet .acts{margin-top:18px}
+
+/* pricing */
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);margin-top:30px;align-items:stretch}
+.tier{border-radius:24px;padding:clamp(20px,2.4vw,28px);display:flex;flex-direction:column;gap:14px}
+.tier.best{box-shadow:0 0 0 1px rgba(143,211,255,.25),0 20px 60px rgba(122,92,255,.22)}
+.tier .lbl{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}
+.tier h3{font-size:24px;font-weight:500;letter-spacing:-.02em}
+.tier h3 .ar{display:block;font-size:17px;color:var(--muted);text-align:left;font-weight:400}
+.price{font-size:46px;font-weight:500;letter-spacing:-.04em;line-height:1}
+.price small{font-size:14px;letter-spacing:0;color:var(--faint);font-weight:400;margin-left:6px}
+.tier ul{list-style:none;display:grid;gap:9px;font-size:14.5px;color:var(--muted)}
+.tier li{display:flex;gap:10px}
+.tier li::before{content:"";flex:0 0 6px;height:6px;margin-top:8px;border-radius:50%;background:var(--chrome)}
+.tier .btn,.tier .ghost{margin-top:auto;width:100%}
+.note{font-size:13px;color:var(--faint);margin-top:16px}
+
+/* faq */
+.faq{margin-top:26px;display:grid;gap:10px}
+details{border-radius:18px;padding:16px 20px}
+summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--faint)}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:10px;font-size:15px}
+details p.ar{text-align:left}
+
+footer{padding:80px 0 40px;color:var(--faint);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.draft{position:fixed;right:12px;bottom:12px;z-index:20;font:500 12px/1 Geist,sans-serif;letter-spacing:.12em;padding:9px 12px;border-radius:10px;color:var(--bone)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;transition:.3s;z-index:30;padding:13px 18px;border-radius:12px;font-size:14px;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr}
+  .hero .phone{width:min(300px,72vw)}
+  .free{grid-template-columns:1fr}
+  .free .phone{width:min(240px,62vw);margin:0 auto}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tiers{grid-template-columns:1fr}
+}
+@media (max-width:420px){
+  .card .body{padding:10px 4px 4px}
+  .card h3{font-size:15.5px}
+  .card p{display:none}
+  .mark{width:72px}
+}
+@media (prefers-reduced-motion:reduce){.chrome{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="ink" aria-hidden="true"></canvas>
+
+<div class="wrap">
+<header>
+  <a class="lockup" href="/" aria-label="ALVVO home">
+    <span class="mark glass"><img src="/blob.webp" alt="" width="240" height="203"></span>
+    <span><span class="wm">ALVVO</span><span class="wm-ar">ألفو</span></span>
+  </a>
+  <a class="top-cta glass" href="#pricing">Get the pack</a>
+</header>
+
+<main>
+<div class="hero">
+  <div>
+    <div class="kick"><i></i>ALVVO PROMPTS · VOL. 1 <span class="ar" lang="ar">البرومبتات</span></div>
+    <h1>The prompts behind <span class="chrome">the films.</span></h1>
+    <p class="h1-ar" lang="ar">البرومبتات اللي ورا الأفلام اللي شفتها.</p>
+    <p class="lede">Every film and site on @alvvo.om was made by talking to Claude, no code typed by hand. These are the prompts, each one shown next to what it makes. Paste, swap in your brand, render.</p>
+    <p class="lede-ar ar" lang="ar">كل فيلم وموقع على حسابنا انبنى بالكلام مع Claude. هذي البرومبتات، وكل وحدة جنبها اللي تسويه.</p>
+    <div class="acts">
+      <a class="btn" href="#pricing">Get the pack <span class="ar" lang="ar">خذ الباقة</span></a>
+      <a class="ghost glass" href="#free">Free prompt <span class="ar" lang="ar">برومبت مجاني</span></a>
+    </div>
+    <div class="facts"><span><b id="count">9</b> prompts</span><span><b>Real</b> output beside each one</span><span><b>One</b> payment, updates free</span></div>
+  </div>
+  <div class="phone" aria-label="Ink film, made with one of the prompts">
+    <video src="media/ink.mp4" poster="media/ink.webp" autoplay muted loop playsinline preload="metadata"></video>
+    <span class="tag glass">Made with prompt 01</span>
+  </div>
+</div>
+
+<section id="free">
+  <h2>Your free prompt.</h2>
+  <p class="h2-ar" lang="ar">البرومبت المجاني، اللي وصلك في الخاص.</p>
+  <p class="sub">Paste it into Claude Code as it is. Change the words and the colours to yours. This is the same prompt the film beside it came from.</p>
+  <div class="free glass rim" id="freeBox"></div>
+</section>
+
+<section id="inside">
+  <h2>Inside the pack.</h2>
+  <p class="h2-ar" lang="ar">شنو داخل الباقة.</p>
+  <p class="sub">Tap any film to see how its prompt starts.</p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="pricing">
+  <h2>Pick your pack.</h2>
+  <p class="h2-ar" lang="ar">اختار باقتك.</p>
+  <div class="tiers">
+    <div class="tier glass rim">
+      <span class="lbl">Prompts</span>
+      <h3>The Prompts<span class="ar" lang="ar">البرومبتات</span></h3>
+      <div class="price">$19<small>one time</small></div>
+      <ul>
+        <li>All <span class="n-all">9</span> prompts, each with its real output</li>
+        <li>Director mode: the two lines that make Claude move like a motion designer</li>
+        <li>One "make it yours" note per prompt</li>
+        <li>Every new prompt we add, free</li>
+      </ul>
+      <a class="btn" href="#" data-buy="basic">Get The Prompts</a>
+    </div>
+    <div class="tier glass rim best">
+      <span class="lbl">Best value</span>
+      <h3>Prompts + Starters<span class="ar" lang="ar">البرومبتات + ملفات البداية</span></h3>
+      <div class="price">$49<small>one time</small></div>
+      <ul>
+        <li>Everything in The Prompts</li>
+        <li>A ready starter project per prompt, so you begin from a working file, not a blank page</li>
+        <li>The ink background shader from this page, ready to drop into your site</li>
+        <li>A 10-minute walkthrough: from paste to a finished render</li>
+      </ul>
+      <a class="btn" href="#" data-buy="pro">Get Prompts + Starters</a>
+    </div>
+    <div class="tier glass rim">
+      <span class="lbl">Done for you</span>
+      <h3>ALVVO builds it<span class="ar" lang="ar">ألفو يبنيها لك</span></h3>
+      <div class="price" style="font-size:30px;line-height:1.2">On request</div>
+      <ul>
+        <li>Your film, invite or website, built by the studio</li>
+        <li>Your brand, your words, Arabic and English</li>
+        <li>Revisions until it is right</li>
+      </ul>
+      <a class="ghost glass" id="quote" href="#">Request a quotation <span class="ar" lang="ar">اطلب عرض سعر</span></a>
+    </div>
+  </div>
+  <p class="note">AI tools are separate: you need Claude (Pro or higher) with Claude Code. Some prompts render with Remotion, which is free for individuals.</p>
+</section>
+
+<section id="faq">
+  <h2>Questions.</h2>
+  <div class="faq">
+    <details class="glass"><summary>Do I need to know how to code?</summary><p>No. You paste the prompt and answer Claude's questions in plain words. Each prompt tells Claude to show you a preview before it renders.</p><p class="ar" lang="ar">لا. تلصق البرومبت وترد على Claude بكلامك العادي.</p></details>
+    <details class="glass"><summary>Will I get the exact same film?</summary><p>You get your own version of it, with your words and colours. Results move with the model and your edits, so no two renders are identical.</p></details>
+    <details class="glass"><summary>What do I need?</summary><p>A computer, a Claude plan that includes Claude Code, and about an hour for your first prompt. Everything else is free.</p></details>
+    <details class="glass"><summary>How do I get the pack after paying?</summary><p>Instantly, by email and in your account. Lost it? Sign in with the email you paid with.</p></details>
+    <details class="glass"><summary>Can I use what I make for clients?</summary><p>Yes, anything you build with the prompts is yours. Reselling the prompts themselves is not allowed.</p></details>
+  </div>
+</section>
+</main>
+
+<footer><span>© 2026 ALVVO, Muscat · <span class="ar" lang="ar">مسقط، سلطنة عُمان</span></span><a href="/">alvvoayad.com</a></footer>
+</div>
+
+<dialog id="sheet"><div class="sheet glass rim" id="sheetBody"></div></dialog>
+<div class="draft glass">DRAFT · NOT LIVE</div>
+<div class="toast glass" id="toast"></div>
+
+<script src="cards.js"></script>
+<script>
+const WA='96877056051';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const P=window.PACK||{free:null,cards:[]};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),3200);};
+
+document.querySelectorAll('#count,.n-all').forEach(e=>e.textContent=P.cards.length);
+
+/* the free prompt, shown in full */
+if(P.free){const f=P.free;
+  $('#freeBox').innerHTML=`<div class="phone"><video src="media/${f.media}.mp4" poster="media/${f.media}.webp" autoplay muted loop playsinline preload="metadata"></video></div>
+  <div><h3>${esc(f.title)}<span class="ar" lang="ar">${esc(f.title_ar)}</span></h3>
+  <div class="meta"><span class="pill">${esc(f.tool)}</span><span class="pill">${esc(f.time)}</span></div>
+  <div class="prompt" id="freePrompt">${esc(f.prompt)}<button class="btn copy" id="copyFree">Copy prompt</button></div>
+  <p class="tweak"><b>Make it yours:</b> ${esc(f.tweak)}</p></div>`;
+  $('#copyFree').onclick=async e=>{e.stopPropagation();try{await navigator.clipboard.writeText(f.prompt);toast('Copied. Paste it into Claude Code.');}catch{toast('Select the text and copy it.');}};
+}
+
+/* the grid: real output first, prompt locked */
+const vids=[];
+$('#grid').innerHTML=P.cards.map((c,i)=>`<button class="card glass rim" data-i="${i}">
+  <span class="shot">${c.media?`<video data-src="media/${c.media}.mp4" poster="media/${c.media}.webp" muted loop playsinline preload="none"></video>`:`<img src="media/${c.poster}" alt="">`}
+  <span class="n glass">${String(i+1).padStart(2,'0')}</span></span>
+  <span class="body"><h3>${esc(c.title)}<span class="ar" lang="ar">${esc(c.title_ar)}</span></h3><p>${esc(c.makes)}</p><span class="tool">${esc(c.tool)}</span></span>
+</button>`).join('');
+/* play only what is on screen (phones choke on nine videos at once) */
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{});}else v.pause();}),{threshold:.35});
+document.querySelectorAll('#grid video').forEach(v=>io.observe(v));
+
+document.querySelectorAll('.card').forEach(b=>b.onclick=()=>{const c=P.cards[+b.dataset.i];
+  $('#sheetBody').innerHTML=`<button class="x" aria-label="Close">×</button>
+  <h3>${esc(c.title)}<span class="ar" lang="ar">${esc(c.title_ar)}</span></h3>
+  <div class="meta" style="margin-top:10px"><span class="pill">${esc(c.tool)}</span><span class="pill">${esc(c.time)}</span></div>
+  <p style="color:var(--muted)">${esc(c.makes)}</p>
+  <div class="lock">${esc(c.teaser)} <span class="rest">${esc(c.blur)}</span><span class="badge glass">In the pack</span></div>
+  <div class="acts"><a class="btn" href="#pricing">Get the pack</a></div>`;
+  const d=$('#sheet');d.showModal();
+  d.querySelector('.x').onclick=()=>d.close();
+  d.querySelector('.btn').onclick=()=>d.close();
+});
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')e.target.close();});
+
+/* checkout: wired when the Whop store exists */
+document.querySelectorAll('[data-buy]').forEach(a=>a.onclick=e=>{e.preventDefault();toast('Draft: checkout connects when the Whop store is live.');});
+$('#quote').href=`https://wa.me/${WA}?text=${encodeURIComponent("Hi ALVVO, I saw the prompts pack. I'd like a quotation for a build.\nهلا ألفو، شفت باقة البرومبتات، أبغى عرض سعر.")}`;
+$('#quote').target='_blank';
+/* arriving from the Instagram DM lands on the gift */
+if(new URLSearchParams(location.search).get('from')==='dm'&&!location.hash) setTimeout(()=>$('#free').scrollIntoView({behavior:'smooth'}),700);
+</script>
+<script src="ink.js?v=2"></script>
+</body>
+</html>
