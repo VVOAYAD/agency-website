@@ -28,3 +28,6 @@ yarn-debug.log*
 .turbo
 
 .vercel
+
+.vercel
+.env*

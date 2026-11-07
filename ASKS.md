@@ -27,3 +27,6 @@
 - [x] "for the contratc i feel like i want it like two options payment but dont give too much details like dont show the 100 omr . - make it clicakble that people can request a quotation" — Monthly / Yearly tiles, no price, "Request a quotation"
 - [x] "systems building service did u include this? cz ive 2 people messaged me they want to create systems for their job so thats a big one" — "Custom systems / أنظمة خاصة لشغلك" = service #3 + in the contract inclusions
 - v3.3 (2026-10-25): HE'D SEND IT BACK · cards swap under his thumb · sites not shown, Live Work contradicts cards → both fixed in v3.3b
+
+## 2026-11-07 · portfolio / showroom (his words)
+- [ ] "i wanna set up my portfolio on alvvoayad.com in the best way possible. like i went to ocec exhibition the other day and i struggled moving and showing my products .. i want in my sites to show it all ; like my clients , videos we made etc .. just a way that i can actually show people instead of just speaking and speaking"
