@@ -58,9 +58,11 @@ body.work #ink{opacity:.16}
 #segs i.done::after{transform:none}
 #segs i.on::after{background:var(--halo);transform:scaleX(var(--p,0));transition:transform .2s linear}
 #bar{display:flex;align-items:center;justify-content:space-between;margin-top:10px;pointer-events:auto}
-#chap{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--bone);display:flex;gap:10px;align-items:center;padding:9px 14px;border-radius:999px;background:rgba(6,6,10,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);transition:opacity .3s}
-#chap .ar{letter-spacing:0;font-size:12px}
-#chap.hide{opacity:0}
+#tabs{display:flex;gap:4px;padding:3px;border-radius:999px;background:rgba(6,6,10,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);max-width:calc(100% - 46px);overflow-x:auto;scrollbar-width:none}
+#tabs::-webkit-scrollbar{display:none}
+#tabs button{flex:none;display:grid;justify-items:center;gap:1px;padding:6px 8px;border-radius:999px;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);line-height:1.1;transition:background .2s,color .2s}
+#tabs button .ar{font-size:10.5px;letter-spacing:0;text-transform:none;opacity:.8}
+#tabs button.on{background:rgba(245,233,216,.14);color:var(--bone);box-shadow:inset 0 0 0 1px rgba(245,233,216,.18)}
 #snd{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(6,6,10,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line)}
 #snd svg{width:16px;height:16px;fill:none;stroke:var(--bone);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #snd .x{display:block}#snd .w{display:none}
@@ -74,7 +76,7 @@ body.work #ink{opacity:.16}
 
 /* ── OPENER: the brand lockup top-left, the headline the one big thing ── */
 .op{align-items:end;padding:0 24px calc(118px + var(--sab));text-align:left}
-.op .lock{position:absolute;top:calc(var(--sat) + 68px);left:24px;display:flex;align-items:center;gap:16px}
+.op .lock{position:absolute;top:calc(var(--sat) + 124px);left:24px;display:flex;align-items:center;gap:16px}
 .op .mark{display:grid;place-items:center;width:128px;aspect-ratio:1.04;border-radius:22px;background:rgba(14,14,22,.55);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .op .mark img{width:104px;height:auto;display:block;filter:drop-shadow(0 10px 30px rgba(122,92,255,.35))}
 .op .wm{font-family:Michroma,Geist,sans-serif;font-size:22px;letter-spacing:.55em;line-height:1}
@@ -92,6 +94,42 @@ body.work #ink{opacity:.16}
 .ch .n{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint);margin-bottom:14px}
 .ch h2{font-weight:300;font-size:clamp(84px,27vw,150px);line-height:.95;letter-spacing:-.035em;white-space:nowrap;margin-right:-14vw}
 .ch h2 .ar{display:block;font-weight:400;font-size:.46em;margin-top:12px;letter-spacing:0;color:var(--muted);direction:rtl;text-align:left}
+
+
+/* ── THE SHEET: one screen per service — what it does, how it works, benefits, price — in bounded panels ── */
+.spec{grid-template-rows:auto auto 1fr;align-content:start;padding:calc(var(--sat) + 92px) 14px calc(12px + var(--sab));gap:8px;min-width:0}
+.spec .sh,.spec .st{min-width:0}
+.spec .sh{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:0 4px}
+.spec .n{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+.spec h2{font-weight:300;font-size:clamp(30px,8.6vw,40px);line-height:1;letter-spacing:-.03em}
+.spec h2 .ar{display:inline-block;font-weight:400;font-size:.52em;margin-left:12px;letter-spacing:0;color:var(--muted);vertical-align:middle}
+.spec .ob{width:clamp(64px,19vw,96px);height:auto;flex:none;filter:drop-shadow(0 16px 30px rgba(0,0,0,.6))}
+.spec .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;min-width:0}
+.spec .bx{position:relative;min-width:0;padding:9px 10px 9px 13px;border-radius:14px;background:rgba(8,8,14,.62);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgba(245,233,216,.07)}
+.spec .bx::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:2px;border-radius:2px;background:linear-gradient(var(--ember),transparent);opacity:.85}
+.spec .bx .k{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spec .bx .k .ar{letter-spacing:0;text-transform:none}
+.spec .does{grid-column:1/-1}
+.spec .does p{font-size:13.5px;line-height:1.38;font-weight:300}
+.spec .does p .ar{display:block;margin-top:2px;color:var(--muted);font-size:13px}
+.spec .how{grid-column:1/-1}
+.spec ol,.spec ul{list-style:none;display:grid;gap:4px}
+.spec .how li{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start;font-size:12.5px;line-height:1.3}
+.spec .how li i{font-style:normal;font-size:10px;letter-spacing:.14em;color:var(--halo);padding-top:3px}
+.spec .how li .ar,.spec .ben li .ar{display:block;color:var(--muted);font-size:12px;margin-top:0}
+.spec .ben li{font-size:12px;line-height:1.3;padding-left:11px;position:relative}
+.spec .ben li::before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--halo);box-shadow:0 0 8px var(--halo)}
+.spec .price{display:grid;align-content:start;gap:4px}
+.spec .price b{font-weight:500;font-size:clamp(18px,5.4vw,22px);letter-spacing:-.01em;line-height:1.05;white-space:nowrap}
+.spec .price .omr-t{font-size:.55em;letter-spacing:.08em;vertical-align:middle}
+.spec .price .pa{font-size:13px;color:var(--muted)}
+.spec .price small{font-size:10.5px;line-height:1.3;color:var(--muted);display:block;margin-top:2px}
+.spec .price small .ar{display:block}
+.spec .price .go{margin-top:6px;justify-self:start;font-size:10.5px;letter-spacing:.04em;padding:7px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(245,233,216,.06);white-space:normal;line-height:1.3}
+.spec .ex{margin-top:2px;align-self:end;display:flex;align-items:center;gap:12px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--faint);padding:0 4px}
+.spec .ex .ar{letter-spacing:0;text-transform:none}
+.spec .ex i{width:1px;height:18px;background:linear-gradient(var(--halo),transparent);animation:drip 1.8s var(--e-out) infinite}
+@media(max-height:800px){.spec .ben{display:none}.spec .price{grid-column:1/-1}.spec .price small .ar{display:none}}
 
 /* ── A LIVING SITE: the real page scrolls itself under a midnight rail band ── */
 .site .pg{position:absolute;left:0;right:0;top:var(--railh);bottom:calc(156px + var(--sab));overflow:hidden;background:#000;border-radius:14px}
@@ -176,7 +214,7 @@ body.work #ink{opacity:.16}
 <div id="rail" aria-hidden="true">
   <div id="segs"></div>
   <div id="bar">
-    <div id="chap" class="hide"><span id="chapEn"></span><span id="chapAr" class="ar" lang="ar"></span></div>
+    <nav id="tabs" aria-label="Services"><button data-tab="web">Websites<span class="ar" lang="ar">مواقع</span></button><button data-tab="bots">Booking bots<span class="ar" lang="ar">بوتات</span></button><button data-tab="films">Films<span class="ar" lang="ar">أفلام</span></button><button data-tab="sys">Systems<span class="ar" lang="ar">أنظمة</span></button></nav>
     <button id="snd" aria-label="Sound" title="Sound">
       <svg class="x" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m16 9 5 6M21 9l-5 6"/></svg>
       <svg class="w" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
@@ -198,9 +236,19 @@ body.work #ink{opacity:.16}
 </section>
 
 <!-- WEBSITES -->
-<section class="sl ch" data-ch="Websites" data-ar="مواقع">
-  <div><div class="n">01 — Live · <span class="ar" lang="ar">شغّالة</span></div>
-  <h2 class="chrome">Websites<span class="ar" lang="ar">مواقع</span></h2></div>
+<section class="sl spec" data-ch="Websites" data-ar="مواقع" data-tab="web" id="tab-web">
+  <div class="sh">
+    <div class="st"><div class="n">01 — Service · <span class="ar" lang="ar">خدمة</span></div><h2 class="chrome">Websites<span class="ar" lang="ar">مواقع</span></h2></div>
+    <img class="ob" src="../obj-01.webp" alt="" width="120" height="120" loading="lazy" decoding="async">
+  </div>
+  <div class="grid">
+    <div class="bx does"><div class="k">What it does · <span class="ar" lang="ar">وش يسوي</span></div><p>A premium bilingual site, built around your real photos and words, that turns a visitor into a WhatsApp message.<span class="ar" lang="ar">موقع فاخر بلغتين، مبني على صورك وكلامك الحقيقي، يحوّل الزائر إلى رسالة واتساب.</span></p></div>
+    <div class="bx how"><div class="k">How it works · <span class="ar" lang="ar">كيف يشتغل</span></div><ol><li><i>01</i><span>Tell us your business on WhatsApp.<span class="ar" lang="ar">قول لنا عن شغلك على الواتساب.</span></span></li><li><i>02</i><span>We design and build on your real photos and words.<span class="ar" lang="ar">نصمّم ونبني على صورك وكلامك الحقيقي.</span></span></li><li><i>03</i><span>Live on your domain, hosted and updated by us.<span class="ar" lang="ar">شغّال على دومينك، نستضيفه ونحدّثه لك.</span></span></li></ol></div>
+    <div class="bx ben"><div class="k">Benefits · <span class="ar" lang="ar">وش تستفيد</span></div><ul><li>Arabic and English, one site.<span class="ar" lang="ar">عربي وإنجليزي في موقع واحد.</span></li><li>Every button ends in WhatsApp.<span class="ar" lang="ar">كل زر ينتهي في الواتساب.</span></li><li>You own the domain and the site.<span class="ar" lang="ar">الدومين والموقع ملكك.</span></li></ul></div>
+    <div class="bx price"><div class="k">Price · <span class="ar" lang="ar">السعر</span></div><b class="chrome">from 300 <span class="omr-t">OMR</span></b><span class="pa ar" lang="ar">من ٣٠٠ ريال</span><small>One time. Or inside the 100 OMR/month plan with a WhatsApp bot and updates.<span class="ar" lang="ar">دفعة وحدة. أو ضمن خطة ١٠٠ ريال شهرياً مع بوت واتساب وتحديثات.</span></small>
+      <a class="go" href="https://wa.me/96877056051?text=Hi%20ALVVO%20%E2%80%94%20I%27d%20like%20a%20quotation%20for%20a%20website" target="_blank" rel="noopener">Quote ↗ · <span class="ar" lang="ar">اطلب عرض سعر</span></a></div>
+  </div>
+  <div class="ex">Swipe for the examples · <span class="ar" lang="ar">اسحب تشوف الأمثلة</span><i></i></div>
   <div class="tz"><b></b><b></b></div>
 </section>
 
@@ -237,13 +285,23 @@ body.work #ink{opacity:.16}
 </section>
 
 <!-- BOTS -->
-<section class="sl ch" data-ch="Bots" data-ar="بوتات">
-  <div><div class="n">02 — On WhatsApp · <span class="ar" lang="ar">على الواتساب</span></div>
-  <h2 class="chrome">Bots<span class="ar" lang="ar">بوتات</span></h2></div>
+<section class="sl spec" data-ch="Booking bots" data-ar="بوتات الحجز" data-tab="bots" id="tab-bots">
+  <div class="sh">
+    <div class="st"><div class="n">02 — Service · <span class="ar" lang="ar">خدمة</span></div><h2 class="chrome">Booking bots<span class="ar" lang="ar">بوتات الحجز</span></h2></div>
+    <img class="ob" src="../obj-00.webp" alt="" width="120" height="120" loading="lazy" decoding="async">
+  </div>
+  <div class="grid">
+    <div class="bx does"><div class="k">What it does · <span class="ar" lang="ar">وش يسوي</span></div><p>A WhatsApp assistant on your business number that answers, quotes and books — in your voice, in seconds, day and night.<span class="ar" lang="ar">مساعد واتساب على رقم شغلك يرد ويسعّر ويحجز — بأسلوبك، في ثواني، ليل ونهار.</span></p></div>
+    <div class="bx how"><div class="k">How it works · <span class="ar" lang="ar">كيف يشتغل</span></div><ol><li><i>01</i><span>We learn your prices, dates and rules.<span class="ar" lang="ar">نتعلّم أسعارك ومواعيدك وقوانينك.</span></span></li><li><i>02</i><span>It goes live on your WhatsApp number.<span class="ar" lang="ar">يشتغل على رقم الواتساب حقك.</span></span></li><li><i>03</i><span>Bookings and deposits land in one list; big deals come to you.<span class="ar" lang="ar">الحجوزات والعربون في قائمة وحدة، والكبيرة توصل لك.</span></span></li></ol></div>
+    <div class="bx ben"><div class="k">Benefits · <span class="ar" lang="ar">وش تستفيد</span></div><ul><li>No customer waits for a reply.<span class="ar" lang="ar">ما في عميل ينتظر رد.</span></li><li>Deposits confirmed without you.<span class="ar" lang="ar">العربون يتأكد بدونك.</span></li><li>Every chat logged, nothing lost.<span class="ar" lang="ar">كل محادثة مسجّلة، ما يضيع شي.</span></li></ul></div>
+    <div class="bx price"><div class="k">Price · <span class="ar" lang="ar">السعر</span></div><b class="chrome">100 <span class="omr-t">OMR</span> / month</b><span class="pa ar" lang="ar">١٠٠ ريال شهرياً</span><small>Bot, site or booking system, monthly updates and support — month by month.<span class="ar" lang="ar">بوت وموقع أو نظام حجوزات، تحديثات ودعم شهري — شهر بشهره.</span></small>
+      <a class="go" href="https://wa.me/96877056051?text=Hi%20ALVVO%20%E2%80%94%20I%27d%20like%20a%20quotation%20for%20a%20WhatsApp%20booking%20bot" target="_blank" rel="noopener">Quote ↗ · <span class="ar" lang="ar">اطلب عرض سعر</span></a></div>
+  </div>
+  <div class="ex">Swipe for the examples · <span class="ar" lang="ar">اسحب تشوف الأمثلة</span><i></i></div>
   <div class="tz"><b></b><b></b></div>
 </section>
 
-<section class="sl chat" data-ch="Bots" data-ar="بوتات">
+<section class="sl chat" data-ch="Booking bots" data-ar="بوتات الحجز">
   <div class="hd"><img src="s/omara-avatar.webp" alt="" width="38" height="38"><div><b>شاليه الأمراء</b><span>online</span></div></div>
   <div class="th" id="thread" lang="ar" dir="rtl">
     <div class="bb c">اريد احجز الشاليه</div>
@@ -260,16 +318,26 @@ body.work #ink{opacity:.16}
   <div class="tz"><b></b><b></b></div>
 </section>
 
-<section class="sl film" data-ch="Bots" data-ar="بوتات">
+<section class="sl film" data-ch="Booking bots" data-ar="بوتات الحجز">
   <video playsinline muted loop preload="metadata" data-src="m/bot-ar.mp4" data-t="0"></video>
   <div class="pn"><div class="k"><span>Film · 48s</span></div><div><b>The WhatsApp bot, in one minute</b></div></div>
   <div class="tz"><b></b><b></b></div>
 </section>
 
 <!-- FILMS -->
-<section class="sl ch" data-ch="Films" data-ar="أفلام">
-  <div><div class="n">03 — ALVVO Studio · <span class="ar" lang="ar">استوديو ألفو</span></div>
-  <h2 class="chrome">Films<span class="ar" lang="ar">أفلام</span></h2></div>
+<section class="sl spec" data-ch="Films" data-ar="أفلام" data-tab="films" id="tab-films">
+  <div class="sh">
+    <div class="st"><div class="n">03 — Service · <span class="ar" lang="ar">خدمة</span></div><h2 class="chrome">Films<span class="ar" lang="ar">أفلام</span></h2></div>
+    <img class="ob" src="../obj-06.webp" alt="" width="120" height="120" loading="lazy" decoding="async">
+  </div>
+  <div class="grid">
+    <div class="bx does"><div class="k">What it does · <span class="ar" lang="ar">وش يسوي</span></div><p>Launch films, ads and reels — written, voiced, scored and cut in-house, in your world, not a template.<span class="ar" lang="ar">أفلام إطلاق وإعلانات وريلز — نكتبها ونسجلها ونمنتجها عندنا، في عالمك، مو قالب.</span></p></div>
+    <div class="bx how"><div class="k">How it works · <span class="ar" lang="ar">كيف يشتغل</span></div><ol><li><i>01</i><span>Send the product, the photos and what it must say.<span class="ar" lang="ar">أرسل المنتج والصور ووش لازم يقول.</span></span></li><li><i>02</i><span>We write, voice and cut it; you get a cut to react to.<span class="ar" lang="ar">نكتب ونسجّل ونمنتج، وتوصلك نسخة تعلّق عليها.</span></span></li><li><i>03</i><span>Delivered in every size: reels, stories, wide.<span class="ar" lang="ar">يوصلك بكل المقاسات: ريلز، ستوري، عرضي.</span></span></li></ol></div>
+    <div class="bx ben"><div class="k">Benefits · <span class="ar" lang="ar">وش تستفيد</span></div><ul><li>Your real product, shown big.<span class="ar" lang="ar">منتجك الحقيقي، كبير على الشاشة.</span></li><li>Gulf Arabic voice, not a translation.<span class="ar" lang="ar">صوت خليجي، مو ترجمة.</span></li><li>Ready to post the day it lands.<span class="ar" lang="ar">جاهز للنشر يوم ما يوصل.</span></li></ul></div>
+    <div class="bx price"><div class="k">Price · <span class="ar" lang="ar">السعر</span></div><b class="chrome">from 25 <span class="omr-t">OMR</span></b><span class="pa ar" lang="ar">من ٢٥ ريال</span><small>Per edit. Ad films and launch films are quoted per film.<span class="ar" lang="ar">للمونتاج الواحد. الإعلانات وأفلام الإطلاق بعرض سعر لكل فيلم.</span></small>
+      <a class="go" href="https://wa.me/96877056051?text=Hi%20ALVVO%20%E2%80%94%20I%27d%20like%20a%20quotation%20for%20a%20film" target="_blank" rel="noopener">Quote ↗ · <span class="ar" lang="ar">اطلب عرض سعر</span></a></div>
+  </div>
+  <div class="ex">Swipe for the examples · <span class="ar" lang="ar">اسحب تشوف الأمثلة</span><i></i></div>
   <div class="tz"><b></b><b></b></div>
 </section>
 
@@ -310,9 +378,19 @@ body.work #ink{opacity:.16}
 </section>
 
 <!-- SYSTEMS -->
-<section class="sl ch" data-ch="Systems" data-ar="أنظمة">
-  <div><div class="n">04 — Custom · <span class="ar" lang="ar">خاصة لشغلك</span></div>
-  <h2 class="chrome">Systems<span class="ar" lang="ar">أنظمة</span></h2></div>
+<section class="sl spec" data-ch="Systems" data-ar="أنظمة" data-tab="sys" id="tab-sys">
+  <div class="sh">
+    <div class="st"><div class="n">04 — Service · <span class="ar" lang="ar">خدمة</span></div><h2 class="chrome">Systems<span class="ar" lang="ar">أنظمة</span></h2></div>
+    <img class="ob" src="../obj-02.webp" alt="" width="120" height="120" loading="lazy" decoding="async">
+  </div>
+  <div class="grid">
+    <div class="bx does"><div class="k">What it does · <span class="ar" lang="ar">وش يسوي</span></div><p>A system built around how your team already works — approvals, stock, clients, reports — on one screen.<span class="ar" lang="ar">نظام مبني على طريقة شغل فريقك — موافقات، مخزون، عملاء، تقارير — في شاشة وحدة.</span></p></div>
+    <div class="bx how"><div class="k">How it works · <span class="ar" lang="ar">كيف يشتغل</span></div><ol><li><i>01</i><span>We sit with the people who do the work.<span class="ar" lang="ar">نقعد مع الناس اللي يسوون الشغل.</span></span></li><li><i>02</i><span>We build the flow they already follow.<span class="ar" lang="ar">نبني نفس خطواتهم، بدون زيادات.</span></span></li><li><i>03</i><span>Live in weeks; we run and update it.<span class="ar" lang="ar">يشتغل خلال أسابيع، وإحنا نشغّله ونحدّثه.</span></span></li></ol></div>
+    <div class="bx ben"><div class="k">Benefits · <span class="ar" lang="ar">وش تستفيد</span></div><ul><li>No files lost in WhatsApp groups.<span class="ar" lang="ar">لا ملفات ضايعة في القروبات.</span></li><li>Every approval has a name and a time.<span class="ar" lang="ar">كل موافقة لها اسم ووقت.</span></li><li>Reports that answer the owner.<span class="ar" lang="ar">تقارير تجاوب المالك.</span></li></ul></div>
+    <div class="bx price"><div class="k">Price · <span class="ar" lang="ar">السعر</span></div><b class="chrome">from 1,500 <span class="omr-t">OMR</span></b><span class="pa ar" lang="ar">من ١٬٥٠٠ ريال</span><small>One time, plus yearly care. Scoped after one session with your team.<span class="ar" lang="ar">دفعة وحدة مع عناية سنوية. نحدد النطاق بعد جلسة مع فريقك.</span></small>
+      <a class="go" href="https://wa.me/96877056051?text=Hi%20ALVVO%20%E2%80%94%20I%27d%20like%20a%20quotation%20for%20a%20custom%20system" target="_blank" rel="noopener">Quote ↗ · <span class="ar" lang="ar">اطلب عرض سعر</span></a></div>
+  </div>
+  <div class="ex">Swipe for the examples · <span class="ar" lang="ar">اسحب تشوف الأمثلة</span><i></i></div>
   <div class="tz"><b></b><b></b></div>
 </section>
 
@@ -347,14 +425,16 @@ body.work #ink{opacity:.16}
 <script>
 (()=>{
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const deck=$('#deck'), slides=$$('.sl'), segs=$('#segs'), snd=$('#snd');
+const deck=$('#deck'), slides=$$('.sl'), segs=$('#segs'), snd=$('#snd'), tabEls=$$('#tabs button');
+tabEls.forEach(b=>b.addEventListener('click',()=>{const t=$('#tab-'+b.dataset.tab);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});}));
 let cur=-1, sound=false, holdT=0, raf=0;
 
 /* the rail */
 slides.forEach(()=>segs.appendChild(document.createElement('i')));
 const segEls=[...segs.children];
 function rail(i){segEls.forEach((s,k)=>{s.className=k<i?'done':k===i?'on':'';s.style.setProperty('--p',0);});
-  const s=slides[i];$('#chapEn').textContent=s.dataset.ch||'';$('#chapAr').textContent=s.dataset.ar||'';$('#chap').classList.toggle('hide',!s.dataset.ch);}
+  let t='';for(let k=i;k>=0;k--){if(slides[k].dataset.tab){t=slides[k].dataset.tab;break;}}
+  tabEls.forEach(b=>b.classList.toggle('on',b.dataset.tab===t));}
 
 /* a living site: where the crawl starts, how far the page can go, how long it takes */
 function sizeSite(s){const im=s.querySelector('.pg img');if(!im)return;const fit=()=>{const box=s.querySelector('.pg').clientHeight;
@@ -386,7 +466,7 @@ function tick(){const s=slides[cur];if(!s)return;const v=vid(s);let p=0;
 
 function activate(i){if(i===cur)return;const prev=slides[cur];if(prev){prev.classList.remove('on');pauseV(prev);}
   cur=i;const s=slides[i];s.classList.add('on');rail(i);dwell0=performance.now();
-  document.body.classList.toggle('work',!(s.classList.contains('op')||s.classList.contains('ch')||s.classList.contains('end')));
+  document.body.classList.toggle('work',!(s.classList.contains('op')||s.classList.contains('end')));
   document.body.classList.toggle('first',i===0);
   [i-1,i,i+1,i+2].forEach(k=>slides[k]&&arm(slides[k]));playV(s);if(s.classList.contains('chat'))chat(s);
   cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);}
