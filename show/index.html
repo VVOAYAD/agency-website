@@ -20,9 +20,11 @@
 :root{
   --midnight:#06060A; --bone:#F5E9D8; --ember:#FF6A2E; --halo:#FFB36A;
   --muted:rgba(245,233,216,.66); --faint:rgba(245,233,216,.4); --line:rgba(245,233,216,.12);
-  --chrome:linear-gradient(172deg,#ffffff 0%,#f5e9d8 14%,#9da3ab 34%,#f5e9d8 46%,#8fd3ff 58%,#7a5cff 72%,#ffb36a 86%,#f5e9d8 100%);
+  /* silver, not rainbow: the only colour on screen is the blob and the work itself */
+  --chrome:linear-gradient(172deg,#ffffff 0%,#F5E9D8 22%,#9DA3AB 48%,#F5E9D8 70%,#6B7079 100%);
   --e-out:cubic-bezier(.2,.8,.2,1); --e-in:cubic-bezier(.4,0,1,1);
   --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
+  --railh:calc(var(--sat) + 96px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:var(--midnight);color:var(--bone);font-family:Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;overscroll-behavior:none}
@@ -35,9 +37,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   background-size:300% 100%,100% 100%;background-position:100% 0,0 0;animation:sheen 9s ease-in-out infinite}
 @keyframes sheen{0%,66%{background-position:100% 0,0 0}100%{background-position:0% 0,0 0}}
 
-/* the ink and the grain live behind everything */
-#ink{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;transition:opacity .6s var(--e-out)}
-body.work #ink{opacity:.22}
+/* the ink and the grain live behind everything; the blob stays the brightest thing on screen */
+#ink{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.8;filter:saturate(.88) brightness(.9);transition:opacity .6s var(--e-out)}
+body.work #ink{opacity:.16}
 #grain{position:fixed;inset:-50%;width:200%;height:200%;z-index:4;pointer-events:none;opacity:.055;mix-blend-mode:screen;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(4) infinite}
 @keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-1%,-1%)}100%{transform:translate(0,0)}}
@@ -46,9 +48,9 @@ body.work #ink{opacity:.22}
 #deck{position:relative;z-index:1;height:100dvh;width:100%;max-width:560px;margin:0 auto;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 #deck::-webkit-scrollbar{display:none}
 .sl{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;display:grid;isolation:isolate}
-@media(min-width:820px){#deck{box-shadow:0 0 0 1px var(--line),0 0 120px rgba(0,0,0,.8)}}
+@media(min-width:820px){#deck,#rail{max-width:680px}#deck{box-shadow:0 0 0 1px var(--line),0 0 120px rgba(0,0,0,.8)}body.work #ink{opacity:.45}}
 
-/* the rail: one segment per screen, chapter name, sound, offline dot */
+/* the rail: one segment per screen, the chapter, sound */
 #rail{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;z-index:5;padding:calc(10px + var(--sat)) 14px 0;pointer-events:none}
 #segs{display:flex;gap:3px}
 #segs i{flex:1;height:2px;border-radius:2px;background:rgba(245,233,216,.22);overflow:hidden;position:relative}
@@ -56,49 +58,50 @@ body.work #ink{opacity:.22}
 #segs i.done::after{transform:none}
 #segs i.on::after{background:var(--halo);transform:scaleX(var(--p,0));transition:transform .2s linear}
 #bar{display:flex;align-items:center;justify-content:space-between;margin-top:10px;pointer-events:auto}
-#chap{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--bone);display:flex;gap:10px;align-items:center;padding:9px 14px;border-radius:999px;background:rgba(6,6,10,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line)}
-#chap:empty,#chap.hide{opacity:0}
+#chap{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--bone);display:flex;gap:10px;align-items:center;padding:9px 14px;border-radius:999px;background:rgba(6,6,10,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);transition:opacity .3s}
 #chap .ar{letter-spacing:0;font-size:12px}
+#chap.hide{opacity:0}
 #snd{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(6,6,10,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line)}
 #snd svg{width:16px;height:16px;fill:none;stroke:var(--bone);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #snd .x{display:block}#snd .w{display:none}
 #snd.on .x{display:none}#snd.on .w{display:block}
-#ok{position:fixed;left:50%;bottom:calc(10px + var(--sab));transform:translateX(-50%);z-index:5;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);display:flex;gap:8px;align-items:center;opacity:0;transition:opacity .6s}
-#ok.show{opacity:1}body:not(.first) #ok{opacity:0}#ok span{white-space:nowrap}#ok b{width:6px;height:6px;border-radius:50%;background:#5ee39a;box-shadow:0 0 10px #5ee39a}
+#ok{position:fixed;left:50%;bottom:calc(10px + var(--sab));transform:translateX(-50%);width:max-content;white-space:nowrap;z-index:5;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);display:flex;gap:8px;align-items:center;opacity:0;transition:opacity .6s}
+#ok.show{opacity:1}body:not(.first) #ok{display:none}#ok b{width:6px;height:6px;border-radius:50%;background:#5ee39a;box-shadow:0 0 10px #5ee39a}
 
 /* tap zones: left third back, the rest forward; a hold pauses */
 .tz{position:absolute;inset:0;z-index:3;display:grid;grid-template-columns:1fr 2fr}
 .tz b{display:block}
 
-/* ── OPENER ── */
-.op{place-items:center;text-align:center;padding:0 28px}
-.op .mark{display:grid;place-items:center;width:132px;aspect-ratio:1.04;border-radius:24px;background:rgba(14,14,22,.55);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 30px 80px rgba(0,0,0,.6);margin:0 auto 26px}
-.op .mark img{width:92px;height:auto;display:block;filter:drop-shadow(0 10px 30px rgba(122,92,255,.35))}
-.op .wm{font-family:Michroma,Geist,sans-serif;font-size:30px;letter-spacing:.42em;padding-left:.42em}
-.op .wm .ar{display:block;font-size:22px;letter-spacing:0;padding:0;color:var(--muted);margin-top:6px}
-.op h1{margin-top:38px;font-weight:300;font-size:clamp(22px,6vw,30px);line-height:1.2;letter-spacing:-.01em}
-.op h1 .ar{display:block;font-weight:400;font-size:.92em;color:var(--muted);margin-top:8px}
-.op .hint{position:absolute;bottom:calc(36px + var(--sab));left:0;right:0;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--faint);display:grid;justify-items:center;gap:12px}
-.op .hint i{width:1px;height:34px;background:linear-gradient(var(--halo),transparent);animation:drip 1.8s var(--e-out) infinite}
+/* ── OPENER: the brand lockup top-left, the headline the one big thing ── */
+.op{align-items:end;padding:0 24px calc(118px + var(--sab));text-align:left}
+.op .lock{position:absolute;top:calc(var(--sat) + 68px);left:24px;display:flex;align-items:center;gap:16px}
+.op .mark{display:grid;place-items:center;width:128px;aspect-ratio:1.04;border-radius:22px;background:rgba(14,14,22,.55);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.op .mark img{width:104px;height:auto;display:block;filter:drop-shadow(0 10px 30px rgba(122,92,255,.35))}
+.op .wm{font-family:Michroma,Geist,sans-serif;font-size:22px;letter-spacing:.55em;line-height:1}
+.op .wm .ar{display:block;font-size:19px;letter-spacing:0;color:var(--muted);margin-top:8px}
+.op h1{font-weight:300;font-size:clamp(38px,11vw,54px);line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
+.op h1 .ar{display:block;font-weight:400;font-size:.6em;color:var(--bone);margin-top:14px;letter-spacing:0;line-height:1.3;direction:rtl;text-align:left}
+.op .what{margin-top:18px;font-size:14px;line-height:1.55;color:rgba(245,233,216,.82);max-width:32ch;text-wrap:balance}
+.op .what .ar{display:block;direction:rtl;text-align:left;margin-top:4px}
+.op .hint{position:absolute;bottom:calc(36px + var(--sab));left:24px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--faint);display:flex;align-items:center;gap:14px}
+.op .hint i{width:1px;height:28px;background:linear-gradient(var(--halo),transparent);animation:drip 1.8s var(--e-out) infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}60%{transform:scaleY(1);transform-origin:top}61%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
-/* ── CHAPTER CARD ── */
-.ch{place-items:center;padding:0 28px;text-align:center}
-.ch .n{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint);margin-bottom:18px}
-.ch h2{font-weight:300;font-size:clamp(46px,14vw,72px);line-height:1;letter-spacing:-.02em}
-.ch h2 .ar{display:block;font-weight:400;font-size:.62em;margin-top:14px;letter-spacing:0}
-.ch p{margin-top:26px;color:var(--muted);font-weight:300;font-size:16px;line-height:1.5;max-width:30ch}
-.ch p .ar{display:block;margin-top:6px}
+/* ── CHAPTER: one word, set hard left, bleeding off the right edge ── */
+.ch{align-items:center;padding:0 0 0 24px}
+.ch .n{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint);margin-bottom:14px}
+.ch h2{font-weight:300;font-size:clamp(84px,27vw,150px);line-height:.95;letter-spacing:-.035em;white-space:nowrap;margin-right:-14vw}
+.ch h2 .ar{display:block;font-weight:400;font-size:.46em;margin-top:12px;letter-spacing:0;color:var(--muted);direction:rtl;text-align:left}
 
-/* ── A LIVING SITE: the real page scrolls itself ── */
-.site .pg{position:absolute;inset:0;overflow:hidden;background:#000}
+/* ── A LIVING SITE: the real page scrolls itself under a midnight rail band ── */
+.site .pg{position:absolute;left:0;right:0;top:var(--railh);bottom:calc(156px + var(--sab));overflow:hidden;background:#000;border-radius:14px}
 .site .pg img{display:block;width:100%;height:auto;will-change:transform;animation:crawl var(--d,30s) ease-in-out infinite alternate;animation-play-state:paused}
 .sl.on .pg img{animation-play-state:running}
-@keyframes crawl{0%,6%{transform:translateY(0)}94%,100%{transform:translateY(var(--y,-60%))}}
-.site .pg::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(6,6,10,.78) 0,rgba(6,6,10,.25) 14%,transparent 26%,transparent 62%,rgba(6,6,10,.92) 100%)}
+@keyframes crawl{0%,6%{transform:translateY(var(--y0,0px))}94%,100%{transform:translateY(var(--y,-60%))}}
+.site .pg::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:14px;pointer-events:none}
 
 /* the panel every piece of work sits in: bounded, glass, a hairline of ember */
-.pn{position:absolute;left:14px;right:14px;bottom:calc(28px + var(--sab));z-index:2;padding:16px 18px 16px 20px;border-radius:18px;
+.pn{position:absolute;left:14px;right:14px;bottom:calc(16px + var(--sab));z-index:2;padding:16px 18px 16px 20px;border-radius:18px;
   background:rgba(8,8,14,.62);border:1px solid var(--line);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);
   box-shadow:0 20px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(245,233,216,.08);display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:end}
 .pn::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:2px;border-radius:2px;background:linear-gradient(var(--ember),transparent);opacity:.9}
@@ -112,51 +115,56 @@ body.work #ink{opacity:.22}
 .pn .go{align-self:end;font-size:12px;letter-spacing:.08em;white-space:nowrap;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(245,233,216,.06);transition:background .2s}
 .pn .go:active{background:rgba(245,233,216,.16)}
 
-/* ── FILM: full bleed, playing ── */
+/* ── FILM: the whole frame, playing, a slim panel under it ── */
 .film video{position:absolute;left:0;right:0;top:calc(var(--sat) + 58px);height:calc(100% - var(--sat) - 58px - 92px - var(--sab));width:100%;object-fit:contain;object-position:center;background:transparent}
 .film .pn{z-index:2;padding:12px 16px 12px 18px;gap:2px 12px;bottom:calc(16px + var(--sab))}
 .film .pn .k{margin-bottom:2px}
 .film .pn b{font-size:17px}
-.film .pn p{display:none}
-.film .pn .go{display:none}
+.film .pn p,.film .pn .go{display:none}
 
 /* ── BOT: a real conversation, typing itself ── */
-.chat{padding:calc(70px + var(--sat)) 18px calc(28px + var(--sab));grid-template-rows:auto 1fr auto;gap:14px}
-.chat .hd{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:rgba(8,8,14,.62);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.chat .hd img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#111}
+.chat{padding:calc(70px + var(--sat)) 16px calc(24px + var(--sab));grid-template-rows:auto 1fr auto;gap:10px}
+.chat .hd{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:16px;background:rgba(8,8,14,.62);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.chat .hd img{width:38px;height:38px;border-radius:50%;object-fit:cover;background:#111}
 .chat .hd b{display:block;font-weight:500;font-size:15px}
 .chat .hd span{font-size:12px;color:#8fe7b4;letter-spacing:.04em}
 .chat .hd span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#5ee39a;margin-right:6px;box-shadow:0 0 8px #5ee39a}
-.chat .th{align-self:end;display:grid;gap:8px;padding:0 2px}
-.bb{max-width:82%;padding:10px 14px;border-radius:18px;font-size:16px;line-height:1.45;opacity:0;transform:translateY(10px) scale(.98);transition:opacity .35s var(--e-out),transform .45s var(--e-out)}
+.chat .th{align-self:end;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:0 2px;max-height:100%;overflow:hidden}
+.chat .th .bb{flex:none}
+.chat .th .bb.c{align-self:flex-end}.chat .th .bb.b,.chat .th .bb.typ{align-self:flex-start}
+.bb{max-width:86%;padding:8px 13px;border-radius:16px;font-size:15px;line-height:1.4;opacity:0;transform:translateY(10px) scale(.98);transition:opacity .35s var(--e-out),transform .45s var(--e-out)}
 .bb.in{opacity:1;transform:none}
-.bb.c{justify-self:end;background:#1f6f4a;color:#fff;border-bottom-right-radius:6px}
-.bb.b{justify-self:start;background:rgba(245,233,216,.1);border:1px solid var(--line);border-bottom-left-radius:6px}
-.bb.b small{display:block;font-size:11px;color:var(--faint);margin-top:4px;letter-spacing:.06em;direction:ltr;text-align:right}
-.bb.typ{justify-self:start;padding:12px 16px;background:rgba(245,233,216,.1);border:1px solid var(--line);display:none;gap:4px}
+.bb.c{justify-self:end;background:#1f6f4a;color:#fff;border-bottom-right-radius:5px}
+.bb.b{justify-self:start;background:rgba(245,233,216,.1);border:1px solid var(--line);border-bottom-left-radius:5px}
+.bb.b small{display:block;font-size:10px;color:var(--faint);margin-top:3px;letter-spacing:.06em;direction:ltr;text-align:right}
+.bb.typ{justify-self:start;padding:11px 15px;background:rgba(245,233,216,.1);border:1px solid var(--line);display:none;gap:4px}
 .bb.typ.in{display:flex}
 .bb.typ i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:dot 1s infinite}
 .bb.typ i:nth-child(2){animation-delay:.15s}.bb.typ i:nth-child(3){animation-delay:.3s}
 @keyframes dot{0%,80%,100%{opacity:.3}40%{opacity:1}}
-.chat .pn{position:static;margin-top:4px}
+.chat .pn{position:static;margin-top:2px;padding:12px 16px 12px 18px}
+.chat .pn p{display:none}
 
 /* ── SYSTEM: the interface, panning ── */
-.sys .pg{position:absolute;inset:0;overflow:hidden;background:#000}
-.sys .pg img{position:absolute;top:50%;left:0;height:62vh;width:auto;max-width:none;transform:translateY(-50%);animation:pan 26s ease-in-out infinite alternate;animation-play-state:paused;border-radius:8px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.sys .pg{position:absolute;left:0;right:0;top:var(--railh);bottom:calc(156px + var(--sab));overflow:hidden;background:radial-gradient(60% 50% at 50% 45%,rgba(122,92,255,.16),transparent 70%),#000}
+.sys .pg img{position:absolute;top:50%;left:0;height:100%;width:auto;max-width:none;transform:translateY(-50%);animation:pan 26s ease-in-out infinite alternate;animation-play-state:paused}
 .sl.on.sys .pg img{animation-play-state:running}
 @keyframes pan{0%,8%{transform:translate(0,-50%)}92%,100%{transform:translate(calc(-100% + var(--w,390px)),-50%)}}
-.sys .pg{background:radial-gradient(60% 50% at 50% 45%,rgba(122,92,255,.16),transparent 70%),#000}
-.sys .pg::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(6,6,10,.5) 0,transparent 18%,transparent 66%,rgba(6,6,10,.92) 100%)}
+.sys .pg::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:14px;pointer-events:none}
 
 /* ── END ── */
 .end{place-items:center;text-align:center;padding:0 28px}
 .end .q{width:168px;height:168px;padding:14px;border-radius:22px;background:rgba(8,8,14,.62);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);margin:0 auto 26px;display:grid;place-items:center}
 .end .q img{width:100%;height:100%;display:block}
-.end h2{font-weight:300;font-size:clamp(26px,7vw,34px);line-height:1.15;letter-spacing:-.01em}
-.end h2 .ar{display:block;font-weight:400;font-size:.9em;color:var(--muted);margin-top:8px}
-.end .num{display:block;margin-top:22px;font-size:clamp(26px,8vw,36px);font-weight:500;letter-spacing:.02em}
-.end .ig{display:inline-flex;gap:8px;align-items:center;margin-top:18px;font-size:14px;color:var(--muted);padding:10px 16px;border-radius:999px;border:1px solid var(--line)}
-.end .sm{position:absolute;bottom:calc(58px + var(--sab));left:0;right:0;font-family:Michroma,Geist,sans-serif;font-size:11px;letter-spacing:.42em;padding-left:.42em;color:var(--faint)}
+.end h2{font-weight:300;font-size:clamp(26px,7vw,34px);line-height:1.15;letter-spacing:-.01em;text-wrap:balance;max-width:16ch;margin-inline:auto}
+.end h2 .ar{display:block;font-weight:400;font-size:.9em;color:rgba(245,233,216,.82);margin-top:8px}
+.end .wa{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:22px}
+.end .wa svg{width:30px;height:30px;flex:none}
+.end .num{font-size:clamp(24px,7.4vw,32px);font-weight:500;letter-spacing:.02em}
+.end .ig{display:inline-flex;gap:10px;align-items:center;margin-top:14px;font-size:15px;color:var(--bone);padding:10px 16px;border-radius:999px;border:1px solid var(--line)}
+.end .ig svg{width:20px;height:20px}
+.end .sm{position:absolute;bottom:calc(30px + var(--sab));left:0;right:0;display:grid;justify-items:center;gap:10px;font-family:Michroma,Geist,sans-serif;font-size:12px;letter-spacing:.42em;padding-left:.42em;color:var(--bone)}
+.end .sm img{width:44px;height:auto;filter:drop-shadow(0 8px 24px rgba(122,92,255,.35))}
 
 @media(prefers-reduced-motion:reduce){.site .pg img,.sys .pg img{animation-duration:90s}#grain{animation:none}}
 </style>
@@ -168,7 +176,7 @@ body.work #ink{opacity:.22}
 <div id="rail" aria-hidden="true">
   <div id="segs"></div>
   <div id="bar">
-    <div id="chap"><span id="chapEn"></span><span id="chapAr" class="ar" lang="ar"></span></div>
+    <div id="chap" class="hide"><span id="chapEn"></span><span id="chapAr" class="ar" lang="ar"></span></div>
     <button id="snd" aria-label="Sound" title="Sound">
       <svg class="x" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m16 9 5 6M21 9l-5 6"/></svg>
       <svg class="w" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
@@ -180,10 +188,10 @@ body.work #ink{opacity:.22}
 <main id="deck">
 
 <section class="sl op" data-ch="" data-ar="">
-  <div>
-    <span class="mark"><img src="../blob.webp" alt="ALVVO" width="92" height="100"></span>
-    <div class="wm">ALVVO<span class="ar" lang="ar">ألفو</span></div>
+  <div class="lock"><span class="mark"><img src="../blob.webp" alt="ALVVO" width="104" height="113"></span><div class="wm">ALVVO<span class="ar" lang="ar">ألفو</span></div></div>
+  <div class="lead">
     <h1>Everything we build, playing.<span class="ar" lang="ar">كل اللي نبنيه، شغّال قدامك.</span></h1>
+    <p class="what">AI agency · Muscat — websites, WhatsApp bots, films, systems.<span class="ar" lang="ar">وكالة ذكاء اصطناعي · مسقط — مواقع، بوتات واتساب، أفلام، أنظمة.</span></p>
   </div>
   <div class="hint"><span>Swipe up · <span class="ar" lang="ar">اسحب لفوق</span></span><i></i></div>
   <div class="tz"><b></b><b></b></div>
@@ -192,20 +200,19 @@ body.work #ink{opacity:.22}
 <!-- WEBSITES -->
 <section class="sl ch" data-ch="Websites" data-ar="مواقع">
   <div><div class="n">01 — Live · <span class="ar" lang="ar">شغّالة</span></div>
-  <h2 class="chrome">Websites<span class="ar" lang="ar">مواقع</span></h2>
-  <p>Real pages, built and hosted by ALVVO. Each one scrolls itself.<span class="ar" lang="ar">صفحات حقيقية، نبنيها ونستضيفها. كل وحدة تتصفّح نفسها.</span></p></div>
+  <h2 class="chrome">Websites<span class="ar" lang="ar">مواقع</span></h2></div>
   <div class="tz"><b></b><b></b></div>
 </section>
 
-<section class="sl site" data-ch="Websites" data-ar="مواقع">
-  <div class="pg"><img src="s/olh-phone.webp" alt="Oman Lifestyle Hub" width="780" height="1360" loading="lazy" decoding="async"></div>
+<section class="sl site" data-ch="Websites" data-ar="مواقع" data-y0="860">
+  <div class="pg"><img src="s/olh-phone.webp" alt="Oman Lifestyle Hub" width="780" height="3050" loading="lazy" decoding="async"></div>
   <div class="pn"><div class="k"><span class="pill live">Live</span><span>omanlifestylehub.com</span></div>
     <div><b>Oman Lifestyle Hub</b><p>A live booking marketplace in Muscat.<span class="ar" lang="ar">منصة حجوزات شغّالة في مسقط.</span></p></div>
     <a class="go" href="https://omanlifestylehub.com" target="_blank" rel="noopener">Open ↗</a></div>
   <div class="tz"><b></b><b></b></div>
 </section>
 
-<section class="sl site" data-ch="Websites" data-ar="مواقع">
+<section class="sl site" data-ch="Websites" data-ar="مواقع" data-y0="2080">
   <div class="pg"><img src="s/gh-phone.webp" alt="Gamers Hub" width="780" height="7000" loading="lazy" decoding="async"></div>
   <div class="pn"><div class="k"><span class="pill live">Live</span><span>gamershub.fyi</span></div>
     <div><b>Gamers Hub</b><p>6v6 Call of Duty ladder — ranks, seasons, payouts.<span class="ar" lang="ar">تصنيف 6 ضد 6 لكول أوف ديوتي — رتب ومواسم وجوائز.</span></p></div>
@@ -232,101 +239,87 @@ body.work #ink{opacity:.22}
 <!-- BOTS -->
 <section class="sl ch" data-ch="Bots" data-ar="بوتات">
   <div><div class="n">02 — On WhatsApp · <span class="ar" lang="ar">على الواتساب</span></div>
-  <h2 class="chrome">Bots<span class="ar" lang="ar">بوتات</span></h2>
-  <p>Answers, qualifies and books — in your voice, in seconds, day and night.<span class="ar" lang="ar">يرد ويحجز لعملائك — بأسلوبك، في ثواني، ليل ونهار.</span></p></div>
+  <h2 class="chrome">Bots<span class="ar" lang="ar">بوتات</span></h2></div>
   <div class="tz"><b></b><b></b></div>
 </section>
 
 <section class="sl chat" data-ch="Bots" data-ar="بوتات">
-  <div class="hd"><img src="../obj-00.webp" alt="" width="40" height="40"><div><b>شاليه الأمراء</b><span>online</span></div></div>
+  <div class="hd"><img src="s/omara-avatar.webp" alt="" width="38" height="38"><div><b>شاليه الأمراء</b><span>online</span></div></div>
   <div class="th" id="thread" lang="ar" dir="rtl">
     <div class="bb c">اريد احجز الشاليه</div>
-    <div class="bb b">حياك. أي يوم تبي؟ وبمبيت أو بدون؟<small>2 s</small></div>
-    <div class="bb c">ابغى يوم الاحد الاسبوع المقبل</div>
-    <div class="bb b">الأحد ٢ أغسطس متوفر. بمبيت ولا بدون؟ وكم عددكم؟<small>3 s</small></div>
+    <div class="bb b">تمام، أي تاريخ تبي، وكم عددكم، ومبيت ولا بدون مبيت؟<small>10 s</small></div>
+    <div class="bb c">ابي يوم الجمعة احنا ١٠٠ شخص</div>
+    <div class="bb b">الجمعة ٧-٣١ محجوز، بس متوفر عندي الأحد ٨-٢ أو الأربعاء ٨-٥.<small>12 s</small></div>
+    <div class="bb c">يا سلام طيب اكد الحجز</div>
+    <div class="bb b">تمام، ثبتنا لك الأحد ٨-٢ مع مبيت لـ١٠٠ شخص.<small>13 s</small></div>
     <div class="bb typ"><i></i><i></i><i></i></div>
   </div>
-  <div class="pn"><div class="k"><span class="pill live">Live</span><span>A real conversation · <span class="ar" lang="ar">محادثة حقيقية</span></span></div>
-    <div><b>Al Omara Chalet</b><p>Bookings and deposits, closed on WhatsApp by the bot.<span class="ar" lang="ar">حجوزات وعربون، البوت يقفلها على الواتساب.</span></p></div>
+  <div class="pn"><div class="k"><span class="pill live">Live</span><span>The live bot · <span class="ar" lang="ar">البوت الشغّال</span></span></div>
+    <div><b>Al Omara Chalet</b></div>
     <a class="go" href="https://al-omara-chalet.vercel.app" target="_blank" rel="noopener">Try it ↗</a></div>
   <div class="tz"><b></b><b></b></div>
 </section>
 
 <section class="sl film" data-ch="Bots" data-ar="بوتات">
-  <video playsinline muted loop preload="metadata" data-src="m/bot-ar.mp4"></video>
-  <div class="pn"><div class="k"><span>Film · 48s</span></div>
-    <div><b>The WhatsApp bot, in one minute</b><p>What it does for a chalet, a clinic, a shop.<span class="ar" lang="ar">وش يسوي لشاليه، لعيادة، لمحل.</span></p></div></div>
+  <video playsinline muted loop preload="metadata" data-src="m/bot-ar.mp4" data-t="0"></video>
+  <div class="pn"><div class="k"><span>Film · 48s</span></div><div><b>The WhatsApp bot, in one minute</b></div></div>
   <div class="tz"><b></b><b></b></div>
 </section>
 
 <!-- FILMS -->
 <section class="sl ch" data-ch="Films" data-ar="أفلام">
   <div><div class="n">03 — ALVVO Studio · <span class="ar" lang="ar">استوديو ألفو</span></div>
-  <h2 class="chrome">Films<span class="ar" lang="ar">أفلام</span></h2>
-  <p>Written, voiced, scored and cut in-house. Tap the speaker for sound.<span class="ar" lang="ar">نكتبها ونسجلها ونمنتجها عندنا. اضغط السماعة للصوت.</span></p></div>
+  <h2 class="chrome">Films<span class="ar" lang="ar">أفلام</span></h2></div>
   <div class="tz"><b></b><b></b></div>
 </section>
 
 <section class="sl film" data-ch="Films" data-ar="أفلام">
-  <video playsinline muted loop preload="metadata" data-src="m/websites.mp4"></video>
-  <div class="pn"><div class="k"><span>Ad · 19s</span></div><div><b>Websites</b><p>Four sites, one film.<span class="ar" lang="ar">أربعة مواقع، فيلم واحد.</span></p></div></div>
+  <video playsinline muted loop preload="metadata" data-src="m/websites.mp4" data-t="0"></video>
+  <div class="pn"><div class="k"><span>Ad · 19s</span></div><div><b>Websites</b></div></div>
   <div class="tz"><b></b><b></b></div>
 </section>
 
 <section class="sl film" data-ch="Films" data-ar="أفلام">
-  <video playsinline muted loop preload="metadata" data-src="m/sizzle.mp4"></video>
-  <div class="pn"><div class="k"><span>Sizzle · 15s</span></div><div><b>This is ALVVO</b><p>The studio in fifteen seconds.<span class="ar" lang="ar">الاستوديو في خمسطعش ثانية.</span></p></div></div>
+  <video playsinline muted loop preload="metadata" data-src="m/sizzle.mp4" data-t="0"></video>
+  <div class="pn"><div class="k"><span>Sizzle · 15s</span></div><div><b>This is ALVVO</b></div></div>
   <div class="tz"><b></b><b></b></div>
 </section>
 
 <section class="sl film" data-ch="Films" data-ar="أفلام">
-  <video playsinline muted loop preload="metadata" data-src="m/gh-podium.mp4"></video>
-  <div class="pn"><div class="k"><span>Campaign · 20s</span></div><div><b>Gamers Hub — Season 5</b><p>The podium film that opened the season.<span class="ar" lang="ar">فيلم المنصة اللي فتح الموسم.</span></p></div></div>
+  <video playsinline muted loop preload="metadata" data-src="m/gh-podium.mp4" data-t="1.2"></video>
+  <div class="pn"><div class="k"><span>Campaign · 20s</span></div><div><b>Gamers Hub — Season 5</b></div></div>
   <div class="tz"><b></b><b></b></div>
 </section>
 
 <section class="sl film" data-ch="Films" data-ar="أفلام">
-  <video playsinline muted loop preload="metadata" data-src="m/mw.mp4"></video>
-  <div class="pn"><div class="k"><span>Pitch film · 74s</span></div><div><b>MW Events</b><p>The film that sold the booking atelier.<span class="ar" lang="ar">الفيلم اللي باع منصة الحجز.</span></p></div></div>
+  <video playsinline muted loop preload="metadata" data-src="m/toons.mp4" data-t="0.8"></video>
+  <div class="pn"><div class="k"><span>Toons · 11s</span></div><div><b>Night Shift</b></div></div>
   <div class="tz"><b></b><b></b></div>
 </section>
 
 <section class="sl film" data-ch="Films" data-ar="أفلام">
-  <video playsinline muted loop preload="metadata" data-src="m/toons.mp4"></video>
-  <div class="pn"><div class="k"><span>Toons · 11s</span></div><div><b>Night Shift</b><p>ALVVO Toons, episode one.<span class="ar" lang="ar">ألفو تونز، الحلقة الأولى.</span></p></div></div>
+  <video playsinline muted loop preload="metadata" data-src="m/mutrah.mp4" data-t="0"></video>
+  <div class="pn"><div class="k"><span>Creative reel · 28s</span></div><div><b>Mutrah Mermaids</b></div></div>
   <div class="tz"><b></b><b></b></div>
 </section>
 
 <section class="sl film" data-ch="Films" data-ar="أفلام">
-  <video playsinline muted loop preload="metadata" data-src="m/quality.mp4"></video>
-  <div class="pn"><div class="k"><span>Motion · 14s</span></div><div><b>Quality</b><p>Chrome, glass and code — our motion world.<span class="ar" lang="ar">كروم وزجاج وكود — عالمنا في الحركة.</span></p></div></div>
-  <div class="tz"><b></b><b></b></div>
-</section>
-
-<section class="sl film" data-ch="Films" data-ar="أفلام">
-  <video playsinline muted loop preload="metadata" data-src="m/mutrah.mp4"></video>
-  <div class="pn"><div class="k"><span>Creative reel · 28s</span></div><div><b>Mutrah Mermaids</b><p>A creative reel from the sea in Mutrah.<span class="ar" lang="ar">ريل إبداعي من بحر مطرح.</span></p></div></div>
-  <div class="tz"><b></b><b></b></div>
-</section>
-
-<section class="sl film" data-ch="Films" data-ar="أفلام">
-  <video playsinline muted loop preload="metadata" data-src="m/knowledge.mp4"></video>
-  <div class="pn"><div class="k"><span>Knowledge reel · 10s</span></div><div><b>Sell what I built</b><p>Day one of the series.<span class="ar" lang="ar">اليوم الأول من السلسلة.</span></p></div></div>
+  <video playsinline muted loop preload="metadata" data-src="m/knowledge.mp4" data-t="0"></video>
+  <div class="pn"><div class="k"><span>Knowledge reel · 10s</span></div><div><b>Sell what I built — day one</b></div></div>
   <div class="tz"><b></b><b></b></div>
 </section>
 
 <!-- SYSTEMS -->
 <section class="sl ch" data-ch="Systems" data-ar="أنظمة">
   <div><div class="n">04 — Custom · <span class="ar" lang="ar">خاصة لشغلك</span></div>
-  <h2 class="chrome">Systems<span class="ar" lang="ar">أنظمة</span></h2>
-  <p>Approvals, stock, clients, reports — built around how your team already works.<span class="ar" lang="ar">موافقات، مخزون، عملاء، تقارير — مبنية على طريقة شغل فريقك.</span></p></div>
+  <h2 class="chrome">Systems<span class="ar" lang="ar">أنظمة</span></h2></div>
   <div class="tz"><b></b><b></b></div>
 </section>
 
 <section class="sl sys" data-ch="Systems" data-ar="أنظمة">
   <div class="pg"><img src="../work-chimera-full.webp" alt="Chimera's interface" width="1440" height="820" loading="lazy" decoding="async"></div>
   <div class="pn"><div class="k"><span class="pill">Private</span><span>Interface only · <span class="ar" lang="ar">الواجهة فقط</span></span></div>
-    <div><b>Chimera</b><p>A private command center we build and run every day.<span class="ar" lang="ar">مركز تحكّم خاص نبنيه ونشغّله كل يوم.</span></p></div></div>
+    <div><b>Chimera</b><p>The command center that runs ALVVO — bots, projects and notes on one screen.<span class="ar" lang="ar">مركز القيادة اللي يشغّل ألفو — بوتات ومشاريع وملاحظات في شاشة وحدة.</span></p></div></div>
   <div class="tz"><b></b><b></b></div>
 </section>
 
@@ -335,10 +328,16 @@ body.work #ink{opacity:.22}
   <div>
     <a class="q" href="https://wa.me/96877056051?text=Hi%20ALVVO" target="_blank" rel="noopener" aria-label="WhatsApp ALVVO"><img src="qr-wa.svg" alt="WhatsApp QR" width="140" height="140"></a>
     <h2>Scan. We reply on WhatsApp.<span class="ar" lang="ar">امسح الكود، ونرد عليك على الواتساب.</span></h2>
-    <a class="num chrome" href="https://wa.me/96877056051?text=Hi%20ALVVO" target="_blank" rel="noopener">+968 7705 6051</a>
-    <a class="ig" href="https://instagram.com/alvvo.om" target="_blank" rel="noopener">@alvvo.om</a>
+    <a class="wa" href="https://wa.me/96877056051?text=Hi%20ALVVO" target="_blank" rel="noopener" aria-label="WhatsApp +968 7705 6051">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      <span class="num">+968 7705 6051</span>
+    </a>
+    <a class="ig" href="https://instagram.com/alvvo.om" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="url(#ig)" stroke-width="1.8" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".3" stop-color="#FA7E1E"/><stop offset=".55" stop-color="#D62976"/><stop offset=".8" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="url(#ig)" stroke="none"/></svg>
+      @alvvo.om
+    </a>
   </div>
-  <div class="sm">ALVVO — MUSCAT</div>
+  <div class="sm"><img src="../blob.webp" alt="" width="44" height="48">ALVVO.OM</div>
   <div class="tz"><b></b><b></b></div>
 </section>
 
@@ -357,24 +356,27 @@ const segEls=[...segs.children];
 function rail(i){segEls.forEach((s,k)=>{s.className=k<i?'done':k===i?'on':'';s.style.setProperty('--p',0);});
   const s=slides[i];$('#chapEn').textContent=s.dataset.ch||'';$('#chapAr').textContent=s.dataset.ar||'';$('#chap').classList.toggle('hide',!s.dataset.ch);}
 
-/* a living site: how far the page can crawl, and how long it takes */
-function sizeSite(s){const im=s.querySelector('.pg img');if(!im)return;const fit=()=>{const h=im.getBoundingClientRect().height||im.naturalHeight*(s.clientWidth/im.naturalWidth);
-  const y=Math.max(0,h-s.clientHeight);im.style.setProperty('--y',(-y)+'px');im.style.setProperty('--d',Math.max(14,Math.round(y/70))+'s');};
+/* a living site: where the crawl starts, how far the page can go, how long it takes */
+function sizeSite(s){const im=s.querySelector('.pg img');if(!im)return;const fit=()=>{const box=s.querySelector('.pg').clientHeight;
+  const h=im.getBoundingClientRect().height||im.naturalHeight*(s.clientWidth/im.naturalWidth);
+  const y0=-(+(s.dataset.y0||0))*(s.clientWidth/780);const y=Math.max(0,h-box);
+  im.style.setProperty('--y0',y0+'px');im.style.setProperty('--y',(-y)+'px');im.style.setProperty('--d',Math.max(14,Math.round((y+y0)/70))+'s');};
   if(im.complete&&im.naturalWidth)fit();else im.addEventListener('load',fit,{once:true});}
-$$('.site').forEach(sizeSite);const sizeSys=()=>$$('.sys').forEach(s=>s.style.setProperty('--w',s.clientWidth+'px'));sizeSys();addEventListener('resize',()=>{$$('.site').forEach(sizeSite);sizeSys();});
+const sizeSys=()=>$$('.sys').forEach(s=>s.style.setProperty('--w',s.clientWidth+'px'));
+$$('.site').forEach(sizeSite);sizeSys();addEventListener('resize',()=>{$$('.site').forEach(sizeSite);sizeSys();});
 
-/* films: load the one in view and its neighbours, play only the one in view */
+/* films: load the one in view and its neighbours, open each on its strongest second, play only the one in view */
 function vid(s){return s.querySelector('video')}
-function arm(s){const v=vid(s);if(v&&!v.src){v.src=v.dataset.src;v.load();}}
-function playV(s){const v=vid(s);if(!v)return;v.muted=!sound;v.currentTime=v.currentTime||0;const p=v.play();if(p)p.catch(()=>{});}
+function arm(s){const v=vid(s);if(v&&!v.src){v.src=v.dataset.src;const t=+v.dataset.t||0;if(t)v.addEventListener('loadedmetadata',()=>{v.currentTime=t;},{once:true});v.load();}}
+function playV(s){const v=vid(s);if(!v)return;v.muted=!sound;const p=v.play();if(p)p.catch(()=>{});}
 function pauseV(s){const v=vid(s);if(v){v.pause();}}
 
 /* the bot: its real lines rise one by one */
 let chatTok=0;
 function chat(s){const tok=++chatTok;const bbs=[...s.querySelectorAll('.bb')];bbs.forEach(b=>b.classList.remove('in'));const typ=s.querySelector('.typ');
   let t=400;bbs.filter(b=>!b.classList.contains('typ')).forEach((b,k)=>{const isBot=b.classList.contains('b');
-    if(isBot){setTimeout(()=>{if(tok===chatTok)typ.classList.add('in')},t);t+=1300;}
-    setTimeout(()=>{if(tok!==chatTok)return;typ.classList.remove('in');b.classList.add('in');},t);t+=isBot?900:1100;});}
+    if(isBot){setTimeout(()=>{if(tok===chatTok)typ.classList.add('in')},t);t+=1200;}
+    setTimeout(()=>{if(tok!==chatTok)return;typ.classList.remove('in');b.classList.add('in');},t);t+=isBot?900:1000;});}
 
 /* progress on the rail: films by time, everything else by a 7s dwell */
 let dwell0=0;
@@ -384,7 +386,8 @@ function tick(){const s=slides[cur];if(!s)return;const v=vid(s);let p=0;
 
 function activate(i){if(i===cur)return;const prev=slides[cur];if(prev){prev.classList.remove('on');pauseV(prev);}
   cur=i;const s=slides[i];s.classList.add('on');rail(i);dwell0=performance.now();
-  document.body.classList.toggle('work',!(s.classList.contains('op')||s.classList.contains('ch')||s.classList.contains('end')));document.body.classList.toggle('first',i===0);
+  document.body.classList.toggle('work',!(s.classList.contains('op')||s.classList.contains('ch')||s.classList.contains('end')));
+  document.body.classList.toggle('first',i===0);
   [i-1,i,i+1,i+2].forEach(k=>slides[k]&&arm(slides[k]));playV(s);if(s.classList.contains('chat'))chat(s);
   cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);}
 
@@ -411,7 +414,6 @@ $$('.pn a, .end a').forEach(a=>a.addEventListener('click',e=>e.stopPropagation()
 /* offline: once the worker has every file, the dot lights up */
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(reg=>{navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='ready')$('#ok').classList.add('show');});
   if(reg.active)reg.active.postMessage('check');});}
-if(location.hash==='#ready')$('#ok').classList.add('show');
 })();
 </script>
 </body>

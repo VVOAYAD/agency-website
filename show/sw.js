@@ -1,8 +1,8 @@
 /* ALVVO showroom: every file is cached on first open, so the deck plays with no signal in the hall. */
-const V='show-v1';
-const FILES=['./','index.html','ink.js','qr-wa.svg','manifest.webmanifest','../blob.webp','../obj-00.webp','../work-chimera-full.webp','../favicon-blob.png',
- 's/olh-phone.webp','s/gh-phone.webp','s/mw-phone.webp','s/fizzy-phone.webp',
- 'm/bot-ar.mp4','m/websites.mp4','m/sizzle.mp4','m/gh-podium.mp4','m/mw.mp4','m/toons.mp4','m/quality.mp4','m/mutrah.mp4','m/knowledge.mp4'];
+const V='show-v2';
+const FILES=['./','index.html','ink.js','qr-wa.svg','manifest.webmanifest','../blob.webp','../work-chimera-full.webp','../favicon-blob.png',
+ 's/olh-phone.webp','s/gh-phone.webp','s/mw-phone.webp','s/fizzy-phone.webp','s/omara-avatar.webp',
+ 'm/bot-ar.mp4','m/websites.mp4','m/sizzle.mp4','m/gh-podium.mp4','m/toons.mp4','m/mutrah.mp4','m/knowledge.mp4'];
 let ready=false;
 self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(V);
   for(const f of FILES){try{const r=await fetch(f,{cache:'no-cache'});if(r.ok)await c.put(f,r);}catch(_){}}
