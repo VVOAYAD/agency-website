@@ -27,3 +27,6 @@
 - [x] "for the contratc i feel like i want it like two options payment but dont give too much details like dont show the 100 omr . - make it clicakble that people can request a quotation" — Monthly / Yearly tiles, no price, "Request a quotation"
 - [x] "systems building service did u include this? cz ive 2 people messaged me they want to create systems for their job so thats a big one" — "Custom systems / أنظمة خاصة لشغلك" = service #3 + in the contract inclusions
 - v3.3 (2026-10-25): HE'D SEND IT BACK · cards swap under his thumb · sites not shown, Live Work contradicts cards → both fixed in v3.3b
+
+- [ ] 2026-11-11 · "for alvvoayad.com can we keep it as it but make it as professional enterprise site ?"
+  - 2026-11-11 his read: "i feel a mixture of both.. keep the playful vibe and make it ultra professional" → keep the current look and playful motion; add enterprise proof (real clients + results, how-we-work steps, a for-companies contact route) and calm the layout (more air, cleaner hierarchy). Run spark first; show a mockup before building.
