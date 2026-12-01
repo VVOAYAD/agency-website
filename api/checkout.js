@@ -20,7 +20,7 @@ export default async function handler(req, res) {
   const r = await fetch(`${k.base}/api/v1/checkout/session`, { method: "POST", headers: { "thawani-api-key": k.secret, "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({ client_reference_id: ref, mode: "payment", products: [{ name: p.name, quantity: 1, unit_amount: p.baisa }],
       success_url: `${host}/shop/thanks/?ref=${ref}`, cancel_url: `${host}/shop/?cancel=1`,
-      metadata: { customer_name: name, customer_email: email, customer_phone: phone, product: b.product, order_id: ref } }) });
+      metadata: { "Customer name": name, "Customer email": email, "Customer phone": phone, "order id": ref, product: b.product } }) });
   const j = await r.json().catch(() => ({}));
   if (!j.success || !j.data?.session_id) return res.status(502).json({ error: "payment page unavailable, try again", code: j.code });
   return res.status(200).json({ url: `${k.base}/pay/${j.data.session_id}?key=${k.pub}`, ref });

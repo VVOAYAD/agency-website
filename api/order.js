@@ -10,6 +10,6 @@ export default async function handler(req, res) {
   if (!j.success || !d) return res.status(404).json({ error: "order not found" });
   const paid = d.payment_status === "paid";
   res.setHeader("Cache-Control", "no-store");
-  return res.status(200).json({ paid, status: d.payment_status, product: d.products?.[0]?.name, invoice: d.invoice, name: d.metadata?.customer_name,
+  return res.status(200).json({ paid, status: d.payment_status, product: d.products?.[0]?.name, invoice: d.invoice, name: d.metadata?.["Customer name"] ?? d.metadata?.customer_name,
     download: paid ? process.env.KIT_URL || null : null });
 }
