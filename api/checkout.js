@@ -2,7 +2,12 @@
 // The price comes from PRODUCTS below, never from the browser. Customer details go to Thawani as metadata (their requirement).
 // Keys: THAWANI_SECRET_KEY / THAWANI_PUBLISHABLE_KEY / THAWANI_BASE in Vercel env. Without them it runs on Thawani's PUBLIC UAT test keys (sandbox, no real money).
 const UAT = { base: "https://uatcheckout.thawani.om", secret: "rRQ26GcsZzoEhbrP2HZvLYDbn9C9et", pub: "HGvTMLDssJghr9tlN9gr4DVYt0qyBy" };
-export const PRODUCTS = { "chimera-kit": { name: "Chimera Kit", baisa: 30000 } };   // 30.000 OMR (1 OMR = 1000 baisa)
+// file = the Vercel env var that holds that product's download link, handed out by api/order.js only once Thawani says "paid".
+// Clips Kit price = PROPOSAL, not live until his word (BRAIN: every new product/price = one line to him, live only on his go).
+export const PRODUCTS = {
+  "chimera-kit": { name: "Chimera Kit", baisa: 30000, file: "KIT_URL" },        // 30.000 OMR (1 OMR = 1000 baisa)
+  "clips-kit": { name: "Clips Kit", baisa: 15000, file: "CLIPS_KIT_URL" },      // 15.000 OMR, proposal
+};
 const clean = (v, max) => String(v ?? "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, max);
 export const env = () => ({ base: process.env.THAWANI_BASE || UAT.base, secret: process.env.THAWANI_SECRET_KEY || UAT.secret, pub: process.env.THAWANI_PUBLISHABLE_KEY || UAT.pub });
 

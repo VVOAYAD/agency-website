@@ -1,6 +1,8 @@
 // alvvoayad.com/shop/thanks -> is this order paid? Asks Thawani directly (Get session by client_reference_id); nothing is stored here.
-// KIT_URL (Vercel env) = the file link handed out only after payment_status === "paid".
-import { env } from "./checkout.js";
+// Each product's file link (KIT_URL, CLIPS_KIT_URL … in Vercel env, see PRODUCTS) is handed out only after payment_status === "paid".
+// An order made before the product key existed in metadata is a Chimera Kit order (the only product then).
+import { env, PRODUCTS } from "./checkout.js";
+export const fileFor = (product, e = process.env) => e[(PRODUCTS[product] || PRODUCTS["chimera-kit"]).file] || null;
 export default async function handler(req, res) {
   const ref = String(req.query.ref || "").replace(/[^A-Z0-9]/gi, "").slice(0, 40);
   if (!ref) return res.status(400).json({ error: "ref required" });
@@ -11,5 +13,5 @@ export default async function handler(req, res) {
   const paid = d.payment_status === "paid";
   res.setHeader("Cache-Control", "no-store");
   return res.status(200).json({ paid, status: d.payment_status, product: d.products?.[0]?.name, invoice: d.invoice, name: d.metadata?.["Customer name"] ?? d.metadata?.customer_name,
-    download: paid ? process.env.KIT_URL || null : null });
+    download: paid ? fileFor(d.metadata?.product) : null });
 }
