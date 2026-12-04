@@ -2,7 +2,7 @@
 // Each product's file link (KIT_URL, CLIPS_KIT_URL … in Vercel env, see PRODUCTS) is handed out only after payment_status === "paid".
 // An order made before the product key existed in metadata is a Chimera Kit order (the only product then).
 import { env, PRODUCTS } from "./checkout.js";
-export const fileFor = (product, e = process.env) => e[(PRODUCTS[product] || PRODUCTS["chimera-kit"]).file] || null;
+export const fileFor = (product, e = process.env) => { const p = PRODUCTS[product] || PRODUCTS["chimera-kit"]; return p.file ? e[p.file] || null : null; };
 export default async function handler(req, res) {
   const ref = String(req.query.ref || "").replace(/[^A-Z0-9]/gi, "").slice(0, 40);
   if (!ref) return res.status(400).json({ error: "ref required" });
@@ -13,5 +13,6 @@ export default async function handler(req, res) {
   const paid = d.payment_status === "paid";
   res.setHeader("Cache-Control", "no-store");
   return res.status(200).json({ paid, status: d.payment_status, product: d.products?.[0]?.name, invoice: d.invoice, name: d.metadata?.["Customer name"] ?? d.metadata?.customer_name,
-    download: paid ? fileFor(d.metadata?.product) : null });
+    download: paid ? fileFor(d.metadata?.product) : null, physical: !!PRODUCTS[d.metadata?.product]?.physical,
+    engrave: paid ? d.metadata?.["Necklace name"] ?? null : null });
 }
