@@ -1,0 +1,25 @@
+<!doctype html><html lang="ar"><head><title>Thank you — alvvo</title><meta name="robots" content="noindex,nofollow" /><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+:root{--bg:#06060A;--ember:#FF6A2E;--bone:#F5E9D8;--muted:#9DA3AB;--line:#1F2227}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#d7d2c6;font-family:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.7}
+.wrap{max-width:760px;margin:0 auto;padding:56px 24px 96px}h1{font-size:2rem;font-weight:600;margin:0 0 4px;color:#fff}h2{font-size:1.12rem;font-weight:600;margin:32px 0 8px;color:#fff}
+a{color:var(--ember)}.muted{color:var(--muted);font-size:.9rem}.dot{color:var(--ember)}ul{padding-inline-start:20px}.nav{font-size:.85rem;margin-bottom:28px}.nav a{color:var(--muted);text-decoration:none;margin-inline-end:16px}
+.ar{direction:rtl;text-align:right}.sep{border:0;border-top:1px solid var(--line);margin:40px 0}
+.card{border:1px solid var(--line);border-radius:18px;padding:24px;margin:24px 0;background:#0c0d12}.price{font-size:1.6rem;color:#fff;font-weight:600}
+label{display:block;margin:12px 0 4px;color:#fff;font-size:.95rem}input[type=text],input[type=email],input[type=tel]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#06060A;color:#fff;font-size:1rem}
+.btn{display:block;text-align:center;text-decoration:none;margin-top:18px;padding:14px 22px;border-radius:999px;border:0;background:var(--bone);color:#06060A;font-weight:600;font-size:1rem;cursor:pointer;width:100%}.btn[disabled]{opacity:.5}
+.err{color:#ff8a6a;margin-top:10px;min-height:1.2em}.hp{position:absolute;left:-9999px}
+html{background:#06060A}@view-transition{navigation:auto}
+</style></head><body><div class="wrap"><div class="nav"><a href="/store/animation/">رجوع / Back</a><a href="/refund/">Refunds</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></div>
+<div class="ar"><h1 id="t">نتأكد من الدفع… <span class="dot">.</span></h1><div class="card" id="c"><p class="muted">لحظة.</p></div></div></div>
+<script>
+const ref=(new URLSearchParams(location.search).get('ref')||'').replace(/[^A-Za-z0-9]/g,''),c=document.getElementById('c'),t=document.getElementById('t');
+const esc=s=>String(s||'').replace(/[<>&"]/g,'');
+const attr=s=>String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+async function check(n){const r=await fetch('/api/order?ref='+ref);const j=await r.json().catch(()=>({}));
+if(j.paid){t.innerHTML='شكراً'+(j.name?'، '+esc(j.name):'')+' <span class="dot">.</span>';
+c.innerHTML='<p>تم الدفع. رقم طلبك: <b dir="ltr">'+ref+'</b>، الفاتورة <b dir="ltr">'+esc(j.invoice)+'</b></p>'+(j.download?'<a class="btn" href="'+attr(j.download)+'">حمّل '+esc(j.product||'الملف')+'</a><p class="muted">افتح ملف START-HERE وابدأ من الخطوة الأولى.</p>':(j.sandbox?'<p>دفعة تجريبية (Thawani UAT)، ما فيه ملف حقيقي.</p>':'<p>راسلنا على الواتساب <a href="https://wa.me/96877056051" dir="ltr">+968 7705 6051</a> مع رقم الطلب <b dir="ltr">'+ref+'</b> ونرسل لك الملف.</p>'))+'<p class="muted">Payment received. Order '+ref+'.</p>';return}
+if(n<6&&j.status!=='cancelled'){setTimeout(()=>check(n+1),2500);return}
+t.textContent='ما تأكد الدفع';c.innerHTML='<p>إذا انخصم المبلغ، راسلنا على الواتساب <a href="https://wa.me/96877056051" dir="ltr">+968 7705 6051</a> مع رقم الطلب <b dir="ltr">'+ref+'</b>.</p>';}
+ref?check(0):(t.textContent='ما فيه رقم طلب');
+</script></body></html>

@@ -7,3 +7,4 @@ next-env.d.ts
 desktop.ini
 _*.py
 _candidate_*
+tests

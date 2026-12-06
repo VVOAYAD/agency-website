@@ -59,3 +59,11 @@ Unverified: Chimera slide (r3-chimera.png is the close, not Chimera) · sound ·
 - [ ] 2026-11-07 "good work but i want each to be like a tab to be clicked i click on booking bots itl showhow it works etc and what it does and benefits and price and then example .. same way for all .." → tabs in the rail (Websites · Booking bots · Films · Systems), each opens a one-screen sheet (what it does · how it works · benefits · price) then its examples
 - [ ] 2026-11-11 · "for alvvoayad.com can we keep it as it but make it as professional enterprise site ?"
   - 2026-11-11 his read: "i feel a mixture of both.. keep the playful vibe and make it ultra professional" → keep the current look and playful motion; add enterprise proof (real clients + results, how-we-work steps, a for-companies contact route) and calm the layout (more air, cleaner hierarchy). Run spark first; show a mockup before building.
+
+## STORE — alvvoayad.com/store
+- [x] 2026-12-06 10:31 "i want you to build alvvoayad.com/store .. and it should be connected wiht myb thawani payment and there will be all the systems ill be selling .. first system we wil sell is the animation video creation system - work with the window millionaire on my pc to avoid contradiciotns or overlaps" — /store = catalogue (one card per system), /store/animation = Animated Video System page + thanks, Thawani checkout per product (PC branches store-delivery + store-system, reviewed + 25 tests), reel AR v2 from the PC. noindex until sellable.
+- [ ] PRICE — his word. Until then: page says «قريباً» + WhatsApp reserve, live checkout refuses. Set it in api/checkout.js PRODUCTS["animation-guide"].baisa + PRICE_OMR in store/animation/index.html + the /store card.
+- [ ] FILE — the engine zip (PC builds it after reel v3) → upload → Vercel env GUIDE_ANIM_URL. Checkout refuses while empty.
+- [ ] PAID-ORDER ALERT — a buyer who never reaches the thanks page gets nothing and nobody is told (laptop owns api/order.js). Open.
+- [ ] Reel v3 from the PC → same two paths store/animation/sample.mp4 + .webp.
+- Chimera Kit: KIT_URL empty → its live checkout now refuses instead of taking 30 OMR (store-delivery). /shop page itself untouched.
