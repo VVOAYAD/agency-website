@@ -6,9 +6,10 @@ const UAT = { base: "https://uatcheckout.thawani.om", secret: "rRQ26GcsZzoEhbrP2
 // itself says the session is "paid". A product with a file field cannot be bought while that env var is empty (no money for nothing).
 // A product without a file field (physical, made to order) needs none.
 // page = where the buyer returns (thanks + cancel); default /shop.
+// baisa 0 = not priced yet: live keys refuse; sandbox (previews) charges a 0.100 test amount so the flow can be walked.
 export const PRODUCTS = {
   "chimera-kit": { name: "Chimera Kit", baisa: 30000, file: "KIT_URL" },                                       // 30.000 OMR (1 OMR = 1000 baisa)
-  "animation-guide": { name: "Animated Video System", baisa: 9900, file: "GUIDE_ANIM_URL", page: "/store" },   // 9.900 OMR PLACEHOLDER (his price word pending)
+  "animation-guide": { name: "Animated Video System", baisa: 0, file: "GUIDE_ANIM_URL", page: "/store/animation" },   // baisa 0 = NOT PRICED (his word pending): live checkout refuses; also set PRICE_OMR in store/animation/index.html
 };
 const clean = (v, max) => String(v ?? "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, max);
 export const env = () => ({ base: process.env.THAWANI_BASE || UAT.base, secret: process.env.THAWANI_SECRET_KEY || UAT.secret, pub: process.env.THAWANI_PUBLISHABLE_KEY || UAT.pub });
@@ -27,6 +28,7 @@ export default async function handler(req, res) {
   if (b.company) return res.status(200).json({ ok: true });   // bot trap
   const p = Object.hasOwn(PRODUCTS, b.product ?? "") ? PRODUCTS[b.product] : null; if (!p) return res.status(400).json({ error: "unknown product" });
   const k = env();
+  if (!p.baisa && !isSandbox(k)) return res.status(503).json({ error: "المنتج يتجهّز، راسلنا على الواتساب +968 7705 6051 / Not available yet, WhatsApp +968 7705 6051" });
   if (p.file && !isSandbox(k) && !fileFor(b.product)) return res.status(503).json({ error: "المنتج يتجهّز، راسلنا على الواتساب +968 7705 6051 / Not available yet, WhatsApp +968 7705 6051" });
   const name = clean(b.name, 80), email = clean(b.email, 120).toLowerCase(), phone = clean(b.phone, 20);
   if (!name || !/^\S+@\S+\.\S+$/.test(email) || !/^\+?\d{8,15}$/.test(phone.replace(/[\s-]/g, ""))) return res.status(400).json({ error: "name, email and phone required" });
@@ -34,7 +36,7 @@ export default async function handler(req, res) {
   const ref = "AV" + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 6).toUpperCase();
   const host = `https://${req.headers["x-forwarded-host"] || req.headers.host || "alvvoayad.com"}`;
   const r = await fetch(`${k.base}/api/v1/checkout/session`, { method: "POST", headers: { "thawani-api-key": k.secret, "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({ client_reference_id: ref, mode: "payment", products: [{ name: p.name, quantity: 1, unit_amount: p.baisa }],
+    body: JSON.stringify({ client_reference_id: ref, mode: "payment", products: [{ name: p.name, quantity: 1, unit_amount: p.baisa || 100 }],
       success_url: `${host}${p.page || "/shop"}/thanks/?ref=${ref}`, cancel_url: `${host}${p.page || "/shop"}/?cancel=1`,
       metadata: { "Customer name": name, "Customer email": email, "Customer phone": phone, "order id": ref, product: b.product } }) }).catch(() => null);
   const j = r ? await r.json().catch(() => ({})) : {};

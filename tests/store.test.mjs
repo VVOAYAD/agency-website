@@ -115,13 +115,19 @@ test("animation-guide: live keys, no GUIDE_ANIM_URL -> refuses before any Thawan
   setEnv({ ...LIVE, KIT_URL: KIT }); reply({ success: true, data: { session_id: "x" } });
   const r = await buy({ product: "animation-guide" }); assert.equal(r.code, 503); assert.equal(calls.length, 0);
 });
-test("animation-guide: link set -> its own price, returns to /store", async () => {
+test("animation-guide: not priced (baisa 0) -> live refuses before any Thawani session, even with its file set", async () => {
+  setEnv({ ...LIVE, GUIDE_ANIM_URL: GUIDE }); reply({ success: true, data: { session_id: "x" } });
+  assert.equal(PRODUCTS["animation-guide"].baisa, 0);
+  const r = await buy({ product: "animation-guide" }); assert.equal(r.code, 503); assert.equal(calls.length, 0);
+});
+test("animation-guide: priced + link set -> its own price, returns to /store/animation", async (t) => {
+  PRODUCTS["animation-guide"].baisa = 12000; t.after(() => { PRODUCTS["animation-guide"].baisa = 0; });
   setEnv({ ...LIVE, GUIDE_ANIM_URL: GUIDE }); reply({ success: true, code: 2004, data: { session_id: "checkout_g" } });
   const r = await buy({ product: "animation-guide" }); assert.equal(r.code, 200);
   const sent = JSON.parse(calls[0].init.body);
   assert.equal(sent.products[0].unit_amount, PRODUCTS["animation-guide"].baisa); assert.equal(sent.metadata.product, "animation-guide");
-  assert.equal(sent.success_url, `https://alvvoayad.com/store/thanks/?ref=${sent.client_reference_id}`);
-  assert.equal(sent.cancel_url, "https://alvvoayad.com/store/?cancel=1");
+  assert.equal(sent.success_url, `https://alvvoayad.com/store/animation/thanks/?ref=${sent.client_reference_id}`);
+  assert.equal(sent.cancel_url, "https://alvvoayad.com/store/animation/?cancel=1");
 });
 test("animation-guide paid -> its own file, never the Chimera Kit's", async () => {
   setEnv({ ...LIVE, KIT_URL: KIT, GUIDE_ANIM_URL: GUIDE }); reply(session({ payment_status: "paid" }, { product: "animation-guide" }));
