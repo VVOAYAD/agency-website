@@ -2,7 +2,10 @@
 // The price comes from PRODUCTS below, never from the browser. Customer details go to Thawani as metadata (their requirement).
 // Keys: THAWANI_SECRET_KEY / THAWANI_PUBLISHABLE_KEY / THAWANI_BASE in Vercel env. Without them it runs on Thawani's PUBLIC UAT test keys (sandbox, no real money).
 const UAT = { base: "https://uatcheckout.thawani.om", secret: "rRQ26GcsZzoEhbrP2HZvLYDbn9C9et", pub: "HGvTMLDssJghr9tlN9gr4DVYt0qyBy" };
-export const PRODUCTS = { "chimera-kit": { name: "Chimera Kit", baisa: 30000 } };   // 30.000 OMR (1 OMR = 1000 baisa)
+export const PRODUCTS = {   // 1 OMR = 1000 baisa · page = where the buyer returns (thanks + cancel)
+  "chimera-kit": { name: "Chimera Kit", baisa: 30000, page: "/shop" },                 // 30.000 OMR
+  "animation-guide": { name: "Animated Explainer Guide", baisa: 9900, page: "/store" }, // 9.900 OMR, PLACEHOLDER price (his word pending)
+};
 const clean = (v, max) => String(v ?? "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, max);
 export const env = () => ({ base: process.env.THAWANI_BASE || UAT.base, secret: process.env.THAWANI_SECRET_KEY || UAT.secret, pub: process.env.THAWANI_PUBLISHABLE_KEY || UAT.pub });
 
@@ -19,7 +22,7 @@ export default async function handler(req, res) {
   const k = env();
   const r = await fetch(`${k.base}/api/v1/checkout/session`, { method: "POST", headers: { "thawani-api-key": k.secret, "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({ client_reference_id: ref, mode: "payment", products: [{ name: p.name, quantity: 1, unit_amount: p.baisa }],
-      success_url: `${host}/shop/thanks/?ref=${ref}`, cancel_url: `${host}/shop/?cancel=1`,
+      success_url: `${host}${p.page}/thanks/?ref=${ref}`, cancel_url: `${host}${p.page}/?cancel=1`,
       metadata: { "Customer name": name, "Customer email": email, "Customer phone": phone, "order id": ref, product: b.product } }) });
   const j = await r.json().catch(() => ({}));
   if (!j.success || !j.data?.session_id) return res.status(502).json({ error: "payment page unavailable, try again", code: j.code });
