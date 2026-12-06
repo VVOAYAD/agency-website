@@ -100,7 +100,7 @@ const pr=PRICE_OMR?PRICE_OMR.toFixed(3):null;
 document.querySelectorAll(".pz").forEach(x=>x.innerHTML=pr?"<span class=a>"+pr+" ر.ع</span><span class=e>"+pr+" OMR</span>":"<span class=a>قريباً</span><span class=e>Soon</span>");
 document.querySelectorAll(".pay").forEach(x=>x.textContent=pr?"ادفع "+pr+" ر.ع / Pay "+pr+" OMR":"");
 if(pr){const g=document.getElementById("gcc");g.hidden=false;g.textContent="≈ "+Math.round(PRICE_OMR*9.75)+" SAR · ≈ "+Math.round(PRICE_OMR*9.55)+" AED";}
-else{document.getElementById("f").hidden=true;document.getElementById("wa").hidden=false;document.querySelector("#buy .note").hidden=true;document.querySelectorAll(".hero .buy,.bar .buy").forEach(b=>{b.innerHTML="<span class=a>احجز نسختك</span><span class=e>Reserve</span>"});}
+else{document.getElementById("f").hidden=true;document.getElementById("wa").hidden=false;document.querySelector("#buy .note").hidden=true;document.querySelectorAll("#buy .sub").forEach(x=>x.hidden=true);document.querySelectorAll(".hero .buy,.bar .buy").forEach(b=>{b.innerHTML="<span class=a>احجز نسختك</span><span class=e>Reserve</span>"});}
 const f=document.getElementById('f'),e=document.getElementById('e');
 if(location.search.includes('cancel=1'))e.textContent='ما تم الدفع، تقدر تحاول مرة ثانية. / Payment cancelled.';
 f.addEventListener('submit',async ev=>{ev.preventDefault();e.textContent='';const d=Object.fromEntries(new FormData(f));d.agree=f.agree.checked;d.product='animation-guide';
