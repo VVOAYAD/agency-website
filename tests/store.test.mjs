@@ -1,5 +1,6 @@
 // Store delivery: a download link only for a session Thawani itself reports as paid. Run: npm test (node --test, no deps).
-// Fixtures are real Thawani UAT responses captured 2026-12-06 (GET /api/v1/checkout/reference/<ref>), only payment_status varied.
+// Fixtures are real Thawani UAT responses captured 2026-12-06 (GET /api/v1/checkout/reference/<ref>), only payment_status varied;
+// the "paid" shape was confirmed on a real UAT test-card payment (ref AVMXBGFIE76ROK): same keys, payment_status "paid", metadata.product kept.
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import order from "../api/order.js";
