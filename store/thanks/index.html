@@ -17,7 +17,7 @@ const ref=(new URLSearchParams(location.search).get('ref')||'').replace(/[^A-Za-
 const esc=s=>String(s||'').replace(/[<>&"]/g,'');
 async function check(n){const r=await fetch('/api/order?ref='+ref);const j=await r.json().catch(()=>({}));
 if(j.paid){t.innerHTML='شكراً'+(j.name?'، '+esc(j.name):'')+' <span class="dot">.</span>';
-c.innerHTML='<p>تم الدفع. رقم طلبك: <b dir="ltr">'+ref+'</b>، الفاتورة <b dir="ltr">'+esc(j.invoice)+'</b></p>'+(j.download?'<a class="btn" href="'+esc(j.download)+'">حمّل '+esc(j.product||'الملف')+'</a><p class="muted">افتح الدليل وابدأ من الخطوة الأولى.</p>':'<p>بنرسل لك رابط التحميل على إيميلك وواتسابك خلال ساعة.</p>')+'<p class="muted">Payment received. Order '+ref+'.</p>';return}
+c.innerHTML='<p>تم الدفع. رقم طلبك: <b dir="ltr">'+ref+'</b>، الفاتورة <b dir="ltr">'+esc(j.invoice)+'</b></p>'+(j.download?'<a class="btn" href="'+esc(j.download)+'">حمّل '+esc(j.product||'الملف')+'</a><p class="muted">افتح ملف START-HERE وابدأ من الخطوة الأولى.</p>':'<p>بنرسل لك رابط التحميل على إيميلك وواتسابك خلال ساعة.</p>')+'<p class="muted">Payment received. Order '+ref+'.</p>';return}
 if(n<6&&j.status!=='cancelled'){setTimeout(()=>check(n+1),2500);return}
 t.textContent='ما تأكد الدفع';c.innerHTML='<p>إذا انخصم المبلغ، راسلنا على الواتساب <a href="https://wa.me/96877056051" dir="ltr">+968 7705 6051</a> مع رقم الطلب <b dir="ltr">'+ref+'</b>.</p>';}
 ref?check(0):(t.textContent='ما فيه رقم طلب');
