@@ -5,7 +5,11 @@ const UAT = { base: "https://uatcheckout.thawani.om", secret: "rRQ26GcsZzoEhbrP2
 // file = the name of the Vercel env var that holds that product's download link (https). api/order.js hands it out only after Thawani
 // itself says the session is "paid". A product with a file field cannot be bought while that env var is empty (no money for nothing).
 // A product without a file field (physical, made to order) needs none.
-export const PRODUCTS = { "chimera-kit": { name: "Chimera Kit", baisa: 30000, file: "KIT_URL" } };   // 30.000 OMR (1 OMR = 1000 baisa)
+// page = where the buyer returns (thanks + cancel); default /shop.
+export const PRODUCTS = {
+  "chimera-kit": { name: "Chimera Kit", baisa: 30000, file: "KIT_URL" },                                       // 30.000 OMR (1 OMR = 1000 baisa)
+  "animation-guide": { name: "Animated Video System", baisa: 9900, file: "GUIDE_ANIM_URL", page: "/store" },   // 9.900 OMR PLACEHOLDER (his price word pending)
+};
 const clean = (v, max) => String(v ?? "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, max);
 export const env = () => ({ base: process.env.THAWANI_BASE || UAT.base, secret: process.env.THAWANI_SECRET_KEY || UAT.secret, pub: process.env.THAWANI_PUBLISHABLE_KEY || UAT.pub });
 // Sandbox = test money. A test-card payment must never unlock a real file (previews run on these keys).
@@ -31,7 +35,7 @@ export default async function handler(req, res) {
   const host = `https://${req.headers["x-forwarded-host"] || req.headers.host || "alvvoayad.com"}`;
   const r = await fetch(`${k.base}/api/v1/checkout/session`, { method: "POST", headers: { "thawani-api-key": k.secret, "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({ client_reference_id: ref, mode: "payment", products: [{ name: p.name, quantity: 1, unit_amount: p.baisa }],
-      success_url: `${host}/shop/thanks/?ref=${ref}`, cancel_url: `${host}/shop/?cancel=1`,
+      success_url: `${host}${p.page || "/shop"}/thanks/?ref=${ref}`, cancel_url: `${host}${p.page || "/shop"}/?cancel=1`,
       metadata: { "Customer name": name, "Customer email": email, "Customer phone": phone, "order id": ref, product: b.product } }) }).catch(() => null);
   const j = r ? await r.json().catch(() => ({})) : {};
   if (!j.success || !j.data?.session_id) return res.status(502).json({ error: "payment page unavailable, try again", code: j.code });

@@ -22,7 +22,7 @@ const down = () => { globalThis.fetch = async (url) => { calls.push({ url }); th
 const run = async (h, req) => { const res = { code: 0, body: null, headers: {}, status(c) { this.code = c; return this; }, json(b) { this.body = b; return this; }, setHeader(k, v) { this.headers[k] = v; } }; await h(req, res); return res; };
 const ask = (ref = REF) => run(order, { query: { ref } });
 const buy = (body) => run(checkout, { method: "POST", headers: { host: "alvvoayad.com" }, body: { product: "chimera-kit", name: "Test Buyer", email: "t@example.com", phone: "+96890000000", agree: true, ...body } });
-const setEnv = (vars) => { for (const k of ["THAWANI_BASE", "THAWANI_SECRET_KEY", "THAWANI_PUBLISHABLE_KEY", "KIT_URL"]) delete process.env[k]; Object.assign(process.env, vars); };
+const setEnv = (vars) => { for (const k of ["THAWANI_BASE", "THAWANI_SECRET_KEY", "THAWANI_PUBLISHABLE_KEY", "KIT_URL", "GUIDE_ANIM_URL"]) delete process.env[k]; Object.assign(process.env, vars); };
 beforeEach(() => { calls = []; setEnv({}); });
 
 // --- order: what the thanks page gets ---
@@ -58,7 +58,7 @@ test("ref is reduced to letters and digits before it reaches Thawani; empty -> 4
 });
 test("paid but product unknown or missing -> no link (never falls back to the Chimera Kit)", async () => {
   setEnv({ ...LIVE, KIT_URL: KIT });
-  for (const product of ["animation-guide", undefined, "__proto__", "toString", "constructor"]) {
+  for (const product of ["not-a-product", undefined, "__proto__", "toString", "constructor"]) {
     reply(session({ payment_status: "paid" }, { product })); assert.equal((await ask()).body.download, null, String(product));
   }
 });
@@ -96,7 +96,7 @@ test("sandbox keys + no link -> still opens a test session (previews stay testab
 });
 test("unknown product -> 400", async () => {
   setEnv({ ...LIVE, KIT_URL: KIT }); reply({});
-  for (const product of ["animation-guide", "__proto__", undefined]) assert.equal((await buy({ product })).code, 400);
+  for (const product of ["not-a-product", "__proto__", undefined]) assert.equal((await buy({ product })).code, 400);
   assert.equal(calls.length, 0);
 });
 test("Thawani unreachable at checkout -> 502", async () => {
@@ -107,4 +107,23 @@ test("every product with a file field names an env var, and fileFor reads only t
     assert.match(p.file, /^[A-Z][A-Z0-9_]*_URL$/, id);
     assert.equal(fileFor(id, { [p.file]: KIT }), KIT); assert.equal(fileFor(id, { OTHER_URL: KIT }), null);
   }
+});
+
+// --- second product: Animated Video System on the hidden /store page ---
+const GUIDE = "https://example.com/guide.zip?export=download&id=g";
+test("animation-guide: live keys, no GUIDE_ANIM_URL -> refuses before any Thawani session (KIT_URL does not count)", async () => {
+  setEnv({ ...LIVE, KIT_URL: KIT }); reply({ success: true, data: { session_id: "x" } });
+  const r = await buy({ product: "animation-guide" }); assert.equal(r.code, 503); assert.equal(calls.length, 0);
+});
+test("animation-guide: link set -> its own price, returns to /store", async () => {
+  setEnv({ ...LIVE, GUIDE_ANIM_URL: GUIDE }); reply({ success: true, code: 2004, data: { session_id: "checkout_g" } });
+  const r = await buy({ product: "animation-guide" }); assert.equal(r.code, 200);
+  const sent = JSON.parse(calls[0].init.body);
+  assert.equal(sent.products[0].unit_amount, PRODUCTS["animation-guide"].baisa); assert.equal(sent.metadata.product, "animation-guide");
+  assert.equal(sent.success_url, `https://alvvoayad.com/store/thanks/?ref=${sent.client_reference_id}`);
+  assert.equal(sent.cancel_url, "https://alvvoayad.com/store/?cancel=1");
+});
+test("animation-guide paid -> its own file, never the Chimera Kit's", async () => {
+  setEnv({ ...LIVE, KIT_URL: KIT, GUIDE_ANIM_URL: GUIDE }); reply(session({ payment_status: "paid" }, { product: "animation-guide" }));
+  assert.equal((await ask()).body.download, GUIDE);
 });
