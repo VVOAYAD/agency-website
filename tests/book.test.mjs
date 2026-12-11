@@ -65,6 +65,16 @@ test("every WhatsApp CTA opens a prefilled Arabic message about the 7 tricks + w
   }
 });
 
+// Vercel Web Analytics (enabled on agency-website 2026-12-12, included in Pro; his yes 12-12). Page views are automatic once the script loads;
+// the two clicks are custom events: window.va('event', { name }) — the call @vercel/analytics track() makes.
+test("analytics: Vercel script + whatsapp_click and pdf_download events", o, () => {
+  assert.match(html, /<script[^>]+src=["']\/_vercel\/insights\/script\.js["']/i, "insights script");
+  assert.match(html, /window\.va\s*=\s*window\.va\s*\|\|/, "va queue stub before the script loads");
+  assert.match(html, /['"]whatsapp_click['"]/, "whatsapp_click event");
+  assert.match(html, /['"]pdf_download['"]/, "pdf_download event");
+  assert.doesNotMatch(html, /googletagmanager|gtag\(|fbq\(|plausible|posthog|clarity\.ms/i, "no other trackers");
+});
+
 test("nothing invented: no price, testimonials or download counts", o, () => {
   const body = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, "");
   assert.doesNotMatch(body, /(ر\.ع|ريال|OMR|\bUSD\b|\$\s?\d|\d+\s?\$)/i, "price");
