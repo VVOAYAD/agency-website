@@ -9,7 +9,7 @@ GitHub: https://github.com/VVOAYAD/agency-website
 
 ## Stack
 - Single `index.html` (CSS + JS inline — no build step)
-- Hosting: Vercel (auto-deploys from GitHub push)
+- Hosting: Vercel project agency-website (auto-deploys from GitHub push). NOT the project "alvvoayad", a stale duplicate: env vars set there do nothing on the live domain (2026-12-12)
 - Domain: Cloudflare DNS → alvvoayad.com
 - No Supabase — static site, no database
 

@@ -74,3 +74,5 @@ Unverified: Chimera slide (r3-chimera.png is the close, not Chimera) · sound ·
 - [ ] "Add basic analytics/events if the site already has them … Don't add new tracking tools without asking me" — site has NONE (/_vercel/insights 404, no tags). Events wait on his pick.
 - [ ] "Leave a clean place to plug in email capture and payment later. Do not invent a price, testimonials, or download counts" — email: api/waitlist.js (Vercel Blob, private) takes a new interest "book"; payment: api/checkout.js PRODUCTS (Thawani) like /store. Test blocks price/testimonial/count text.
 - Live URL form: www.alvvoayad.com/book (apex 307s to www). Bio link should be the www form.
+- [x] 2026-12-12 "Can u make an mcp and i connect you with muse ?" — drop box at /api/muse (deliver_file + book_status, bearer key in Vercel env on agency-website). Files stage privately; `node tools/muse-pull.mjs` pulls into book/, runs the checks, posts the review. Proven live: auth, 3 MB inline PDF, url fetch, private-address and fake-file refusals.
+- [ ] When /book ships: security headers for /book (it shares the origin with checkout).
