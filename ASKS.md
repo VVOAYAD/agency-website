@@ -67,3 +67,10 @@ Unverified: Chimera slide (r3-chimera.png is the close, not Chimera) · sound ·
 - [ ] PAID-ORDER ALERT — a buyer who never reaches the thanks page gets nothing and nobody is told (laptop owns api/order.js). Open.
 - [ ] Reel v3 from the PC → same two paths store/animation/sample.mp4 + .webp.
 - Chimera Kit: KIT_URL empty → its live checkout now refuses instead of taking 30 OMR (store-delivery). /shop page itself untouched.
+
+## BOOK — alvvoayad.com/book (student funnel for @almoayad.ai, NOT the ALVVO studio)
+- [ ] 2026-12-12 "Prepare a new route at alvvoayad.com/book for the landing page, and serve the PDF at alvvoayad.com/book/sample-7-tricks.pdf … deploy them as-is, adapting only what's needed" — WAITING ON Muse's index.html + sample-7-tricks.pdf. Drop both in book/, then: relative links → /book/…, head gets title/description/canonical/OG (og:image 1200×630 rendered from the hero → book/og.png), WhatsApp CTAs get ?text=, `npm test` (tests/book.test.mjs, 8 checks, proven red on a broken page) green → push main → curl + phone/desktop screenshots of the live URLs.
+- [ ] "Do NOT change the existing ALVVO homepage or its WhatsApp CTAs" — diff before push must touch only book/ (+ tests, ASKS).
+- [ ] "Add basic analytics/events if the site already has them … Don't add new tracking tools without asking me" — site has NONE (/_vercel/insights 404, no tags). Events wait on his pick.
+- [ ] "Leave a clean place to plug in email capture and payment later. Do not invent a price, testimonials, or download counts" — email: api/waitlist.js (Vercel Blob, private) takes a new interest "book"; payment: api/checkout.js PRODUCTS (Thawani) like /store. Test blocks price/testimonial/count text.
+- Live URL form: www.alvvoayad.com/book (apex 307s to www). Bio link should be the www form.
