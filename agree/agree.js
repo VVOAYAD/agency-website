@@ -118,10 +118,11 @@
     };
     size(); window.addEventListener("resize", size);
     const at = (e) => { const r = c.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
-    c.addEventListener("pointerdown", (e) => { e.preventDefault(); c.setPointerCapture(e.pointerId); drawing = true; last = at(e); hint.style.display = "none";
+    c.addEventListener("pointerdown", (e) => { e.preventDefault(); try { c.setPointerCapture(e.pointerId); } catch {} drawing = true; last = at(e); hint.style.display = "none";
       ctx.beginPath(); ctx.arc(last.x, last.y, 1.1, 0, Math.PI * 2); ctx.fillStyle = "#14161c"; ctx.fill(); pts++; });
     c.addEventListener("pointermove", (e) => { if (!drawing) return; e.preventDefault();
-      for (const ev of e.getCoalescedEvents ? e.getCoalescedEvents() : [e]) { const p = at(ev);
+      const list = (e.getCoalescedEvents && e.getCoalescedEvents()) || [];
+      for (const ev of list.length ? list : [e]) { const p = at(ev);
         ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); last = p; pts++; } });
     const end = () => { drawing = false; };
     c.addEventListener("pointerup", end); c.addEventListener("pointercancel", end); c.addEventListener("pointerleave", end);

@@ -54,6 +54,8 @@ export default async function handler(req, res) {
 
   const raw = await read(base + "terms.json");
   if (!raw) return notFound();
+  const done = await read(base + "signed.json");
+  if (done) return res.status(409).json({ error: "هذه الاتفاقية موقّعة من قبل.", signed: JSON.parse(done) });
   const terms = JSON.parse(raw), hash = sha(raw);
   if (src.hash !== hash) return res.status(409).json({ error: "تغيّر نص الاتفاقية منذ فتحت الصفحة. أعد تحميلها واقرأ النص الجديد قبل التوقيع.", reload: true });
 
