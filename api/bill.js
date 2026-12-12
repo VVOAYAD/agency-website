@@ -6,12 +6,23 @@
 import { env, isSandbox } from "./checkout.js";
 import { accepted } from "./agree.js";
 
+// What an Omani invoice must show (Consumer Protection Exec. Reg. 77/2017 Art 12, per the CPA checklist in papers/_research.md §5):
+// issue date, itemised price, taxes, delivery time, warranty/maintenance period. Legal name, CR, address, signature and stamp come
+// from the private agreement record (never in this public repo) and show when the bill is opened with its secret link.
+const ALFARSI_LINES = {
+  date: "2026-12-12", date_ar: "12 ديسمبر 2026",
+  lines: [{ t: "إنشاء نظام إدارة الحجوزات وتسليمه", d: "رسوم لمرة واحدة، وفق الاتفاقية رقم ALV-AGR-2026-002، وتشمل الاستضافة والنسخ الاحتياطي والصيانة والدعم.", baisa: 120000 }],
+  words: "مائة وعشرون ريالًا عُمانيًا فقط لا غير.",
+  delivery: "النظام جاهز ويعمل على alfarsi-booking-system.vercel.app، ويُسلَّم حساب مسؤول النظام عند الموافقة.",
+  warranty: "إصلاح الأعطال والصيانة والدعم مشمولة طوال مدة الاتفاقية (سنة تتجدد سنويًا).",
+};
+
 export const BILLS = {
   // Alfarsi booking system: build 120.000 one time, no monthly fee (his call 12-12). The terms are accepted on this same page
   // (agreement ALV-AGR-2026-002, opened with its secret link ?t=), and the card payment is refused until they are.
   // His try of the one-link flow (12-12, link in ~/.claude/secrets/alfarsi-agreement.env): remove with ALV-AGR-TEST-0013 after he tries it.
-  "ALV-INV-TEST-0001": { client: "اختبار", title: "اختبار الرابط الواحد", en: "Link test", baisa: 120000, paid: null, agreement: "ALV-AGR-TEST-0013" },
-  "ALV-INV-2026-004": { client: "الفارسي", title: "نظام إدارة الحجوزات: رسوم الإنشاء (مرة واحدة)", en: "Alfarsi booking system", baisa: 120000, paid: null, agreement: "ALV-AGR-2026-002" },
+  "ALV-INV-TEST-0001": { client: "اختبار", title: "اختبار الرابط الواحد", en: "Link test", baisa: 120000, paid: null, agreement: "ALV-AGR-TEST-0013", ...ALFARSI_LINES },
+  "ALV-INV-2026-004": { client: "الفارسي", title: "نظام إدارة الحجوزات: رسوم الإنشاء (مرة واحدة)", en: "Alfarsi booking system", baisa: 120000, paid: null, agreement: "ALV-AGR-2026-002", ...ALFARSI_LINES },
 };
 
 export const billNo = (s) => String(s ?? "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 30);
@@ -33,6 +44,8 @@ export default async function handler(req, res) {
     if (!b) return res.status(404).json({ error: "bill not found" });
     const agreed = b.agreement ? await accepted(b.agreement).catch(() => false) : undefined;
     return res.status(200).json({ no, client: b.client, title: b.title, amount: (b.baisa / 1000).toFixed(3), paid: b.paid || null,
+      date: b.date, date_ar: b.date_ar, lines: (b.lines || []).map((l) => ({ t: l.t, d: l.d, amount: (l.baisa / 1000).toFixed(3) })),
+      words: b.words, delivery: b.delivery, warranty: b.warranty,
       agreement: b.agreement || undefined, agreed, sandbox: isSandbox(k) || undefined });
   }
   if (req.method !== "POST") return res.status(405).json({ error: "GET or POST only" });
@@ -44,9 +57,10 @@ export default async function handler(req, res) {
   if (b.agreement && !(await accepted(b.agreement).catch(() => false))) return res.status(409).json({ error: "وافق على الاتفاقية أولًا، ثم ادفع.", agree: true });
   const ref = no.replace(/-/g, "") + "X" + Date.now().toString(36).toUpperCase();
   const host = `https://${req.headers["x-forwarded-host"] || req.headers.host || "alvvoayad.com"}`;
+  const key = /^[A-Za-z0-9_-]{32,64}$/.test(String(body.t || "")) ? `&t=${body.t}` : ""; // keeps the full invoice view after Thawani
   const r = await fetch(`${k.base}/api/v1/checkout/session`, { method: "POST", headers: { "thawani-api-key": k.secret, "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({ client_reference_id: ref, mode: "payment", products: [{ name: `${b.en} ${no}`.slice(0, 40), quantity: 1, unit_amount: b.baisa }],
-      success_url: `${host}/bill/?no=${no}&ref=${ref}`, cancel_url: `${host}/bill/?no=${no}&cancel=1`,
+      success_url: `${host}/bill/?no=${no}&ref=${ref}${key}`, cancel_url: `${host}/bill/?no=${no}&cancel=1${key}`,
       metadata: { "Customer name": b.en, bill: no, "order id": ref } }) }).catch(() => null);
   const j = r ? await r.json().catch(() => ({})) : {};
   if (!j.success || !j.data?.session_id) return res.status(502).json({ error: "payment page unavailable, try again", code: j.code });

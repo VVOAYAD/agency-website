@@ -53,3 +53,11 @@ test("paid check: only a Thawani session for a known bill counts", async () => {
   mock(() => ({ success: true, data: { client_reference_id: "OTHER", payment_status: "paid", metadata: { bill: "ALV-INV-2026-004" } } }));
   assert.equal((await run("GET", { query: { ref: "R1" } })).code, 404);
 });
+
+test("every bill's lines add up to what is charged, and carry the invoice items the law asks for", () => {
+  for (const [no, b] of Object.entries(BILLS)) {
+    if (!b.lines) continue;
+    assert.equal(b.lines.reduce((a, l) => a + l.baisa, 0), b.baisa, no);
+    for (const k of ["date", "words", "delivery", "warranty"]) assert.ok(b[k], `${no} ${k}`);
+  }
+});

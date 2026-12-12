@@ -1,5 +1,6 @@
 // Agreements by link (alvvoayad.com/agree). Run from this repo; reads the Blob key from ~/.claude/secrets/agency-blob.env.
 //   node tools/agree.mjs push <terms.json> [--as <NO>]  upload a new agreement text, print its private link
+//   node tools/agree.mjs update <terms.json> <link>       new text behind a link already sent (refused once accepted)
 //   node tools/agree.mjs status <NO>                     who signed what, when (or still waiting)
 //   node tools/agree.mjs delete <NO>                     remove an agreement and its signature (TEST numbers only)
 // terms.json comes from the papers system:  python build_system_agreement.py clients/<client>.json --web
@@ -24,6 +25,18 @@ if (cmd === "push") {
   const key = crypto.randomBytes(24).toString("base64url");
   await put(`agreements/${no}/${key}/terms.json`, JSON.stringify(terms), { access: "private", addRandomSuffix: false, allowOverwrite: false, contentType: "application/json" });
   console.log(`${SITE}/agree/?no=${no}&t=${key}`);
+} else if (cmd === "update") {
+  const u = new URL(rest[0]);
+  const bill = u.searchParams.get("no"), key = u.searchParams.get("t");
+  const terms = JSON.parse(fs.readFileSync(arg, "utf8"));
+  // a bill link carries the bill number; the agreement number is inside the text
+  const no = String(u.pathname.startsWith("/agree") ? bill : (rest[1] || terms.no)).toUpperCase();
+  terms.no = no;
+  const { blobs } = await list({ prefix: `agreements/${no}/${key}/` });
+  if (!blobs.some((b) => b.pathname.endsWith("/terms.json"))) throw new Error("no such link");
+  if (blobs.some((b) => b.pathname.endsWith("/signed.json"))) throw new Error("already accepted: the text can't change");
+  await put(`agreements/${no}/${key}/terms.json`, JSON.stringify(terms), { access: "private", addRandomSuffix: false, allowOverwrite: true, contentType: "application/json" });
+  console.log("updated", no, "…" + key.slice(-4));
 } else if (cmd === "status") {
   const no = String(arg).toUpperCase();
   const { blobs } = await list({ prefix: `agreements/${no}/` });

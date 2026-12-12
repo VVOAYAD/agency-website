@@ -1,61 +1,119 @@
-<!doctype html><html lang="ar"><head><meta charset="utf-8" /><title>فاتورة — alvvo</title><meta name="robots" content="noindex" /><meta name="referrer" content="no-referrer" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8" /><title>فاتورة — alvvo</title><meta name="robots" content="noindex" /><meta name="referrer" content="no-referrer" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" /><meta name="theme-color" content="#06060A" />
 <style>
-:root{--bg:#06060A;--ember:#FF6A2E;--bone:#F5E9D8;--muted:#9DA3AB;--line:#1F2227}*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#d7d2c6;font-family:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.7}
-.wrap{max-width:560px;margin:0 auto;padding:56px 24px 96px}h1{font-size:2rem;font-weight:600;margin:0 0 4px;color:#fff}h2{font-size:1.05rem;font-weight:600;color:#fff;margin:0 0 12px}
-a{color:var(--ember)}.muted{color:var(--muted);font-size:.9rem}.dot{color:var(--ember)}.nav{font-size:.85rem;margin-bottom:28px}.nav a{color:var(--muted);text-decoration:none;margin-inline-end:16px}
-.ar{direction:rtl;text-align:right}.card{border:1px solid var(--line);border-radius:18px;padding:24px;margin:24px 0;background:#0c0d12}
-dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:0}dt{color:var(--muted)}dd{margin:0;color:#fff}.price{font-size:1.6rem;font-weight:600}
-.btn{display:block;text-align:center;text-decoration:none;margin-top:22px;padding:14px 22px;border-radius:999px;border:0;background:var(--bone);color:#06060A;font-weight:600;font-size:1rem;cursor:pointer;width:100%;font-family:inherit}.btn[disabled]{opacity:.5}
-.err{color:#ff8a6a;margin-top:6px;min-height:1.2em;font-size:.9rem}html{background:#06060A}
-details.full{border:1px solid var(--line);border-radius:18px;background:#0c0d12;margin:24px 0}
-details.full summary{cursor:pointer;list-style:none;padding:18px 24px;color:#fff;font-weight:600;display:flex;justify-content:space-between;gap:12px}
+:root{--bg:#06060A;--ember:#FF6A2E;--bone:#F5E9D8;--muted:#9DA3AB;--line:#1F2227;--paper:#FBF8F3;--ink:#16171B;--ink2:#5E6168;--rule:#E6DFD3}
+*{box-sizing:border-box}html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:#d7d2c6;font-family:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Roboto,Helvetica,Arial,sans-serif;line-height:1.7}
+.wrap{max-width:640px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 18px max(72px,env(safe-area-inset-bottom))}
+a{color:var(--ember)}.muted{color:var(--muted);font-size:.88rem}bdi{unicode-bidi:isolate}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.brand{letter-spacing:.32em;font-weight:600;color:#fff;font-size:.95rem;direction:ltr;text-decoration:none}
+/* the invoice sheet */
+.sheet{background:var(--paper);color:var(--ink);border-radius:22px;padding:30px 26px 24px;box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
+.sh-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:18px;border-bottom:1.5px solid var(--ink)}
+.sh-brand{letter-spacing:.3em;font-weight:700;font-size:1rem;direction:ltr}.sh-kind{font-size:1.45rem;font-weight:700;margin:2px 0 0;line-height:1.3}
+.chip{display:inline-block;font-size:.78rem;font-weight:600;padding:5px 11px;border-radius:999px;white-space:nowrap;background:#FFE7DC;color:#B4400F}.chip.ok{background:#E3F3E6;color:#1F7A37}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px 0;border-bottom:1px solid var(--rule);font-size:.86rem}
+.meta span{display:block;color:var(--ink2);font-size:.76rem}.meta b{font-weight:600}.ref{color:#C2470E}
+.parties{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--rule);font-size:.88rem;line-height:1.65}
+.parties .k{color:var(--ink2);font-size:.76rem;display:block;margin-bottom:2px}.parties .n{font-weight:700;font-size:1rem}.parties .d{color:var(--ink2)}
+table{width:100%;border-collapse:collapse;margin-top:6px;font-size:.9rem}
+th{font-size:.76rem;color:var(--ink2);font-weight:600;text-align:right;padding:12px 0 8px;border-bottom:1px solid var(--ink)}
+th.num,td.num{text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums;padding-inline-start:12px}
+td{padding:12px 0;border-bottom:1px solid var(--rule);vertical-align:top}td .d{display:block;color:var(--ink2);font-size:.8rem;margin-top:3px}
+tr.tot td{border-bottom:0;padding-top:14px;font-weight:700;font-size:1.05rem}tr.tot td.num{font-size:1.35rem}
+.words{font-size:.8rem;color:var(--ink2);margin:0 0 4px}
+.facts{margin:14px 0 0;padding:14px 0 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.82rem}
+.facts dt{color:var(--ink2)}.facts dd{margin:0}
+.seal{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:18px}
+.seal .who{font-weight:700;font-size:.88rem}.seal .role{color:var(--ink2);font-size:.76rem}.seal img.sig{height:46px;display:block;margin-top:4px}.seal img.st{height:78px;display:block}
+.sh-foot{margin-top:18px;padding-top:12px;border-top:1px solid var(--rule);font-size:.74rem;color:var(--ink2);line-height:1.8}.sh-foot a{color:var(--ink2)}
+/* below the sheet */
+h2{font-size:1.05rem;font-weight:600;color:#fff;margin:0 0 12px}
+.card{border:1px solid var(--line);border-radius:18px;padding:22px;margin:20px 0;background:#0c0d12}
+dl.k{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:0}dl.k dt{color:var(--muted)}dl.k dd{margin:0;color:#fff}
+.btn{display:block;text-align:center;text-decoration:none;margin-top:20px;padding:15px 22px;border-radius:999px;border:0;background:var(--bone);color:#06060A;font-weight:600;font-size:1rem;cursor:pointer;width:100%;font-family:inherit}.btn[disabled]{opacity:.5}
+.btn.ghost{background:none;color:var(--bone);border:1px solid #3a3e45;margin-top:12px}
+.err{color:#ff8a6a;margin-top:6px;min-height:1.2em;font-size:.88rem}
+details.full{border:1px solid var(--line);border-radius:18px;background:#0c0d12;margin:20px 0}
+details.full summary{cursor:pointer;list-style:none;padding:18px 22px;color:#fff;font-weight:600;display:flex;justify-content:space-between;gap:12px}
 details.full summary::-webkit-details-marker{display:none}details.full summary::after{content:"+";color:var(--ember);font-size:1.3rem;line-height:1}details.full[open] summary::after{content:"−"}
-.doc{padding:0 24px 24px;font-size:.94rem}.doc h3{font-size:.98rem;color:#fff;margin:20px 0 6px;font-weight:600}.doc p{margin:0 0 8px}.doc .n{color:var(--muted);margin-inline-end:8px}.doc b{color:#fff;font-weight:600}
+.doc{padding:0 22px 22px;font-size:.94rem}.doc h3{font-size:.98rem;color:#fff;margin:20px 0 6px;font-weight:600}.doc p{margin:0 0 8px}.doc .n{color:var(--muted);margin-inline-end:8px}.doc b{color:#fff;font-weight:600}
 label.f{display:block;margin:0 0 14px}label.f span{display:block;color:var(--muted);font-size:.88rem;margin-bottom:6px}
 input[type=text]{width:100%;font:inherit;font-size:16px;color:#fff;background:#06060A;border:1px solid #2a2e35;border-radius:12px;padding:12px 14px;outline:none}input:focus{border-color:var(--bone)}input.ltr{direction:ltr;text-align:right}
 .check{display:flex;gap:12px;align-items:flex-start;margin:14px 0 0;cursor:pointer}.check input{flex:none;width:22px;height:22px;margin:3px 0 0;accent-color:var(--ember)}
-.notice{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);margin-top:18px;padding-top:14px}.notice p{margin:0 0 8px}
-.okline{margin-top:16px;font-size:.9rem;color:var(--muted)}
-</style></head><body><div class="wrap"><div class="nav"><a href="/">alvvo</a><a href="/refund/">Refunds</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></div>
-<div class="ar"><h1 id="t">فاتورة <span class="dot">.</span></h1><div id="c"><div class="card"><p class="muted">لحظة.</p></div></div>
-<p class="muted">الدفع آمن عبر «ثواني» · ALVVO · <a href="https://wa.me/96877056051">واتساب</a></p></div></div>
+.notice{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);margin-top:18px;padding-top:14px}.notice p{margin:0 0 8px}
+.okline{font-size:.9rem;color:var(--muted);margin:14px 2px 0}
+.foot{margin-top:28px;text-align:center}
+@media (max-width:440px){.sheet{padding:24px 18px 20px}.meta{grid-template-columns:1fr 1fr}.parties{grid-template-columns:1fr}.sh-kind{font-size:1.25rem}}
+@media print{html,body{background:#fff}.wrap{max-width:none;padding:0}.noprint,.top,.foot{display:none!important}.sheet{box-shadow:none;border-radius:0;padding:0}}
+</style></head><body><div class="wrap">
+<header class="top noprint"><a class="brand" href="/">ALVVO</a><span class="muted">فاتورة إلكترونية</span></header>
+<main id="c"><div class="card"><p class="muted">لحظة.</p></div></main>
+<p class="muted foot noprint">الدفع آمن عبر «ثواني» · <a href="https://wa.me/96877056051">واتساب</a></p>
+</div>
 <script src="/agree/agree.js"></script>
 <script>
-// One link for a client: the bill, the agreement's terms, acceptance by click, then card payment (api/bill.js refuses payment
-// until the agreement is accepted; the acceptance record is kept by api/agree.js).
+// One link for a client: the invoice, the agreement's terms, acceptance by click, then card payment. api/bill.js refuses payment
+// until the agreement is accepted (record kept by api/agree.js). With the secret link (?t=) the sheet also shows ALVVO's legal
+// name, CR, address, signature and stamp, read from the private agreement record (never written in this public page).
 const q=new URLSearchParams(location.search),no=(q.get('no')||'').toUpperCase().replace(/[^A-Z0-9-]/g,''),ref=(q.get('ref')||'').replace(/[^A-Za-z0-9]/g,''),key=(q.get('t')||'').replace(/[^A-Za-z0-9_-]/g,'');
-const c=document.getElementById('c'),t=document.getElementById('t'),A=window.AlvvoAgree,esc=A.esc;
+const c=document.getElementById('c'),A=window.AlvvoAgree,esc=A.esc,ltr=A.ltr;
 const wa='<a href="https://wa.me/96877056051">واتساب</a>';
-const billCard=j=>'<div class="card"><dl><dt>رقم الفاتورة</dt><dd dir="ltr" style="text-align:right">'+esc(j.no)+'</dd><dt>إلى</dt><dd>'+esc(j.client)+'</dd><dt>البيان</dt><dd>'+esc(j.title)+'</dd>'
-  +'<dt>المبلغ</dt><dd class="price"><bdi>'+esc(j.amount)+'</bdi> ر.ع.</dd></dl>';
+const msg=(title,body)=>{c.innerHTML='<div class="card"><h2>'+esc(title)+'</h2><p>'+body+'</p></div>'};
+
+function sheet(j,terms,state){
+  const I=terms&&terms.issuer;
+  const from=I?'<span class="n">ALVVO</span><br>'+esc(I.legal)+'<br>سجل تجاري '+ltr(I.cr)+'<br>'+esc(I.town)+'<br>'+ltr(I.email)
+             :'<span class="n">ALVVO</span><br>سلطنة عُمان<br>'+wa;
+  const chip=state==='paid'?'<span class="chip ok">مدفوعة</span>':state==='agreed'?'<span class="chip">بانتظار الدفع</span>':'<span class="chip">بانتظار الموافقة والدفع</span>';
+  const lines=(j.lines&&j.lines.length?j.lines:[{t:j.title,d:'',amount:j.amount}]).map(l=>'<tr><td><b>'+esc(l.t)+'</b>'+(l.d?'<span class="d">'+esc(l.d)+'</span>':'')+'</td><td class="num">'+ltr(l.amount)+'</td></tr>').join('');
+  return '<article class="sheet">'
+   +'<div class="sh-head"><div><div class="sh-brand">ALVVO</div><h1 class="sh-kind">فاتورة</h1></div>'+chip+'</div>'
+   +'<div class="meta"><div><span>رقم الفاتورة</span><b class="ref">'+ltr(j.no)+'</b></div><div><span>تاريخ الإصدار</span><b>'+esc(j.date_ar||'')+'</b></div><div><span>الاستحقاق</span><b>'+(j.agreement?'عند الموافقة':'عند الاستلام')+'</b></div></div>'
+   +'<div class="parties"><div><span class="k">من</span>'+from+'</div><div><span class="k">فاتورة إلى</span><span class="n">'+esc(j.client)+'</span><br><span class="d">سلطنة عُمان</span></div></div>'
+   +'<table><thead><tr><th>البيان</th><th class="num">المبلغ (ر.ع.)</th></tr></thead><tbody>'+lines
+   +'<tr class="tot"><td>المبلغ المستحق</td><td class="num">'+ltr(j.amount)+'</td></tr></tbody></table>'
+   +(j.words?'<p class="words">المبلغ بالحروف: '+esc(j.words)+'</p>':'')
+   +'<dl class="facts"><dt>الضريبة</dt><dd>لا تُضاف ضريبة القيمة المضافة (المورّد غير مسجّل فيها).</dd>'
+   +(j.delivery?'<dt>التسليم</dt><dd>'+esc(j.delivery)+'</dd>':'')+(j.warranty?'<dt>الصيانة والضمان</dt><dd>'+esc(j.warranty)+'</dd>':'')
+   +'<dt>طريقة الدفع</dt><dd>بطاقة بنكية عبر «ثواني»، أو تحويل بنكي بمرجع '+ltr(j.no)+'.</dd>'
+   +(j.agreement?'<dt>الاتفاقية</dt><dd>'+ltr(j.agreement)+(state!=='open'?' · تمت الموافقة عليها':'')+'</dd>':'')+'</dl>'
+   +(terms&&terms.stamp?'<div class="seal"><div><div class="who">عن ALVVO</div><div class="role">المفوَّض بالتوقيع</div><img class="sig" src="'+terms.sig+'" alt=""></div><img class="st" src="'+terms.stamp+'" alt=""></div>':'')
+   +'<div class="sh-foot">ترخيص تجارة إلكترونية رقم '+ltr('L4016801')+' · <a href="/terms">الشروط</a> · <a href="/refund/">الاسترجاع والشكاوى</a> · <a href="/privacy">الخصوصية</a> · '+wa+'</div>'
+   +'</article>';
+}
 async function pay(btn,label){
   btn.disabled=true;btn.textContent='نفتح صفحة الدفع…';
-  const r2=await fetch('/api/bill',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({no})}).catch(()=>null);const j2=r2?await r2.json().catch(()=>({})):{};
+  const r2=await fetch('/api/bill',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({no,t:key||undefined})}).catch(()=>null);const j2=r2?await r2.json().catch(()=>({})):{};
   if(j2.url){location.href=j2.url;return}
   document.getElementById('e').textContent=j2.error||'تعذّر فتح صفحة الدفع، حاول مرة أخرى.';btn.disabled=false;btn.textContent=label;
 }
+async function terms(j){ // the agreement (open or already accepted) for this bill's secret link
+  if(!j.agreement||!key)return {};
+  const ra=await fetch('/api/agree?no='+encodeURIComponent(j.agreement)+'&t='+encodeURIComponent(key)).catch(()=>null);const ja=ra?await ra.json().catch(()=>({})):{};
+  if(!ra||!ra.ok)return {bad:ja.error||'تعذّر فتح الاتفاقية. أعد المحاولة.'};
+  return ja.signed?{signed:ja.signed,terms:ja.signed.terms}:{open:ja,terms:ja.terms};
+}
 async function show(){
   const r=await fetch('/api/bill?no='+encodeURIComponent(no));const j=await r.json().catch(()=>({}));
-  if(!r.ok){t.textContent='الفاتورة غير موجودة';c.innerHTML='<div class="card"><p>تأكد من الرابط، أو راسلنا على '+wa+'.</p></div>';return}
-  if(j.paid){c.innerHTML=billCard(j)+'<p style="margin-top:18px">هذه الفاتورة مدفوعة. شكرًا لك.</p></div>';return}
-  if(j.agreement&&!j.agreed){
-    if(!key){c.innerHTML=billCard(j)+'<p style="margin-top:18px">قبل الدفع توافق على الاتفاقية في هذه الصفحة. افتح الرابط كما وصلك كاملًا، أو راسلنا على '+wa+'.</p></div>';return}
-    const ra=await fetch('/api/agree?no='+encodeURIComponent(j.agreement)+'&t='+encodeURIComponent(key)).catch(()=>null);const ja=ra?await ra.json().catch(()=>({})):{};
-    if(ra&&ra.ok&&ja.terms)return acceptForm(j,ja);
-    if(!(ra&&ra.ok&&ja.signed)){c.innerHTML=billCard(j)+'<p style="margin-top:18px">'+esc(ja.error||'تعذّر فتح الاتفاقية. أعد المحاولة.')+'</p></div>';return}
+  if(!r.ok)return msg('الفاتورة غير موجودة','تأكد من الرابط، أو راسلنا على '+wa+'.');
+  const a=await terms(j);
+  if(j.paid){c.innerHTML=sheet(j,a.terms,'paid')+'<button class="btn ghost noprint" id="pr">احفظ الفاتورة (PDF)</button>';document.getElementById('pr').onclick=()=>print();return}
+  if(j.agreement&&!j.agreed&&!a.signed){
+    if(!key){c.innerHTML=sheet(j,null,'open')+'<p class="okline">قبل الدفع توافق على الاتفاقية في هذه الصفحة. افتح الرابط كما وصلك كاملًا، أو راسلنا على '+wa+'.</p>';return}
+    if(a.bad)return msg('ما وجدنا الاتفاقية',esc(a.bad));
+    return acceptForm(j,a.open);
   }
-  const label='ادفع بالبطاقة';
-  c.innerHTML=billCard(j)+(q.get('cancel')?'<p class="muted" style="margin-top:18px">لم يكتمل الدفع. يمكنك المحاولة مرة أخرى.</p>':'')
+  const label='ادفع '+j.amount+' ر.ع. بالبطاقة';
+  c.innerHTML=sheet(j,a.terms,'agreed')+'<div class="noprint">'+(q.get('cancel')?'<p class="okline">لم يكتمل الدفع. يمكنك المحاولة مرة أخرى.</p>':'')
     +'<button class="btn" id="pay">'+label+'</button><div class="err" id="e"></div>'
-    +(j.agreement?'<p class="okline">✓ تمت الموافقة على الاتفاقية'+(key?' · <a href="/agree/?no='+encodeURIComponent(j.agreement)+'&t='+encodeURIComponent(key)+'">نسختك</a>':'')+'</p>':'')
-    +(j.sandbox?'<p class="muted">وضع تجريبي (Thawani UAT): لا يُخصم مال حقيقي.</p>':'')+'</div>';
+    +(j.agreement&&key?'<a class="btn ghost" href="/agree/?no='+encodeURIComponent(j.agreement)+'&t='+encodeURIComponent(key)+'">نسختك من الاتفاقية</a>':'')
+    +(j.sandbox?'<p class="okline">وضع تجريبي (Thawani UAT): لا يُخصم مال حقيقي.</p>':'')+'</div>';
   const p=document.getElementById('pay');p.onclick=()=>pay(p,label);
 }
 function acceptForm(j,ja){
   const T=ja.terms,label='أوافق وأدفع '+j.amount+' ر.ع.';
-  c.innerHTML=billCard(j)+'</div>'
-    +'<div class="card"><h2>أهم بنود الاتفاقية</h2>'+A.keyHtml(T)+'</div>'
+  c.innerHTML=sheet(j,T,'open')
+    +'<div class="noprint"><div class="card"><h2>أهم بنود الاتفاقية</h2><dl class="k">'+T.key.map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')+'</dl></div>'
     +'<details class="full"><summary>النص الكامل للاتفاقية ('+T.clauses.length+' بندًا)</summary><div class="doc">'+A.docHtml(T)+'</div></details>'
     +'<form class="card" id="f" novalidate><h2>الموافقة والدفع</h2>'
     +'<label class="f"><span>الاسم الكامل</span><input type="text" name="name" autocomplete="name" maxlength="80"></label>'
@@ -63,7 +121,7 @@ function acceptForm(j,ja){
     +'<label class="check"><input type="checkbox" name="agree"><span>'+esc(ja.consents.agree)+'</span></label><div class="err" data-for="agree"></div>'
     +'<label class="check"><input type="checkbox" name="abroad"><span>'+esc(ja.consents.abroad)+'</span></label><div class="err" data-for="abroad"></div>'
     +'<button class="btn" id="go">'+label+'</button><div class="err" id="e"></div>'
-    +'<div class="notice"><p>'+esc(ja.notice)+'</p><p>'+(T.controller_note||'')+'</p></div></form>';
+    +'<div class="notice"><p>'+esc(ja.notice)+'</p><p>'+(T.controller_note||'')+'</p></div></form></div>';
   const f=document.getElementById('f'),go=document.getElementById('go'),el=k=>f.elements.namedItem(k),e=document.getElementById('e');
   const errs=o=>f.querySelectorAll('[data-for]').forEach(x=>x.textContent=o[x.dataset.for]||'');
   f.addEventListener('change',ev=>{const x=f.querySelector('[data-for="'+ev.target.name+'"]');if(x)x.textContent=''});
@@ -81,9 +139,13 @@ function acceptForm(j,ja){
 }
 async function check(n){
   const r=await fetch('/api/bill?ref='+ref);const j=await r.json().catch(()=>({}));
-  if(j.paid){t.innerHTML='شكرًا <span class="dot">.</span>';c.innerHTML='<div class="card"><p>تم الدفع للفاتورة <b dir="ltr">'+esc(j.no)+'</b>.</p><p class="muted">رقم العملية <span dir="ltr">'+ref+'</span>'+(j.invoice?' · إيصال ثواني <span dir="ltr">'+esc(j.invoice)+'</span>':'')+'</p>'+(j.sandbox?'<p class="muted">دفعة تجريبية (Thawani UAT).</p>':'')+'</div>';return}
+  if(j.paid){
+    const rb=await fetch('/api/bill?no='+encodeURIComponent(j.no));const b=await rb.json().catch(()=>({}));const a=await terms(b);
+    c.innerHTML='<div class="card noprint"><h2>تم الدفع، شكرًا لك</h2><p class="muted">رقم العملية '+ltr(ref)+(j.invoice?' · إيصال ثواني '+ltr(j.invoice):'')+(j.sandbox?' · دفعة تجريبية':'')+'</p></div>'
+      +sheet(b,a.terms,'paid')+'<button class="btn ghost noprint" id="pr">احفظ الفاتورة (PDF)</button>';
+    document.getElementById('pr').onclick=()=>print();return}
   if(n<6&&j.status!=='cancelled'){setTimeout(()=>check(n+1),2500);return}
-  t.textContent='ما تأكد الدفع';c.innerHTML='<div class="card"><p>إذا انخصم المبلغ، راسلنا على '+wa+' مع رقم العملية <b dir="ltr">'+ref+'</b>.</p></div>';
+  msg('ما تأكد الدفع','إذا انخصم المبلغ، راسلنا على '+wa+' مع رقم العملية <b dir="ltr">'+esc(ref)+'</b>.');
 }
-!no?(t.textContent='ما فيه رقم فاتورة'):ref?(t.textContent='نتأكد من الدفع…',check(0)):show();
+!no?msg('ما فيه رقم فاتورة','افتح الرابط كما وصلك كاملًا.'):ref?(c.innerHTML='<div class="card"><p class="muted">نتأكد من الدفع…</p></div>',check(0)):show();
 </script></body></html>
