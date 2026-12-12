@@ -1,0 +1,46 @@
+// /api/bill: amount only from BILLS, unknown bill refused, paid bill refused, paid check trusts only Thawani's answer.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import handler, { BILLS } from "../api/bill.js";
+
+const run = async (method, { query = {}, body } = {}) => {
+  let code = 200, out;
+  const res = { setHeader() {}, status(c) { code = c; return this; }, json(o) { out = o; return this; } };
+  await handler({ method, query, body, headers: { host: "alvvoayad.com" } }, res);
+  return { code, out };
+};
+const mock = (fn) => { const calls = []; globalThis.fetch = async (url, init) => { calls.push({ url, init }); return { json: async () => fn(url, init) }; }; return calls; };
+
+test("GET shows the bill with the server amount", async () => {
+  const { code, out } = await run("GET", { query: { no: "alv-inv-2026-004" } });
+  assert.equal(code, 200); assert.equal(out.amount, "125.000"); assert.equal(out.paid, null);
+});
+test("unknown bill = 404, no Thawani call", async () => {
+  const calls = mock(() => ({}));
+  assert.equal((await run("GET", { query: { no: "ALV-INV-2026-999" } })).code, 404);
+  assert.equal((await run("POST", { body: { no: "ALV-INV-2026-999" } })).code, 404);
+  assert.equal(calls.length, 0);
+});
+test("POST charges the BILLS amount, never the browser's", async () => {
+  const calls = mock(() => ({ success: true, data: { session_id: "S1" } }));
+  const { code, out } = await run("POST", { body: { no: "ALV-INV-2026-004", amount: 1, baisa: 1 } });
+  assert.equal(code, 200); assert.match(out.url, /pay[/]S1/);
+  const sent = JSON.parse(calls[0].init.body);
+  assert.equal(sent.products[0].unit_amount, 125000); assert.equal(sent.metadata.bill, "ALV-INV-2026-004");
+  assert.ok(sent.products[0].name.length <= 40);
+  assert.match(sent.success_url, /^https:[/][/]alvvoayad.com[/]bill[/][?]no=ALV-INV-2026-004&ref=/);
+});
+test("a paid bill refuses a second payment", async () => {
+  const calls = mock(() => ({}));
+  BILLS["ALV-INV-2026-004"].paid = "2026-12-12";
+  try { assert.equal((await run("POST", { body: { no: "ALV-INV-2026-004" } })).code, 409); } finally { BILLS["ALV-INV-2026-004"].paid = null; }
+  assert.equal(calls.length, 0);
+});
+test("paid check: only a Thawani session for a known bill counts", async () => {
+  mock(() => ({ success: true, data: { client_reference_id: "R1", payment_status: "paid", metadata: { bill: "ALV-INV-2026-004" } } }));
+  assert.equal((await run("GET", { query: { ref: "R1" } })).out.paid, true);
+  mock(() => ({ success: true, data: { client_reference_id: "R1", payment_status: "paid", metadata: { product: "chimera-kit" } } }));
+  assert.equal((await run("GET", { query: { ref: "R1" } })).code, 404);
+  mock(() => ({ success: true, data: { client_reference_id: "OTHER", payment_status: "paid", metadata: { bill: "ALV-INV-2026-004" } } }));
+  assert.equal((await run("GET", { query: { ref: "R1" } })).code, 404);
+});
