@@ -4,10 +4,14 @@
 // Paid check: asks Thawani by the session ref (nothing stored here). Once a bill is paid, set paid: "YYYY-MM-DD" so the link shows
 // it as paid and refuses a second payment. Bills = ALVVO's own services only (websites, custom systems, bots), per the merchant scope.
 import { env, isSandbox } from "./checkout.js";
+import { accepted } from "./agree.js";
 
 export const BILLS = {
-  // Alfarsi booking system (agreement ALV-AGR-2026-002): build 120.000 + month 1 5.000. Later months: ALV-INV-2026-0xx, 5.000 each.
-  "ALV-INV-2026-004": { client: "الفارسي", title: "نظام إدارة الحجوزات: رسوم الإنشاء والشهر الأول", en: "Alfarsi booking system", baisa: 125000, paid: null },
+  // Alfarsi booking system: build 120.000 one time, no monthly fee (his call 12-12). The terms are accepted on this same page
+  // (agreement ALV-AGR-2026-002, opened with its secret link ?t=), and the card payment is refused until they are.
+  // TEMPORARY live test of the one-link flow (12-12): remove after the test.
+  "ALV-INV-TEST-0001": { client: "اختبار", title: "اختبار الرابط الواحد", en: "Link test", baisa: 120000, paid: null, agreement: "ALV-AGR-TEST-0013" },
+  "ALV-INV-2026-004": { client: "الفارسي", title: "نظام إدارة الحجوزات: رسوم الإنشاء (مرة واحدة)", en: "Alfarsi booking system", baisa: 120000, paid: null, agreement: "ALV-AGR-2026-002" },
 };
 
 export const billNo = (s) => String(s ?? "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 30);
@@ -27,7 +31,9 @@ export default async function handler(req, res) {
     }
     const no = billNo(req.query.no), b = bill(no);
     if (!b) return res.status(404).json({ error: "bill not found" });
-    return res.status(200).json({ no, client: b.client, title: b.title, amount: (b.baisa / 1000).toFixed(3), paid: b.paid || null, sandbox: isSandbox(k) || undefined });
+    const agreed = b.agreement ? await accepted(b.agreement).catch(() => false) : undefined;
+    return res.status(200).json({ no, client: b.client, title: b.title, amount: (b.baisa / 1000).toFixed(3), paid: b.paid || null,
+      agreement: b.agreement || undefined, agreed, sandbox: isSandbox(k) || undefined });
   }
   if (req.method !== "POST") return res.status(405).json({ error: "GET or POST only" });
   const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
@@ -35,6 +41,7 @@ export default async function handler(req, res) {
   if (!b) return res.status(404).json({ error: "bill not found" });
   if (b.paid) return res.status(409).json({ error: "هذه الفاتورة مدفوعة / This bill is already paid" });
   if (!(b.baisa > 0)) return res.status(503).json({ error: "bill not priced" });
+  if (b.agreement && !(await accepted(b.agreement).catch(() => false))) return res.status(409).json({ error: "وافق على الاتفاقية أولًا، ثم ادفع.", agree: true });
   const ref = no.replace(/-/g, "") + "X" + Date.now().toString(36).toUpperCase();
   const host = `https://${req.headers["x-forwarded-host"] || req.headers.host || "alvvoayad.com"}`;
   const r = await fetch(`${k.base}/api/v1/checkout/session`, { method: "POST", headers: { "thawani-api-key": k.secret, "Content-Type": "application/json", Accept: "application/json" },

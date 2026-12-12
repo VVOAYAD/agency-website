@@ -13,7 +13,7 @@ const mock = (fn) => { const calls = []; globalThis.fetch = async (url, init) =>
 
 test("GET shows the bill with the server amount", async () => {
   const { code, out } = await run("GET", { query: { no: "alv-inv-2026-004" } });
-  assert.equal(code, 200); assert.equal(out.amount, "125.000"); assert.equal(out.paid, null);
+  assert.equal(code, 200); assert.equal(out.amount, "120.000"); assert.equal(out.paid, null); assert.equal(out.agreement, "ALV-AGR-2026-002");
 });
 test("unknown bill = 404, no Thawani call", async () => {
   const calls = mock(() => ({}));
@@ -22,13 +22,22 @@ test("unknown bill = 404, no Thawani call", async () => {
   assert.equal(calls.length, 0);
 });
 test("POST charges the BILLS amount, never the browser's", async () => {
+  BILLS["ALV-INV-TEST-1"] = { client: "اختبار", title: "اختبار", en: "Test", baisa: 120000, paid: null };
+  try {
+    const calls = mock(() => ({ success: true, data: { session_id: "S1" } }));
+    const { code, out } = await run("POST", { body: { no: "ALV-INV-TEST-1", amount: 1, baisa: 1 } });
+    assert.equal(code, 200); assert.match(out.url, /pay[/]S1/);
+    const sent = JSON.parse(calls[0].init.body);
+    assert.equal(sent.products[0].unit_amount, 120000); assert.equal(sent.metadata.bill, "ALV-INV-TEST-1");
+    assert.ok(sent.products[0].name.length <= 40);
+    assert.match(sent.success_url, /^https:[/][/]alvvoayad.com[/]bill[/][?]no=ALV-INV-TEST-1&ref=/);
+  } finally { delete BILLS["ALV-INV-TEST-1"]; }
+});
+test("a bill tied to an agreement refuses payment until the terms are accepted (no Thawani call)", async () => {
   const calls = mock(() => ({ success: true, data: { session_id: "S1" } }));
-  const { code, out } = await run("POST", { body: { no: "ALV-INV-2026-004", amount: 1, baisa: 1 } });
-  assert.equal(code, 200); assert.match(out.url, /pay[/]S1/);
-  const sent = JSON.parse(calls[0].init.body);
-  assert.equal(sent.products[0].unit_amount, 125000); assert.equal(sent.metadata.bill, "ALV-INV-2026-004");
-  assert.ok(sent.products[0].name.length <= 40);
-  assert.match(sent.success_url, /^https:[/][/]alvvoayad.com[/]bill[/][?]no=ALV-INV-2026-004&ref=/);
+  const { code, out } = await run("POST", { body: { no: "ALV-INV-2026-004" } });
+  assert.equal(code, 409); assert.equal(out.agree, true);
+  assert.ok(!calls.some((c) => String(c.url).includes("checkout/session")));
 });
 test("a paid bill refuses a second payment", async () => {
   const calls = mock(() => ({}));

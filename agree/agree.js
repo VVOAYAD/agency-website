@@ -41,29 +41,29 @@
       <div class="card"><h2>أهم البنود</h2>${keyHtml(T)}</div>
       <details class="full"><summary>النص الكامل للاتفاقية (${n} بندًا)</summary><div class="doc">${docHtml(T)}</div></details>
       <form class="card noprint" id="f" novalidate>
-        <h2>التوقيع</h2>
+        <h2>${T.click ? "الموافقة" : "التوقيع"}</h2>
         <label class="f"><span>الاسم الكامل</span><input type="text" name="name" autocomplete="name" maxlength="80" required></label>
         <label class="f"><span>رقم البطاقة الشخصية أو السجل التجاري</span><input type="text" name="id" class="ltr" inputmode="numeric" autocomplete="off" maxlength="20" required></label>
-        <label class="f"><span>رقم الهاتف</span><input type="tel" name="phone" class="ltr" autocomplete="tel" maxlength="20" placeholder="9xxxxxxx" required></label>
+        ${T.click ? "" : `<label class="f"><span>رقم الهاتف</span><input type="tel" name="phone" class="ltr" autocomplete="tel" maxlength="20" placeholder="9xxxxxxx" required></label>
         <span class="muted">وقّع بإصبعك داخل المربع</span>
         <div class="pad-wrap"><canvas class="pad" id="pad" aria-label="مربع التوقيع"></canvas><div class="pad-line"></div><div class="pad-hint" id="hint">وقّع هنا</div></div>
-        <div class="row"><button type="button" class="link" id="clear">مسح التوقيع</button><span class="err" data-for="sig"></span></div>
+        <div class="row"><button type="button" class="link" id="clear">مسح التوقيع</button><span class="err" data-for="sig"></span></div>`}
         <label class="check"><input type="checkbox" name="agree"><span>${esc(j.consents.agree)}</span></label><div class="err" data-for="agree"></div>
         <label class="check"><input type="checkbox" name="abroad"><span>${esc(j.consents.abroad)}</span></label><div class="err" data-for="abroad"></div>
-        <button class="btn" id="go">وقّع الاتفاقية</button><div class="err" id="e"></div>
+        <button class="btn" id="go">${T.click ? "أوافق على الاتفاقية" : "وقّع الاتفاقية"}</button><div class="err" id="e"></div>
         <div class="notice"><p>${esc(j.notice)}</p><p>${T.controller_note || ""}</p></div>
       </form>`;
-    const pad = padOn(document.getElementById("pad"), document.getElementById("hint"));
-    document.getElementById("clear").onclick = pad.clear;
+    const pad = T.click ? { signed: () => true, png: () => undefined } : padOn(document.getElementById("pad"), document.getElementById("hint"));
+    if (!T.click) document.getElementById("clear").onclick = pad.clear;
     const f = document.getElementById("f"), go = document.getElementById("go");
     const errs = (o) => f.querySelectorAll("[data-for]").forEach((el) => (el.textContent = o[el.dataset.for] || ""));
     const clearOne = (k) => { const el = f.querySelector(`[data-for="${k}"]`); if (el) el.textContent = ""; };
     f.addEventListener("change", (e) => clearOne(e.target.name));
-    document.getElementById("pad").addEventListener("pointerup", () => clearOne("sig"));
+    if (!T.click) document.getElementById("pad").addEventListener("pointerup", () => clearOne("sig"));
     f.onsubmit = async (ev) => {
       ev.preventDefault();
       const el = (k) => f.elements.namedItem(k);
-      const v = { name: el("name").value, id: el("id").value, phone: el("phone").value, agree: el("agree").checked, abroad: el("abroad").checked };
+      const v = { name: el("name").value, id: el("id").value, phone: el("phone") ? el("phone").value : undefined, agree: el("agree").checked, abroad: el("abroad").checked };
       const local = {};
       if (!pad.signed()) local.sig = "وقّع بإصبعك داخل المربع.";
       if (!v.agree) local.agree = "ضع علامة الموافقة على الاتفاقية.";
@@ -75,7 +75,7 @@
         body: JSON.stringify({ no, t, hash: state.hash, sig: pad.png(), ...v }) }).catch(() => null);
       const j2 = r ? await r.json().catch(() => ({})) : {};
       if (j2.signed) return signedView(j2.signed, true);
-      go.disabled = false; go.textContent = "وقّع الاتفاقية";
+      go.disabled = false; go.textContent = T.click ? "أوافق على الاتفاقية" : "وقّع الاتفاقية";
       if (j2.errors) errs(j2.errors);
       document.getElementById("e").textContent = j2.error || "تعذّر الاتصال. تأكد من الإنترنت وأعد المحاولة.";
       if (j2.reload) setTimeout(() => location.reload(), 2500);
@@ -85,7 +85,7 @@
   function signedView(s, fresh) {
     const T = s.terms, I = T.issuer || {};
     app.innerHTML = `
-      <div class="card"><div class="ok"><i>✓</i><div><h2 class="m0">${fresh ? "تم التوقيع، شكرًا لك" : "هذه الاتفاقية موقّعة"}</h2>
+      <div class="card"><div class="ok"><i>✓</i><div><h2 class="m0">${fresh ? (s.sig ? "تم التوقيع، شكرًا لك" : "تمت الموافقة، شكرًا لك") : (s.sig ? "هذه الاتفاقية موقّعة" : "تمت الموافقة على هذه الاتفاقية")}</h2>
         <p class="muted m0">${esc(s.signer.name)} · ${esc(when(s.signed_at))}</p></div></div>
         <div class="noprint">
           <button class="btn ghost" id="print">احفظ نسختك (PDF)</button>
@@ -99,10 +99,10 @@
           ${T.sig ? `<img class="s" src="${T.sig}" alt="">` : ""}${T.stamp ? `<img class="st" src="${T.stamp}" alt="">` : ""}
           <div class="muted">أُصدرت ${T.issued_at ? esc(when(T.issued_at)) : ""}</div></div>
         <div class="client"><div class="who">العميل</div><div class="muted">${esc(s.signer.name)}</div>
-          <img class="s" src="${s.sig}" alt=""><div class="muted">وُقّعت ${esc(when(s.signed_at))}</div></div>
+          ${s.sig ? `<img class="s" src="${s.sig}" alt="">` : `<p class="m0">وافق إلكترونيًا بالضغط على «أوافق»</p>`}<div class="muted">${s.sig ? "وُقّعت" : "في"} ${esc(when(s.signed_at))}</div></div>
       </div>
       <div class="notice"><p>موافقات العميل: «${esc(s.consents.agree.text)}» · «${esc(s.consents.abroad.text)}»</p>
-        <p>سجل التوقيع: ${esc(when(s.signed_at))} (توقيت مسقط) · عنوان الإنترنت ${ltr(s.ip || "—")} · بصمة النص ${ltr(s.terms_sha256.slice(0, 16))}</p></div></div>`;
+        <p>سجل ${s.sig ? "التوقيع" : "الموافقة"}: ${esc(when(s.signed_at))} (توقيت مسقط) · عنوان الإنترنت ${ltr(s.ip || "—")} · بصمة النص ${ltr(s.terms_sha256.slice(0, 16))}</p></div></div>`;
     const p = document.getElementById("print"); if (p) p.onclick = () => window.print();
     window.scrollTo(0, 0);
   }
@@ -136,5 +136,6 @@
     };
   }
 
-  load();
+  window.AlvvoAgree = { docHtml, keyHtml, esc, ltr, when };
+  if (document.getElementById("app")) load();
 })();
