@@ -57,6 +57,9 @@
     document.getElementById("clear").onclick = pad.clear;
     const f = document.getElementById("f"), go = document.getElementById("go");
     const errs = (o) => f.querySelectorAll("[data-for]").forEach((el) => (el.textContent = o[el.dataset.for] || ""));
+    const clearOne = (k) => { const el = f.querySelector(`[data-for="${k}"]`); if (el) el.textContent = ""; };
+    f.addEventListener("change", (e) => clearOne(e.target.name));
+    document.getElementById("pad").addEventListener("pointerup", () => clearOne("sig"));
     f.onsubmit = async (ev) => {
       ev.preventDefault();
       const el = (k) => f.elements.namedItem(k);
