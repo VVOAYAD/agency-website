@@ -35,7 +35,7 @@ test("POST charges the BILLS amount, never the browser's", async () => {
 });
 test("a bill tied to an agreement refuses payment until the terms are accepted (no Thawani call)", async () => {
   const calls = mock(() => ({ success: true, data: { session_id: "S1" } }));
-  const { code, out } = await run("POST", { body: { no: "ALV-INV-2026-004" } });
+  const { code, out } = await run("POST", { body: { no: "ALV-INV-TEST-0001" } });
   assert.equal(code, 409); assert.equal(out.agree, true);
   assert.ok(!calls.some((c) => String(c.url).includes("checkout/session")));
 });
@@ -60,4 +60,11 @@ test("every bill's lines add up to what is charged, and carry the invoice items 
     assert.equal(b.lines.reduce((a, l) => a + l.baisa, 0), b.baisa, no);
     for (const k of ["date", "words", "delivery", "warranty"]) assert.ok(b[k], `${no} ${k}`);
   }
+});
+
+test("a bank-transfer bill never opens a card session", async () => {
+  const calls = mock(() => ({ success: true, data: { session_id: "S1" } }));
+  const { code, out } = await run("POST", { body: { no: "ALV-INV-2026-004" } });
+  assert.equal(code, 409); assert.equal(out.transfer, true); assert.equal(calls.length, 0);
+  assert.equal((await run("GET", { query: { no: "ALV-INV-2026-004" } })).out.method, "transfer");
 });

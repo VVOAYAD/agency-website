@@ -22,7 +22,8 @@ export const BILLS = {
   // (agreement ALV-AGR-2026-002, opened with its secret link ?t=), and the card payment is refused until they are.
   // His try of the one-link flow (12-12, link in ~/.claude/secrets/alfarsi-agreement.env): remove with ALV-AGR-TEST-0013 after he tries it.
   "ALV-INV-TEST-0001": { client: "اختبار", title: "اختبار الرابط الواحد", en: "Link test", baisa: 120000, paid: null, agreement: "ALV-AGR-TEST-0013", ...ALFARSI_LINES },
-  "ALV-INV-2026-004": { client: "الفارسي", title: "نظام إدارة الحجوزات: رسوم الإنشاء (مرة واحدة)", en: "Alfarsi booking system", baisa: 120000, paid: null, agreement: "ALV-AGR-2026-002", ...ALFARSI_LINES },
+  "ALV-INV-TEST-0003": { client: "اختبار", title: "اختبار التحويل", en: "Transfer test", baisa: 120000, paid: null, agreement: "ALV-AGR-TEST-0015", method: "transfer", ...ALFARSI_LINES }, // removed after the run
+  "ALV-INV-2026-004": { client: "الفارسي", title: "نظام إدارة الحجوزات: رسوم الإنشاء (مرة واحدة)", en: "Alfarsi booking system", baisa: 120000, paid: null, agreement: "ALV-AGR-2026-002", method: "transfer", ...ALFARSI_LINES }, // bank transfer, his call 12-12 (friend; details in the WhatsApp message)
 };
 
 export const billNo = (s) => String(s ?? "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 30);
@@ -46,7 +47,7 @@ export default async function handler(req, res) {
     return res.status(200).json({ no, client: b.client, title: b.title, amount: (b.baisa / 1000).toFixed(3), paid: b.paid || null,
       date: b.date, date_ar: b.date_ar, lines: (b.lines || []).map((l) => ({ t: l.t, d: l.d, amount: (l.baisa / 1000).toFixed(3) })),
       words: b.words, delivery: b.delivery, warranty: b.warranty,
-      agreement: b.agreement || undefined, agreed, sandbox: isSandbox(k) || undefined });
+      agreement: b.agreement || undefined, agreed, method: b.method || "card", sandbox: isSandbox(k) || undefined });
   }
   if (req.method !== "POST") return res.status(405).json({ error: "GET or POST only" });
   const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
@@ -54,6 +55,7 @@ export default async function handler(req, res) {
   if (!b) return res.status(404).json({ error: "bill not found" });
   if (b.paid) return res.status(409).json({ error: "هذه الفاتورة مدفوعة / This bill is already paid" });
   if (!(b.baisa > 0)) return res.status(503).json({ error: "bill not priced" });
+  if (b.method === "transfer") return res.status(409).json({ error: "هذه الفاتورة تُدفع بالتحويل البنكي.", transfer: true });
   if (b.agreement && !(await accepted(b.agreement).catch(() => false))) return res.status(409).json({ error: "وافق على الاتفاقية أولًا، ثم ادفع.", agree: true });
   const ref = no.replace(/-/g, "") + "X" + Date.now().toString(36).toUpperCase();
   const host = `https://${req.headers["x-forwarded-host"] || req.headers.host || "alvvoayad.com"}`;

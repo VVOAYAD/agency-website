@@ -49,7 +49,7 @@ input[type=text]{width:100%;font:inherit;font-size:16px;color:#fff;background:#0
 </style></head><body><div class="wrap">
 <header class="top noprint"><a class="brand" href="/">ALVVO</a><span class="muted">فاتورة إلكترونية</span></header>
 <main id="c"><div class="card"><p class="muted">لحظة.</p></div></main>
-<p class="muted foot noprint">الدفع آمن عبر «ثواني» · <a href="https://wa.me/96877056051">واتساب</a></p>
+<p class="muted foot noprint">ALVVO · <a href="https://wa.me/96877056051">واتساب</a></p>
 </div>
 <script src="/agree/agree.js"></script>
 <script>
@@ -78,7 +78,7 @@ function sheet(j,terms,state){
    +(j.words?'<p class="words">المبلغ بالحروف: '+esc(j.words)+'</p>':'')
    +'<dl class="facts"><dt>الضريبة</dt><dd>لا تُضاف ضريبة القيمة المضافة (المورّد غير مسجّل فيها).</dd>'
    +(j.delivery?'<dt>التسليم</dt><dd>'+keep(j.delivery)+'</dd>':'')+(j.warranty?'<dt>الصيانة والضمان</dt><dd>'+esc(j.warranty)+'</dd>':'')
-   +'<dt>طريقة الدفع</dt><dd>بطاقة بنكية عبر «ثواني»، أو تحويل بنكي بمرجع '+ltr(j.no)+'.</dd>'
+   +'<dt>طريقة الدفع</dt><dd>'+(j.method==='transfer'?'تحويل بنكي بمرجع '+ltr(j.no)+'، إلى الحساب المبيّن في رسالتنا.':'بطاقة بنكية عبر «ثواني»، أو تحويل بنكي بمرجع '+ltr(j.no)+'.')+'</dd>'
    +(j.agreement?'<dt>الاتفاقية</dt><dd>'+ltr(j.agreement)+(state!=='open'?' · تمت الموافقة عليها':'')+'</dd>':'')+'</dl>'
    +(terms&&terms.stamp?'<div class="seal"><div><div class="who">عن ALVVO</div><div class="role">المفوَّض بالتوقيع</div><img class="sig" src="'+terms.sig+'" alt=""></div><img class="st" src="'+terms.stamp+'" alt=""></div>':'')
    +'<div class="sh-foot">ترخيص تجارة إلكترونية رقم '+ltr('L4016801')+' · <a href="/terms">الشروط</a> · <a href="/refund/">الاسترجاع والشكاوى</a> · <a href="/privacy">الخصوصية</a> · '+wa+'</div>'
@@ -106,6 +106,11 @@ async function show(){
     if(a.bad)return msg('ما وجدنا الاتفاقية',esc(a.bad));
     return acceptForm(j,a.open);
   }
+  if(j.method==='transfer'){
+    c.innerHTML=sheet(j,a.terms,'agreed')+'<div class="noprint"><div class="card"><h2>تمت الموافقة. الدفع بالتحويل البنكي</h2><p>حوّل '+ltr(j.amount)+' ر.ع. بمرجع '+ltr(j.no)+' إلى الحساب المبيّن في رسالتنا على واتساب. بعد وصول التحويل تظهر الفاتورة هنا «مدفوعة».</p></div>'
+      +(j.agreement&&key?'<a class="btn ghost" href="/agree/?no='+encodeURIComponent(j.agreement)+'&t='+encodeURIComponent(key)+'">نسختك من الاتفاقية</a>':'')+'</div>';
+    return;
+  }
   const label='ادفع '+j.amount+' ر.ع. بالبطاقة';
   c.innerHTML=sheet(j,a.terms,'agreed')+'<div class="noprint">'+(q.get('cancel')?'<p class="okline">لم يكتمل الدفع. يمكنك المحاولة مرة أخرى.</p>':'')
     +'<button class="btn" id="pay">'+label+'</button><div class="err" id="e"></div>'
@@ -114,11 +119,11 @@ async function show(){
   const p=document.getElementById('pay');p.onclick=()=>pay(p,label);
 }
 function acceptForm(j,ja){
-  const T=ja.terms,label='أوافق وأدفع '+j.amount+' ر.ع.';
+  const T=ja.terms,transfer=j.method==='transfer',label=transfer?'أوافق على الاتفاقية':'أوافق وأدفع '+j.amount+' ر.ع.';
   c.innerHTML=sheet(j,T,'open')
     +'<div class="noprint"><div class="card"><h2>أهم بنود الاتفاقية</h2><dl class="k">'+T.key.map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')+'</dl></div>'
     +'<details class="full"><summary>النص الكامل للاتفاقية ('+T.clauses.length+' بندًا)</summary><div class="doc">'+A.docHtml(T)+'</div></details>'
-    +'<form class="card" id="f" novalidate><h2>الموافقة والدفع</h2>'
+    +'<form class="card" id="f" novalidate><h2>'+(transfer?'الموافقة':'الموافقة والدفع')+'</h2>'
     +'<label class="f"><span>الاسم الكامل</span><input type="text" name="name" autocomplete="name" maxlength="80"></label>'
     +'<label class="f"><span>رقم البطاقة الشخصية أو السجل التجاري</span><input type="text" name="id" class="ltr" inputmode="numeric" autocomplete="off" maxlength="20"></label>'
     +'<label class="check"><input type="checkbox" name="agree"><span>'+esc(ja.consents.agree)+'</span></label><div class="err" data-for="agree"></div>'
@@ -135,7 +140,7 @@ function acceptForm(j,ja){
     go.disabled=true;go.textContent='نحفظ موافقتك…';
     const r=await fetch('/api/agree',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({no:j.agreement,t:key,hash:ja.hash,...v})}).catch(()=>null);
     const jr=r?await r.json().catch(()=>({})):{};
-    if(jr.signed)return pay(go,label);
+    if(jr.signed)return transfer?show():pay(go,label);
     go.disabled=false;go.textContent=label;if(jr.errors)errs(jr.errors);e.textContent=jr.error||'تعذّر الاتصال. تأكد من الإنترنت وأعد المحاولة.';
     if(jr.reload)setTimeout(()=>location.reload(),2500);
   };
