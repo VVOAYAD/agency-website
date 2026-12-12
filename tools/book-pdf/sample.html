@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>احسبها في ثواني — 7 حيل مجانية</title>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+@page{size:A5;margin:0}
+:root{--bg:#050508;--ink:#EDEFF7;--dim:#9AA0B4;--line:#23263A;--cyan:#3CF0FF;--pink:#FF4FD8;--lime:#C8FF4A}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:Tajawal,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:148mm;height:210mm;padding:11mm 12mm 14mm;position:relative;overflow:hidden;page-break-after:always;
+  background:radial-gradient(90mm 60mm at 100% 0%,rgba(60,240,255,.10),transparent 70%),radial-gradient(80mm 60mm at 0% 100%,rgba(255,79,216,.08),transparent 70%),var(--bg)}
+.page:last-child{page-break-after:auto}
+.foot{position:absolute;bottom:7mm;left:13mm;right:13mm;display:flex;justify-content:space-between;color:#5E6378;font-size:8.5pt}
+h1,h2,h3{font-family:"Reem Kufi",Tajawal,sans-serif;font-weight:700;line-height:1.3}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.c{color:var(--cyan);text-shadow:0 0 4px rgba(60,240,255,.8),0 0 12px rgba(60,240,255,.4)}
+.p{color:var(--pink);text-shadow:0 0 4px rgba(255,79,216,.8),0 0 12px rgba(255,79,216,.4)}
+.l{color:var(--lime);text-shadow:0 0 4px rgba(200,255,74,.8),0 0 12px rgba(200,255,74,.35)}
+
+/* cover */
+.cover{display:flex;flex-direction:column;justify-content:center;text-align:center}
+.cover .tag{color:var(--dim);font-size:11pt;margin-bottom:6mm}
+.cover h1{font-size:40pt;margin-bottom:3mm}
+.cover .sub{font-size:16pt;color:var(--ink);margin-bottom:10mm}
+.cover svg{width:78mm;margin:0 auto 8mm;display:block;overflow:visible}
+.fig{fill:none;stroke:var(--cyan);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px rgba(60,240,255,.9)) drop-shadow(0 0 9px rgba(60,240,255,.5))}
+.cover .from{color:var(--dim);font-size:10.5pt;line-height:1.7}
+
+/* intro */
+.intro h2{font-size:20pt;margin-bottom:6mm}
+.intro p{font-size:11.5pt;line-height:1.9;color:#C9CDDA;margin-bottom:4mm}
+.toc{list-style:none;margin-top:6mm;border-top:1px solid var(--line)}
+.toc li{display:flex;justify-content:space-between;padding:2.6mm 0;border-bottom:1px solid var(--line);font-size:11.5pt}
+.toc li span:first-child b{color:var(--pink);margin-left:3mm}
+.toc .pg{color:var(--dim)}
+
+/* trick */
+.head{display:flex;align-items:center;gap:4mm;margin-bottom:3.5mm}
+.num{font:800 30pt/1 Tajawal,sans-serif;color:var(--pink);text-shadow:0 0 5px rgba(255,79,216,.8),0 0 14px rgba(255,79,216,.4);min-width:12mm;text-align:center}
+.head h2{font-size:19pt}
+.head .k{color:var(--dim);font-size:10pt;font-family:Tajawal,sans-serif;font-weight:500}
+.box{border:1px solid var(--line);border-radius:4mm;padding:3.2mm 4.5mm;margin-bottom:3mm;background:rgba(255,255,255,.02)}
+.lbl{font-weight:800;font-size:10pt;letter-spacing:0;margin-bottom:2mm}
+.rule ol{padding-right:5mm;font-size:12pt;line-height:1.8}
+.ex .big{font:800 21pt/1.25 Tajawal,sans-serif;direction:ltr;text-align:center;margin:1mm 0 2mm}
+.ex .steps{font-size:11.5pt;line-height:1.85;color:#C9CDDA}
+.ex .steps .ltr{font-weight:700;color:var(--ink)}
+.why{font-size:11pt;line-height:1.75;color:#C9CDDA}
+.try{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin-top:1mm}
+.try div{border:1px dashed #3A3E55;border-radius:3mm;padding:1.5mm 2mm 12mm;text-align:center;font:700 15pt Tajawal,sans-serif}
+.try i{display:block;font:700 10pt Tajawal,sans-serif;font-style:normal;color:var(--pink);margin-bottom:1mm}
+.try b{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+/* answers */
+.ans h2{font-size:20pt;margin-bottom:5mm}
+.ans table{width:100%;border-collapse:collapse;font-size:11pt}
+.ans td{padding:2.3mm 1mm;border-bottom:1px solid var(--line);vertical-align:top}
+.ans td:first-child{color:var(--pink);font-weight:800;width:8mm}
+.ans td:nth-child(2){font-weight:700;width:34mm}
+.ans td:last-child{color:var(--lime)}
+.ans td:last-child i{font-style:normal;color:var(--dim);margin-left:1mm}
+.ans td:last-child b{direction:ltr;unicode-bidi:isolate;display:inline-block;margin-left:3.5mm}
+
+/* end */
+.end{display:flex;flex-direction:column;justify-content:center;text-align:center}
+.end h2{font-size:22pt;margin-bottom:5mm}
+.end p{font-size:12pt;line-height:1.9;color:#C9CDDA;margin-bottom:4mm}
+.end .link{font:800 14pt Tajawal,sans-serif;margin-top:4mm}
+</style>
+</head>
+<body>
+
+<!-- 1 cover -->
+<section class="page cover">
+  <p class="tag">ملف مجاني من حساب <span class="ltr">@almoayad.ai</span></p>
+  <h1>احسبها <span class="c">في ثواني</span></h1>
+  <p class="sub"><span class="p">7</span> حيل حسابية تحسبها في راسك</p>
+  <svg viewBox="0 0 300 220" aria-hidden="true">
+    <text x="190" y="52" font-family="Tajawal" font-weight="800" font-size="36" fill="#EDEFF7" text-anchor="middle" direction="ltr">35²</text>
+    <text x="205" y="190" font-family="Tajawal" font-weight="800" font-size="44" fill="#C8FF4A" text-anchor="middle" direction="ltr" style="filter:drop-shadow(0 0 4px rgba(200,255,74,.8))">1225</text>
+    <g class="fig"><circle cx="70" cy="70" r="15"/><path d="M70 85 L70 140"/><path d="M70 102 L42 124"/><path d="M70 100 L100 76 L122 54"/><path d="M70 140 L52 190"/><path d="M70 140 L90 190"/></g>
+  </svg>
+  <p class="from">عيّنة من كتاب «احسبها في ثواني — 50 حيلة حسابية»<br>القاعدة، مثال محلول، و3 تمارين لكل حيلة. الحلول آخر الملف.</p>
+</section>
+
+<!-- 2 intro -->
+<section class="page intro">
+  <h2>قبل ما تبدأ</h2>
+  <p>كل حيلة هنا تختصر عملية تسويها كل يوم: فاتورة، نسبة خصم، ضرب سريع. ما تحتاج تحفظ شي، تحتاج تشوف النمط مرة وحدة.</p>
+  <p>الطريقة: اقرأ القاعدة، تابع المثال سطر سطر، بعدها حل التمارين الثلاثة بدون آلة حاسبة. صحّح من صفحة الحلول.</p>
+  <ul class="toc">
+    <li><span><b>1</b>الضرب في 11</span><span class="pg">3</span></li>
+    <li><span><b>2</b>النسبة المقلوبة</span><span class="pg">4</span></li>
+    <li><span><b>3</b>اشطب الأصفار</span><span class="pg">5</span></li>
+    <li><span><b>4</b>الضرب في 5</span><span class="pg">6</span></li>
+    <li><span><b>5</b>مربع عدد ينتهي بـ5</span><span class="pg">7</span></li>
+    <li><span><b>6</b>جدول 9 على أصابعك</span><span class="pg">8</span></li>
+    <li><span><b>7</b><span class="ltr">15%</span> في ثانية</span><span class="pg">9</span></li>
+    <li><span><b>✓</b>الحلول</span><span class="pg">10</span></li>
+  </ul>
+  <div class="foot"><span>احسبها في ثواني</span><span>2</span></div>
+</section>
+
+<!-- 3 trick 1 -->
+<section class="page">
+  <div class="head"><span class="num">1</span><h2>الضرب في 11<br><span class="k">لأي عدد من خانتين</span></h2></div>
+  <div class="box rule"><p class="lbl c">القاعدة</p><ol>
+    <li>افصل رقمي العدد، وخلّ بينهم فراغ.</li><li>اجمع الرقمين وحط الناتج في الفراغ.</li><li>لو الناتج 10 أو أكثر: حط آحاده في الفراغ، وزِد 1 على الرقم الأول.</li>
+  </ol></div>
+  <div class="box ex"><p class="lbl l">مثال</p>
+    <p class="big">36 × 11 = <span class="l">396</span></p>
+    <p class="steps">افصل الرقمين: <span class="ltr">3 _ 6</span><br>اجمعهم: <span class="ltr">3 + 6 = 9</span>، والنتيجة <span class="ltr">396</span><br>ومثال فيه زيادة: <span class="ltr">78 × 11</span>، المجموع <span class="ltr">7 + 8 = 15</span>، نحط 5 في الفراغ ونزيد 1 على 7، والنتيجة <span class="ltr">858</span></p>
+  </div>
+  <div class="box"><p class="lbl p">جرّبها</p><div class="try"><div><i>أ</i><b>45 × 11</b></div><div><i>ب</i><b>27 × 11</b></div><div><i>ج</i><b>86 × 11</b></div></div></div>
+  <div class="foot"><span>احسبها في ثواني</span><span>3</span></div>
+</section>
+
+<!-- 4 trick 2 -->
+<section class="page">
+  <div class="head"><span class="num">2</span><h2>النسبة المقلوبة<br><span class="k">لما تكون وحدة من النسبتين صعبة</span></h2></div>
+  <div class="box rule"><p class="lbl c">القاعدة</p><ol>
+    <li>رقم النسبة والرقم الثاني تقدر تبدّلهم، والنتيجة ما تتغير.</li><li>اختر الترتيب الأسهل واحسبه.</li>
+  </ol></div>
+  <div class="box ex"><p class="lbl l">مثال</p>
+    <p class="big">8% × 50 = 50% × 8 = <span class="l">4</span></p>
+    <p class="steps">حساب <span class="ltr">8%</span> من <span class="ltr">50</span> صعب في الراس، لكن <span class="ltr">50%</span> من <span class="ltr">8</span> هي نص الثمانية، يعني <span class="ltr">4</span></p>
+  </div>
+  <div class="box why"><p class="lbl c">ليش تشتغل؟</p>النسبة يعني "من مية"، والحالتين تساوي <span class="ltr">8 × 50 ÷ 100</span>، والضرب ما يفرق معه الترتيب.</div>
+  <div class="box"><p class="lbl p">جرّبها</p><div class="try"><div><i>أ</i><b>4% × 75</b></div><div><i>ب</i><b>16% × 25</b></div><div><i>ج</i><b>12% × 50</b></div></div></div>
+  <div class="foot"><span>احسبها في ثواني</span><span>4</span></div>
+</section>
+
+<!-- 5 trick 3 -->
+<section class="page">
+  <div class="head"><span class="num">3</span><h2>اشطب الأصفار<br><span class="k">علامة النسبة تعني: احذف صفرين</span></h2></div>
+  <div class="box rule"><p class="lbl c">القاعدة</p><ol>
+    <li>تجاهل علامة النسبة واضرب الرقمين.</li><li>احذف صفرين من الناتج، وهذي هي النسبة.</li>
+  </ol></div>
+  <div class="box ex"><p class="lbl l">مثال</p>
+    <p class="big">20% × 50 → 2 × 5 = <span class="l">10</span></p>
+    <p class="steps"><span class="ltr">20 × 50 = 1000</span>، نحذف صفرين: <span class="ltr">10</span><br>ومثال أكبر: <span class="ltr">30% × 400</span>، نضرب <span class="ltr">30 × 400 = 12000</span>، نحذف صفرين: <span class="ltr">120</span></p>
+  </div>
+  <div class="box why"><p class="lbl c">ليش تشتغل؟</p>علامة النسبة معناها "قسمة على مية"، والقسمة على مية هي نفسها حذف صفرين.</div>
+  <div class="box"><p class="lbl p">جرّبها</p><div class="try"><div><i>أ</i><b>40% × 60</b></div><div><i>ب</i><b>70% × 300</b></div><div><i>ج</i><b>25% × 80</b></div></div></div>
+  <div class="foot"><span>احسبها في ثواني</span><span>5</span></div>
+</section>
+
+<!-- 6 trick 4 -->
+<section class="page">
+  <div class="head"><span class="num">4</span><h2>الضرب في 5<br><span class="k">أسهل من جدول الخمسة</span></h2></div>
+  <div class="box rule"><p class="lbl c">القاعدة</p><ol>
+    <li>خذ نص العدد.</li><li>اضربه في 10: زِد صفر، أو حرّك الفاصلة خانة لليمين.</li>
+  </ol></div>
+  <div class="box ex"><p class="lbl l">مثال</p>
+    <p class="big">48 × 5 → 24 → <span class="l">240</span></p>
+    <p class="steps">ولو العدد فردي: <span class="ltr">37 × 5</span>، نصه <span class="ltr">18.5</span>، نحرّك الفاصلة: <span class="ltr">185</span></p>
+  </div>
+  <div class="box why"><p class="lbl c">ليش تشتغل؟</p>الخمسة نص العشرة، فالضرب في 5 هو نفس <span class="ltr">÷ 2</span> ثم <span class="ltr">× 10</span>.</div>
+  <div class="box"><p class="lbl p">جرّبها</p><div class="try"><div><i>أ</i><b>64 × 5</b></div><div><i>ب</i><b>83 × 5</b></div><div><i>ج</i><b>126 × 5</b></div></div></div>
+  <div class="foot"><span>احسبها في ثواني</span><span>6</span></div>
+</section>
+
+<!-- 7 trick 5 -->
+<section class="page">
+  <div class="head"><span class="num">5</span><h2>مربع عدد ينتهي بـ5<br><span class="k">مثل 15 و25 و35 إلى 95</span></h2></div>
+  <div class="box rule"><p class="lbl c">القاعدة</p><ol>
+    <li>خذ الرقم اللي قبل الخمسة، واضربه في الرقم اللي بعده.</li><li>اكتب 25 بعد الناتج.</li>
+  </ol></div>
+  <div class="box ex"><p class="lbl l">مثال</p>
+    <p class="big">35² → 3 × 4 = 12 → <span class="l">1225</span></p>
+    <p class="steps">ومثال ثاني: <span class="ltr">85²</span>، نضرب <span class="ltr">8 × 9 = 72</span>، ونكتب بعدها 25: <span class="ltr">7225</span></p>
+  </div>
+  <div class="box why"><p class="lbl c">ليش تشتغل؟</p>آخر رقمين دايمًا <span class="ltr">5 × 5 = 25</span>، والباقي يطلع من ضرب الرقم في اللي بعده.</div>
+  <div class="box"><p class="lbl p">جرّبها</p><div class="try"><div><i>أ</i><b>25²</b></div><div><i>ب</i><b>65²</b></div><div><i>ج</i><b>95²</b></div></div></div>
+  <div class="foot"><span>احسبها في ثواني</span><span>7</span></div>
+</section>
+
+<!-- 8 trick 6 -->
+<section class="page">
+  <div class="head"><span class="num">6</span><h2>جدول 9 على أصابعك<br><span class="k">من 9 × 1 إلى 9 × 10</span></h2></div>
+  <div class="box rule"><p class="lbl c">القاعدة</p><ol>
+    <li>افرد أصابعك العشرة قدامك، وعدّها من اليسار: من 1 إلى 10.</li><li>مثلًا <span class="ltr">9 × 7</span>: انزل الإصبع السابع.</li><li>الأصابع يسار الإصبع النازل هي العشرات، واللي يمينه هي الآحاد.</li>
+  </ol></div>
+  <div class="box ex"><p class="lbl l">مثال</p>
+    <p class="big">9 × 7 = <span class="l">63</span></p>
+    <p class="steps">نزّلت الإصبع السابع: 6 أصابع على يساره و3 على يمينه، والنتيجة <span class="ltr">63</span></p>
+  </div>
+  <div class="box why"><p class="lbl c">ليش تشتغل؟</p>كل ما تزيد 9 تزيد العشرات واحد وتنقص الآحاد واحد، وهذا بالضبط اللي يصير والإصبع النازل يتحرك.</div>
+  <div class="box"><p class="lbl p">جرّبها</p><div class="try"><div><i>أ</i><b>9 × 4</b></div><div><i>ب</i><b>9 × 8</b></div><div><i>ج</i><b>9 × 6</b></div></div></div>
+  <div class="foot"><span>احسبها في ثواني</span><span>8</span></div>
+</section>
+
+<!-- 9 trick 7 -->
+<section class="page">
+  <div class="head"><span class="num">7</span><h2><span class="ltr">15%</span> في ثانية<br><span class="k">ضريبة، بقشيش، خصم</span></h2></div>
+  <div class="box rule"><p class="lbl c">القاعدة</p><ol>
+    <li>احسب <span class="ltr">10%</span>: حرّك الفاصلة خانة لليسار.</li><li>خذ نصها، وهذي <span class="ltr">5%</span>.</li><li>اجمعهم: <span class="ltr">10% + 5% = 15%</span></li>
+  </ol></div>
+  <div class="box ex"><p class="lbl l">مثال</p>
+    <p class="big">15% × 80 → 8 + 4 = <span class="l">12</span></p>
+    <p class="steps">وتبي <span class="ltr">5%</span> بس؟ خذ نص قيمة <span class="ltr">10%</span>.<br>مثال: <span class="ltr">5% × 240 = 24 ÷ 2 = 12</span></p>
+  </div>
+  <div class="box"><p class="lbl p">جرّبها</p><div class="try"><div><i>أ</i><b>15% × 60</b></div><div><i>ب</i><b>15% × 120</b></div><div><i>ج</i><b>15% × 46</b></div></div></div>
+  <div class="foot"><span>احسبها في ثواني</span><span>9</span></div>
+</section>
+
+<!-- 10 answers -->
+<section class="page ans">
+  <h2>الحلول</h2>
+  <table>
+    <tr><td>1</td><td>الضرب في 11</td><td><i>أ</i><b>495</b><i>ب</i><b>297</b><i>ج</i><b>946</b></td></tr>
+    <tr><td>2</td><td>النسبة المقلوبة</td><td><i>أ</i><b>3</b><i>ب</i><b>4</b><i>ج</i><b>6</b></td></tr>
+    <tr><td>3</td><td>اشطب الأصفار</td><td><i>أ</i><b>24</b><i>ب</i><b>210</b><i>ج</i><b>20</b></td></tr>
+    <tr><td>4</td><td>الضرب في 5</td><td><i>أ</i><b>320</b><i>ب</i><b>415</b><i>ج</i><b>630</b></td></tr>
+    <tr><td>5</td><td>مربع ينتهي بـ5</td><td><i>أ</i><b>625</b><i>ب</i><b>4225</b><i>ج</i><b>9025</b></td></tr>
+    <tr><td>6</td><td>جدول 9</td><td><i>أ</i><b>36</b><i>ب</i><b>72</b><i>ج</i><b>54</b></td></tr>
+    <tr><td>7</td><td><span class="ltr">15%</span> في ثانية</td><td><i>أ</i><b>9</b><i>ب</i><b>18</b><i>ج</i><b>6.9</b></td></tr>
+  </table>
+  <div class="foot"><span>احسبها في ثواني</span><span>10</span></div>
+</section>
+
+<!-- 11 end -->
+<section class="page end">
+  <h2>هذي <span class="p">7</span> من <span class="c">50</span></h2>
+  <p>الكتاب الكامل «احسبها في ثواني — 50 حيلة حسابية» قيد التجهيز.<br>إذا سجّلت في الصفحة، يوصلك الخبر أول.</p>
+  <p>وحيلة جديدة كل كم يوم على إنستقرام:</p>
+  <p class="link c"><span class="ltr">@almoayad.ai</span></p>
+  <p class="link"><span class="ltr">www.alvvoayad.com/book</span></p>
+</section>
+
+</body>
+</html>

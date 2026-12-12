@@ -7,7 +7,7 @@
 import { put } from "@vercel/blob";
 
 const clean = (v, max) => String(v ?? "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, max);
-const INTERESTS = new Set(["cohort", "starter", "circle", "done-for-you"]);
+const INTERESTS = new Set(["cohort", "starter", "circle", "done-for-you", "book"]); // "book" = alvvoayad.com/book (@almoayad.ai)
 
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
