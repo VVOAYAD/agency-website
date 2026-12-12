@@ -40,3 +40,14 @@ test("no agreement text or signatures in the repo", () => {
   const files = fs.readdirSync(".", { recursive: true }).filter((f) => !String(f).startsWith("node_modules") && !String(f).startsWith(".git"));
   assert.ok(!files.some((f) => /terms\.json$|signed\.json$|ALV-AGR-.*\.json$/.test(String(f))));
 });
+
+test("signer fields: Arabic-keypad digits and spaced +968 numbers accepted, one-word name refused", async () => {
+  const { validate } = await import("../api/agree.js");
+  const base = { agree: true, abroad: true, sig: "" };
+  const ok = validate({ ...base, name: "محمد الفارسي", id: "١٢٣٤٥٦٧٨", phone: "+968 9912 3456" });
+  assert.equal(ok.errors.id, undefined); assert.equal(ok.errors.phone, undefined); assert.equal(ok.errors.name, undefined);
+  assert.equal(ok.id, "12345678"); assert.equal(ok.phone, "+96899123456");
+  assert.equal(validate({ ...base, name: "محمد الفارسي", id: "۱۲۳۴۵", phone: "٩٩١٢٣٤٥٦" }).phone, "99123456");
+  assert.ok(validate({ ...base, name: "محمد", id: "12345678", phone: "99123456" }).errors.name);
+  assert.ok(validate({ ...base, name: "محمد الفارسي", id: "12345678", phone: "99123456" }).errors.sig);
+});

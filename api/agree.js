@@ -25,6 +25,8 @@ export const NOTICE =
 export const agreeNo = (s) => String(s ?? "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 40);
 export const agreeKey = (s) => { const t = String(s ?? ""); return /^[A-Za-z0-9_-]{32,64}$/.test(t) ? t : ""; };
 const clean = (v, max) => String(v ?? "").replace(/[\u0000-\u001f\u007f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
+// Arabic keypads type ٠-٩ (or Persian ۰-۹): count them as 0-9.
+const digits = (s) => s.replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x660)).replace(/[\u06f0-\u06f9]/g, (d) => String(d.charCodeAt(0) - 0x6f0));
 const sha = (s) => crypto.createHash("sha256").update(s).digest("hex");
 const MAX_SIG = 300_000; // characters of base64: a finger signature is ~10-40 KB
 
@@ -32,6 +34,22 @@ async function read(path) {
   const r = await get(path, { access: "private", useCache: false }).catch(() => null);
   if (!r || r.statusCode !== 200 || !r.stream) return null;
   return await new Response(r.stream).text();
+}
+
+/** The signer's fields, cleaned (Arabic-keypad digits allowed), with an Arabic message per field that is wrong. */
+export function validate(src) {
+  const name = clean(src.name, 80), id = digits(clean(src.id, 20)).replace(/\s/g, ""), phone = digits(clean(src.phone, 24)).replace(/[\s-]/g, "");
+  const errors = {};
+  if (name.split(" ").filter(Boolean).length < 2) errors.name = "اكتب اسمك الكامل (الاسم الأول واسم العائلة على الأقل).";
+  if (!/^[A-Za-z0-9]{4,20}$/.test(id)) errors.id = "اكتب رقم البطاقة الشخصية أو السجل التجاري كاملًا.";
+  if (!/^\+?[0-9]{8,15}$/.test(phone)) errors.phone = "اكتب رقم هاتف صحيح.";
+  if (src.agree !== true) errors.agree = "ضع علامة الموافقة على الاتفاقية.";
+  if (src.abroad !== true) errors.abroad = "الموافقة على مكان حفظ البيانات لازمة لتشغيل النظام.";
+  const sig = String(src.sig ?? "");
+  const m = /^data:image\/png;base64,([A-Za-z0-9+/=]+)$/.exec(sig);
+  const png = m && m[1].length <= MAX_SIG ? Buffer.from(m[1], "base64") : null;
+  if (!png || png.length < 400 || png.readUInt32BE(0) !== 0x89504e47) errors.sig = "وقّع بإصبعك داخل المربع.";
+  return { name, id, phone, png, errors };
 }
 
 export default async function handler(req, res) {
@@ -59,17 +77,7 @@ export default async function handler(req, res) {
   const terms = JSON.parse(raw), hash = sha(raw);
   if (src.hash !== hash) return res.status(409).json({ error: "تغيّر نص الاتفاقية منذ فتحت الصفحة. أعد تحميلها واقرأ النص الجديد قبل التوقيع.", reload: true });
 
-  const name = clean(src.name, 80), id = clean(src.id, 20).replace(/\s/g, ""), phone = clean(src.phone, 20).replace(/[\s-]/g, "");
-  const errors = {};
-  if (name.split(" ").filter(Boolean).length < 2) errors.name = "اكتب اسمك الكامل (الاسم الأول واسم العائلة على الأقل).";
-  if (!/^[A-Za-z0-9]{4,20}$/.test(id)) errors.id = "اكتب رقم البطاقة الشخصية أو السجل التجاري (أرقام وحروف إنجليزية فقط).";
-  if (!/^\+?[0-9]{8,15}$/.test(phone)) errors.phone = "اكتب رقم هاتف صحيح.";
-  if (src.agree !== true) errors.agree = "ضع علامة الموافقة على الاتفاقية.";
-  if (src.abroad !== true) errors.abroad = "الموافقة على مكان حفظ البيانات لازمة لتشغيل النظام.";
-  const sig = String(src.sig ?? "");
-  const m = /^data:image\/png;base64,([A-Za-z0-9+/=]+)$/.exec(sig);
-  const png = m && m[1].length <= MAX_SIG ? Buffer.from(m[1], "base64") : null;
-  if (!png || png.length < 400 || png.readUInt32BE(0) !== 0x89504e47) errors.sig = "وقّع بإصبعك داخل المربع.";
+  const { name, id, phone, png, errors } = validate(src);
   if (Object.keys(errors).length) return res.status(400).json({ error: Object.values(errors)[0], errors });
 
   const fwd = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim();
