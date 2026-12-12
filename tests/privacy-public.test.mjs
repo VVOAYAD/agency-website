@@ -12,3 +12,13 @@ test("no public page or API shows his personal details", () => {
   const hits = pages.filter((p) => !/asma/i.test(p) && PERSONAL.test(readFileSync(p, "utf8").replace(/Asma Al Riyami|asmaalriyami/gi, "")));
   assert.deepEqual(hits.map((p) => p.slice(ROOT.length)), []);
 });
+
+// MD 499/2023 Art 9: the store publishes, through a link, its e-commerce licence number, contact,
+// return policy, complaints procedure and terms. The licence is business data, not personal.
+test("policy pages carry the e-commerce licence, contact and a complaints procedure", () => {
+  const read = (p) => readFileSync(join(ROOT, p), "utf8");
+  for (const p of ["refund/index.html", "terms/index.html", "privacy/index.html"]) assert.match(read(p), /L4016801/, p);
+  const refund = read("refund/index.html");
+  assert.match(refund, /الشكاوى/); assert.match(refund, /Complaints/);
+  assert.match(refund, /mailto:/); assert.match(refund, /قانون حماية المستهلك/);
+});
