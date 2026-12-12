@@ -5,6 +5,7 @@
   --glow-p:0 0 6px rgba(255,79,216,.85),0 0 22px rgba(255,79,216,.45);
 }
 *{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
 html{background:var(--bg);-webkit-text-size-adjust:100%}
 body{color:var(--ink);font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;font-size:17px;line-height:1.75;
   background:radial-gradient(1200px 600px at 85% -10%,rgba(60,240,255,.10),transparent 60%),
