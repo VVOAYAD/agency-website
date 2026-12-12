@@ -55,14 +55,8 @@ test("no relative links (served at /book with no trailing slash, they would reso
   assert.deepEqual(bad, []);
 });
 
-test("every WhatsApp CTA opens a prefilled Arabic message about the 7 tricks + waitlist", o, () => {
-  const wa = hrefs.filter((u) => /wa\.me|api\.whatsapp\.com/i.test(u));
-  assert.ok(wa.length > 0, "at least one WhatsApp CTA");
-  for (const u of wa) {
-    const text = new URL(u.replace(/&amp;/g, "&")).searchParams.get("text");
-    assert.ok(text && /[؀-ۿ]/.test(text), `prefilled Arabic text: ${u}`);
-    assert.match(text, /7|٧|سبع/, "asks for the 7 tricks");
-  }
+test("no WhatsApp number on /book (his call 2026-12-12: don't expose his number on the student funnel)", o, () => {
+  assert.doesNotMatch(html, /wa\.me|api\.whatsapp\.com|\+?968\s?\d{4}/i);
 });
 
 // No tracking on /book: his order 2026-12-12 "Make sure u dont add anything that will cost me money". Vercel Web Analytics bills per event,
