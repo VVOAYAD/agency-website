@@ -35,7 +35,9 @@ test("POST charges the BILLS amount, never the browser's", async () => {
 });
 test("a bill tied to an agreement refuses payment until the terms are accepted (no Thawani call)", async () => {
   const calls = mock(() => ({ success: true, data: { session_id: "S1" } }));
-  const { code, out } = await run("POST", { body: { no: "ALV-INV-TEST-0001" } });
+  BILLS["ALV-INV-TEST-2"] = { client: "اختبار", title: "اختبار", en: "Test", baisa: 1000, paid: null, agreement: "ALV-AGR-TEST-9" };
+  let r; try { r = await run("POST", { body: { no: "ALV-INV-TEST-2" } }); } finally { delete BILLS["ALV-INV-TEST-2"]; }
+  const { code, out } = r;
   assert.equal(code, 409); assert.equal(out.agree, true);
   assert.ok(!calls.some((c) => String(c.url).includes("checkout/session")));
 });
