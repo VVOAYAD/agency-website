@@ -9,7 +9,7 @@ import { accepted } from "./agree.js";
 export const BILLS = {
   // Alfarsi booking system: build 120.000 one time, no monthly fee (his call 12-12). The terms are accepted on this same page
   // (agreement ALV-AGR-2026-002, opened with its secret link ?t=), and the card payment is refused until they are.
-  // TEMPORARY live test of the one-link flow (12-12): remove after the test.
+  // His try of the one-link flow (12-12, link in ~/.claude/secrets/alfarsi-agreement.env): remove with ALV-AGR-TEST-0013 after he tries it.
   "ALV-INV-TEST-0001": { client: "اختبار", title: "اختبار الرابط الواحد", en: "Link test", baisa: 120000, paid: null, agreement: "ALV-AGR-TEST-0013" },
   "ALV-INV-2026-004": { client: "الفارسي", title: "نظام إدارة الحجوزات: رسوم الإنشاء (مرة واحدة)", en: "Alfarsi booking system", baisa: 120000, paid: null, agreement: "ALV-AGR-2026-002" },
 };
