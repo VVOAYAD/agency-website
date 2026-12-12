@@ -41,6 +41,7 @@ label.f{display:block;margin:0 0 14px}label.f span{display:block;color:var(--mut
 input[type=text]{width:100%;font:inherit;font-size:16px;color:#fff;background:#06060A;border:1px solid #2a2e35;border-radius:12px;padding:12px 14px;outline:none}input:focus{border-color:var(--bone)}input.ltr{direction:ltr;text-align:right}
 .check{display:flex;gap:12px;align-items:flex-start;margin:14px 0 0;cursor:pointer}.check input{flex:none;width:22px;height:22px;margin:3px 0 0;accent-color:var(--ember)}
 .notice{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);margin-top:18px;padding-top:14px}.notice p{margin:0 0 8px}
+.nw{white-space:nowrap;unicode-bidi:isolate;direction:ltr}
 .okline{font-size:.9rem;color:var(--muted);margin:14px 2px 0}
 .foot{margin-top:28px;text-align:center}
 @media (max-width:440px){.sheet{padding:24px 18px 20px}.meta{grid-template-columns:1fr 1fr}.parties{grid-template-columns:1fr}.sh-kind{font-size:1.25rem}}
@@ -58,6 +59,8 @@ input[type=text]{width:100%;font:inherit;font-size:16px;color:#fff;background:#0
 const q=new URLSearchParams(location.search),no=(q.get('no')||'').toUpperCase().replace(/[^A-Z0-9-]/g,''),ref=(q.get('ref')||'').replace(/[^A-Za-z0-9]/g,''),key=(q.get('t')||'').replace(/[^A-Za-z0-9_-]/g,'');
 const c=document.getElementById('c'),A=window.AlvvoAgree,esc=A.esc,ltr=A.ltr;
 const wa='<a href="https://wa.me/96877056051">واتساب</a>';
+// Latin codes and addresses (ALV-AGR-2026-002, x.vercel.app) stay whole instead of breaking at their hyphens
+const keep=s=>esc(s).replace(/[A-Za-z0-9][A-Za-z0-9.@\-]*[A-Za-z0-9]/g,m=>'<span class="nw">'+m+'</span>');
 const msg=(title,body)=>{c.innerHTML='<div class="card"><h2>'+esc(title)+'</h2><p>'+body+'</p></div>'};
 
 function sheet(j,terms,state){
@@ -65,7 +68,7 @@ function sheet(j,terms,state){
   const from=I?'<span class="n">ALVVO</span><br>'+esc(I.legal)+'<br>سجل تجاري '+ltr(I.cr)+'<br>'+esc(I.town)+'<br>'+ltr(I.email)
              :'<span class="n">ALVVO</span><br>سلطنة عُمان<br>'+wa;
   const chip=state==='paid'?'<span class="chip ok">مدفوعة</span>':state==='agreed'?'<span class="chip">بانتظار الدفع</span>':'<span class="chip">بانتظار الموافقة والدفع</span>';
-  const lines=(j.lines&&j.lines.length?j.lines:[{t:j.title,d:'',amount:j.amount}]).map(l=>'<tr><td><b>'+esc(l.t)+'</b>'+(l.d?'<span class="d">'+esc(l.d)+'</span>':'')+'</td><td class="num">'+ltr(l.amount)+'</td></tr>').join('');
+  const lines=(j.lines&&j.lines.length?j.lines:[{t:j.title,d:'',amount:j.amount}]).map(l=>'<tr><td><b>'+esc(l.t)+'</b>'+(l.d?'<span class="d">'+keep(l.d)+'</span>':'')+'</td><td class="num">'+ltr(l.amount)+'</td></tr>').join('');
   return '<article class="sheet">'
    +'<div class="sh-head"><div><div class="sh-brand">ALVVO</div><h1 class="sh-kind">فاتورة</h1></div>'+chip+'</div>'
    +'<div class="meta"><div><span>رقم الفاتورة</span><b class="ref">'+ltr(j.no)+'</b></div><div><span>تاريخ الإصدار</span><b>'+esc(j.date_ar||'')+'</b></div><div><span>الاستحقاق</span><b>'+(j.agreement?'عند الموافقة':'عند الاستلام')+'</b></div></div>'
@@ -74,7 +77,7 @@ function sheet(j,terms,state){
    +'<tr class="tot"><td>المبلغ المستحق</td><td class="num">'+ltr(j.amount)+'</td></tr></tbody></table>'
    +(j.words?'<p class="words">المبلغ بالحروف: '+esc(j.words)+'</p>':'')
    +'<dl class="facts"><dt>الضريبة</dt><dd>لا تُضاف ضريبة القيمة المضافة (المورّد غير مسجّل فيها).</dd>'
-   +(j.delivery?'<dt>التسليم</dt><dd>'+esc(j.delivery)+'</dd>':'')+(j.warranty?'<dt>الصيانة والضمان</dt><dd>'+esc(j.warranty)+'</dd>':'')
+   +(j.delivery?'<dt>التسليم</dt><dd>'+keep(j.delivery)+'</dd>':'')+(j.warranty?'<dt>الصيانة والضمان</dt><dd>'+esc(j.warranty)+'</dd>':'')
    +'<dt>طريقة الدفع</dt><dd>بطاقة بنكية عبر «ثواني»، أو تحويل بنكي بمرجع '+ltr(j.no)+'.</dd>'
    +(j.agreement?'<dt>الاتفاقية</dt><dd>'+ltr(j.agreement)+(state!=='open'?' · تمت الموافقة عليها':'')+'</dd>':'')+'</dl>'
    +(terms&&terms.stamp?'<div class="seal"><div><div class="who">عن ALVVO</div><div class="role">المفوَّض بالتوقيع</div><img class="sig" src="'+terms.sig+'" alt=""></div><img class="st" src="'+terms.stamp+'" alt=""></div>':'')

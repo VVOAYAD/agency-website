@@ -22,7 +22,6 @@ export const BILLS = {
   // (agreement ALV-AGR-2026-002, opened with its secret link ?t=), and the card payment is refused until they are.
   // His try of the one-link flow (12-12, link in ~/.claude/secrets/alfarsi-agreement.env): remove with ALV-AGR-TEST-0013 after he tries it.
   "ALV-INV-TEST-0001": { client: "اختبار", title: "اختبار الرابط الواحد", en: "Link test", baisa: 120000, paid: null, agreement: "ALV-AGR-TEST-0013", ...ALFARSI_LINES },
-  "ALV-INV-TEST-0002": { client: "اختبار", title: "اختبار آلي", en: "Auto test", baisa: 120000, paid: null, agreement: "ALV-AGR-TEST-0014", ...ALFARSI_LINES }, // removed after the run
   "ALV-INV-2026-004": { client: "الفارسي", title: "نظام إدارة الحجوزات: رسوم الإنشاء (مرة واحدة)", en: "Alfarsi booking system", baisa: 120000, paid: null, agreement: "ALV-AGR-2026-002", ...ALFARSI_LINES },
 };
 
