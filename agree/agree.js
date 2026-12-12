@@ -8,7 +8,8 @@
   const when = (iso) => new Date(iso).toLocaleString("ar-OM-u-nu-latn", { timeZone: "Asia/Muscat", dateStyle: "long", timeStyle: "short" });
   const ltr = (s) => `<bdi dir="ltr">${esc(s)}</bdi>`;
   let state = null;
-  if (no) document.getElementById("ref").innerHTML = ltr(no);
+  const refEl = document.getElementById("ref");
+  if (no && refEl) refEl.innerHTML = ltr(no);
 
   const fail = (title, msg) => { app.innerHTML = `<h1>${esc(title)}</h1><div class="card"><p>${msg}</p></div>`; };
 
