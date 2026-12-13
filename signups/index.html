@@ -1,0 +1,20 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>المسجّلين</title>
+<style>
+:root{--bg:#111214;--card:#1A1C1F;--line:#2A2D31;--ink:#E9E6E1;--dim:#9A9FA6;--accent:#C9A27A}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,"Segoe UI",Tahoma,sans-serif}
+main{max-width:640px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:22px;font-weight:700;margin:0 0 4px}.sub{color:var(--dim);margin:0 0 20px;font-size:15px}
+.stats{display:flex;gap:10px;margin-bottom:18px}.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-size:26px;font-variant-numeric:tabular-nums}.stat span{color:var(--dim);font-size:13px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}.tabs button{flex:1;background:none;border:1px solid var(--line);color:var(--dim);border-radius:999px;padding:8px;font:inherit;font-size:14px;cursor:pointer}
+.tabs button.on{border-color:var(--accent);color:var(--ink)}
+.row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.row .n{font-weight:700}.row .m{color:var(--dim);font-size:14px;margin-top:2px;direction:ltr;text-align:right;word-break:break-all}
+.row .t{color:var(--dim);font-size:12.5px;margin-top:4px}.row a{color:var(--accent);text-decoration:none}
+.msg{color:var(--dim);text-align:center;padding:40px 0}
+</style></head><body><main>
+<h1>المسجّلين</h1><p class="sub">صفحة خاصة لك. لا تشاركها.</p>
+<div class="stats"><div class="stat"><b id="today">–</b><span>اليوم</span></div><div class="stat"><b id="week">–</b><span>آخر ٧ أيام</span></div><div class="stat"><b id="all">–</b><span>الكل</span></div></div>
+<div class="tabs"><button class="on" data-f="book">الكتاب</button><button data-f="all">الكل</button></div>
+<div id="list"><p class="msg">لحظة…</p></div>
+</main><script src="signups.js"></script></body></html>
