@@ -34,6 +34,7 @@ h2{font-size:clamp(25px,5.2vw,34px);margin-bottom:10px}
 .pick-card:hover{border-color:var(--peach)}
 .pick-card[aria-current]{border-color:var(--ember);box-shadow:0 0 14px rgba(255,122,46,.28),inset 0 0 14px rgba(255,122,46,.08)}
 .get.web{border-top:0;padding-top:30px}
+.from{font-weight:800;font-size:19px;color:var(--peach);margin:-8px 0 20px}
 .web-h{font-size:clamp(36px,9vw,58px);margin:0 0 8px}
 
 /* hero */

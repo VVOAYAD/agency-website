@@ -35,3 +35,9 @@ test("the book signup is unchanged and carries no website fields", async () => {
 test("bots that fill the hidden field are dropped", async () => {
   const r = await send({ ...ask, company: "x" }); assert.equal(r.code, 200); assert.equal(r.entry, null);
 });
+
+test("the website price line stays off until he gives the number", async () => {
+  const { readFileSync } = await import("node:fs");
+  assert.match(readFileSync(new URL("../book/book.js", import.meta.url), "utf8"), /const WEBSITE_PRICE = "";/);
+  assert.match(readFileSync(new URL("../book/index.html", import.meta.url), "utf8"), /id="web-price" hidden><\/p>/);
+});

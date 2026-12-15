@@ -36,6 +36,11 @@
 // The two doors. #website opens the request form, anything else is the free tricks as before,
 // so old links keep working, the back button works, and a reel can link straight to /book#website.
 (() => {
+  // One price line above the request form. Empty = nothing shows. HIS WORD ONLY (asked 2026-12-15).
+  const WEBSITE_PRICE = "";
+  const price = document.getElementById("web-price");
+  price.textContent = WEBSITE_PRICE; price.hidden = !WEBSITE_PRICE;
+
   const web = document.getElementById("website"), tricks = document.getElementById("tricks");
   const view = (moved) => {
     const on = location.hash === "#website";
