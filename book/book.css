@@ -25,7 +25,7 @@ h2{font-size:clamp(25px,5.2vw,34px);margin-bottom:10px}
 /* the two doors: free tricks, or a website */
 .pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:26px 0 6px}
 .pick-q{grid-column:1/-1;font-weight:800;font-size:21px;line-height:1.4}
-.pick-card{display:grid;justify-items:start;gap:2px;padding:16px;border:1.5px solid var(--line);border-radius:18px;
+.pick-card{display:grid;justify-items:start;align-content:start;gap:2px;padding:16px;border:1.5px solid var(--line);border-radius:18px;
   background:rgba(20,16,13,.8);color:var(--ink);text-decoration:none;transition:border-color .2s ease,box-shadow .2s ease}
 .pick-card svg{width:44px;height:44px;margin-bottom:8px;fill:none;stroke:var(--stroke);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
   filter:drop-shadow(0 0 4px rgba(255,122,46,.45))}
