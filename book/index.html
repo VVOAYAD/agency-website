@@ -30,9 +30,55 @@
 <body>
 <main>
 
+  <nav class="pick" aria-label="وش تبي اليوم؟">
+    <p class="pick-q">أهلًا فيك، وش تبي اليوم؟</p>
+    <a class="pick-card" href="#tricks" data-view="tricks">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 5 H29 L37 13 V43 H13 Z"/><path d="M29 5 V13 H37"/><path d="M19 24 H31 M25 18 V30 M19 37 H31"/></svg>
+      <b>7 حيل حسابية</b><span>ملف مجاني</span>
+    </a>
+    <a class="pick-card" href="#website" data-view="website">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="8" width="38" height="32" rx="5"/><path d="M5 17 H43 M11 12.5 h.1 M16 12.5 h.1"/><path d="M12 24 H25 M12 30 H21 M31 24 H37 V33 H31 Z"/></svg>
+      <b>موقع لك</b><span>لمشروعك أو خدمتك</span>
+    </a>
+  </nav>
+
+  <section id="website" class="get web" hidden>
+    <div class="get-head">
+      <h1 class="web-h">موقع <em>لمشروعك</em></h1>
+      <p class="sub">خبرنا وش تسوي ووش تبي، ونتواصل معك.</p>
+    </div>
+
+    <div class="card">
+      <form id="request" class="form" novalidate>
+        <label>الاسم
+          <input name="name" autocomplete="name" required maxlength="80">
+        </label>
+        <label>كيف نوصلك؟ واتساب أو إيميل
+          <input name="contact" autocomplete="off" autocapitalize="none" spellcheck="false" dir="ltr" required maxlength="120">
+        </label>
+        <label>وش مشروعك؟
+          <input name="business" required maxlength="200" placeholder="مثلًا: عيادة أسنان في الرياض">
+        </label>
+        <label>وش تبي من الموقع؟
+          <input name="want" required maxlength="400" placeholder="مثلًا: الزبون يحجز موعده بنفسه">
+        </label>
+        <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" type="submit">أرسل الطلب</button>
+        <p class="fine">نستخدم بياناتك عشان نرد على طلبك فقط. <a href="/privacy">سياسة الخصوصية</a></p>
+        <p class="err" role="alert" hidden></p>
+      </form>
+
+      <div id="sent" class="done" tabindex="-1" hidden>
+        <p class="ok">وصلنا طلبك.</p>
+        <p class="sub">بنتواصل معك على <bdi id="sent-to"></bdi></p>
+        <button class="btn ghost" type="button" id="again">أرسل طلب ثاني</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="tricks">
   <section class="hero">
     <div class="hero-text">
-      <p class="chip">أهلًا فيك</p>
       <h1>خذ <span class="n">7</span> حيل حسابية <em>مجانًا</em></h1>
       <p class="lead">نفس الحيل اللي تشوفها في مقاطعنا، مكتوبة خطوة بخطوة مع تمارين وحلولها. تحسبها في راسك قبل ما تفتح الآلة الحاسبة.</p>
       <a class="btn" href="#get">أبغى الحيل السبع</a>
@@ -151,6 +197,7 @@
     </div>
     <!-- PAYMENT PLUG: when the book has a price, add it to PRODUCTS in api/checkout.js and put the buy button here. -->
   </section>
+  </div>
 
 </main>
 <footer>

@@ -5,7 +5,7 @@ const K = key || (() => { try { return localStorage.getItem("sk") || ""; } catch
 const $ = id => document.getElementById(id), list = $("list");
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const when = iso => new Date(iso).toLocaleString("ar-OM", { timeZone: "Asia/Muscat", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
-const LABEL = { book: "الكتاب", cohort: "Build", starter: "Build", circle: "Build", "done-for-you": "Build" };
+const LABEL = { book: "الكتاب", website: "موقع", cohort: "Build", starter: "Build", circle: "Build", "done-for-you": "Build" };
 let rows = [], filter = "book";
 function draw() {
   const shown = filter === "all" ? rows : rows.filter(r => r.interest === filter);
@@ -15,7 +15,7 @@ function draw() {
   $("all").textContent = shown.length;
   list.innerHTML = shown.length ? shown.map(r => {
     const wa = String(r.whatsapp || "").replace(/[^\d]/g, "");
-    return `<div class="row"><div class="n">${esc(r.name)}</div><div class="m"><a href="mailto:${esc(r.email)}">${esc(r.email)}</a>${wa ? ` · <a href="https://wa.me/${wa}">${esc(r.whatsapp)}</a>` : ""}</div><div class="t">${esc(when(r.at))} · ${esc(r.country || "")} · ${esc(LABEL[r.interest] || r.interest)}</div></div>`;
+    return `<div class="row"><div class="n">${esc(r.name)}</div><div class="m">${r.email ? `<a href="mailto:${esc(r.email)}">${esc(r.email)}</a>` : ""}${r.email && wa ? " · " : ""}${wa ? `<a href="https://wa.me/${wa}">${esc(r.whatsapp)}</a>` : ""}</div>${r.business ? `<div class="m"><bdi>${esc(r.business)}</bdi><br><bdi>${esc(r.want)}</bdi></div>` : ""}<div class="t">${esc(when(r.at))} · ${esc(r.country || "")} · ${esc(LABEL[r.interest] || r.interest)}</div></div>`;
   }).join("") : '<p class="msg">ما فيه أحد للحين.</p>';
 }
 document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { filter = b.dataset.f; document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b)); draw(); });

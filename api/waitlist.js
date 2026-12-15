@@ -17,14 +17,22 @@ export default async function handler(req, res) {
   if (body.company) return res.status(200).json({ ok: true });
 
   const name = clean(body.name, 80);
-  const email = clean(body.email, 120).toLowerCase();
-  if (!name || !/^\S+@\S+\.\S+$/.test(email)) return res.status(400).json({ error: "name and email required" });
+  // "website" = a request from alvvoayad.com/book#website: one contact field, WhatsApp or email.
+  const web = body.interest === "website";
+  const contact = clean(body.contact, 120), byMail = /^\S+@\S+\.\S+$/.test(contact);
+  const business = clean(body.business, 200), want = clean(body.want, 400);
+  if (web && (!name || !business || !want || !(byMail || /^\+?\d{8,15}$/.test(contact.replace(/[\s().-]/g, ""))))) {
+    return res.status(400).json({ error: "name, contact, business and want required" });
+  }
+  const email = clean(web ? (byMail ? contact : "") : body.email, 120).toLowerCase();
+  if (!web && (!name || !/^\S+@\S+\.\S+$/.test(email))) return res.status(400).json({ error: "name and email required" });
 
   const entry = {
     name,
     email,
-    whatsapp: clean(body.whatsapp, 30),
-    interest: INTERESTS.has(body.interest) ? body.interest : "cohort",
+    whatsapp: web ? (byMail ? "" : contact) : clean(body.whatsapp, 30),
+    ...(web && { business, want }),
+    interest: web ? "website" : INTERESTS.has(body.interest) ? body.interest : "cohort",
     at: new Date().toISOString(),
     country: req.headers["x-vercel-ip-country"] || null,
   };

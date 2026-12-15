@@ -22,8 +22,22 @@ h2{font-size:clamp(25px,5.2vw,34px);margin-bottom:10px}
   padding:10px 18px;border:1.5px solid var(--ember);border-radius:999px;background:rgba(10,9,8,.85);
   box-shadow:0 0 12px rgba(255,122,46,.25),inset 0 0 10px rgba(255,122,46,.08);margin-bottom:16px}
 
+/* the two doors: free tricks, or a website */
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:26px 0 6px}
+.pick-q{grid-column:1/-1;font-weight:800;font-size:21px;line-height:1.4}
+.pick-card{display:grid;justify-items:start;gap:2px;padding:16px;border:1.5px solid var(--line);border-radius:18px;
+  background:rgba(20,16,13,.8);color:var(--ink);text-decoration:none;transition:border-color .2s ease,box-shadow .2s ease}
+.pick-card svg{width:44px;height:44px;margin-bottom:8px;fill:none;stroke:var(--stroke);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+  filter:drop-shadow(0 0 4px rgba(255,122,46,.45))}
+.pick-card b{font-size:19px;line-height:1.4}
+.pick-card span{color:var(--dim);font-size:15px;line-height:1.5}
+.pick-card:hover{border-color:var(--peach)}
+.pick-card[aria-current]{border-color:var(--ember);box-shadow:0 0 14px rgba(255,122,46,.28),inset 0 0 14px rgba(255,122,46,.08)}
+.get.web{border-top:0;padding-top:30px}
+.web-h{font-size:clamp(36px,9vw,58px);margin:0 0 8px}
+
 /* hero */
-.hero{display:grid;gap:22px;align-items:center;padding:40px 0 28px;min-height:min(92vh,780px)}
+.hero{display:grid;gap:22px;align-items:center;padding:30px 0 28px;min-height:min(92vh,780px)}
 h1{font-size:clamp(42px,10.5vw,76px);margin:2px 0 14px}
 h1 .n{color:var(--ember);text-shadow:var(--glow)}
 h1 em{font-style:normal;color:var(--peach)}
@@ -117,6 +131,7 @@ footer a{color:var(--dim);text-decoration:none}
 footer a:hover{color:var(--peach)}
 
 @media (min-width:900px){
+  .pick{max-width:640px;padding-top:40px}
   .hero{grid-template-columns:1.05fr .95fr;gap:48px;padding-top:64px}
   .steps{grid-template-columns:repeat(3,1fr)}
   .steps li{grid-template-columns:1fr;gap:8px;padding:24px}
