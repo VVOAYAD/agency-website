@@ -60,6 +60,10 @@ Unverified: Chimera slide (r3-chimera.png is the close, not Chimera) · sound ·
 - [ ] 2026-11-11 · "for alvvoayad.com can we keep it as it but make it as professional enterprise site ?"
   - 2026-11-11 his read: "i feel a mixture of both.. keep the playful vibe and make it ultra professional" → keep the current look and playful motion; add enterprise proof (real clients + results, how-we-work steps, a for-companies contact route) and calm the layout (more air, cleaner hierarchy). Run spark first; show a mockup before building.
 
+## SALES PDF — «ALVVO - What We Build» (EN + AR), OneDrive/Desktop/alvvo.ai/sales-kit
+- [x] 2026-12-18 his words (in the OLH window): "Can u make a pdf similar the ones we made for OLH but for alvvo ( like what we offer etc , so i can send it to potential clients)" + "Also send the task to a window that relates to alvvo" → EN built by the OLH window (72ab519); AR (fusha, RTL) built here 12-18.
+- [ ] STANDING: when prices are set, or the services or work on alvvoayad.com change, rebuild both PDFs in the same turn (python build.py doc-alvvo.html / doc-alvvo-ar.html). Sending it to clients is his call, never in his name.
+
 ## STORE — alvvoayad.com/store
 - [x] 2026-12-06 10:31 "i want you to build alvvoayad.com/store .. and it should be connected wiht myb thawani payment and there will be all the systems ill be selling .. first system we wil sell is the animation video creation system - work with the window millionaire on my pc to avoid contradiciotns or overlaps" — /store = catalogue (one card per system), /store/animation = Animated Video System page + thanks, Thawani checkout per product (PC branches store-delivery + store-system, reviewed + 25 tests), reel AR v2 from the PC. noindex until sellable.
 - [ ] PRICE — his word. Until then: page says «قريباً» + WhatsApp reserve, live checkout refuses. Set it in api/checkout.js PRODUCTS["animation-guide"].baisa + PRICE_OMR in store/animation/index.html + the /store card.
