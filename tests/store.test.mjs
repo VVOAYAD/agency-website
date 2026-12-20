@@ -220,3 +220,17 @@ test("sweep: unpaid stays out of the feed; a test-card order is never touched by
   const r = await sweep({ "x-key": "k".repeat(32) });
   assert.deepEqual(r.body.paid, []); assert.equal(calls.length, 1); assert.match(calls[0].url, /AVUNPAID$/);
 });
+
+// --- added after review (2026-12-20) ---
+test("live checkout refuses when the signing secret is missing, even open + file (no money without a working link)", async () => {
+  PRODUCTS["animation-guide"].open = true; const e = { ...LIVE }; delete e.DOWNLOAD_SECRET; setEnv(e); withFile(); reply({ success: true, data: { session_id: "x" } });
+  assert.equal((await buy({ product: "animation-guide" })).code, 503); assert.equal(calls.length, 0);
+});
+test("feed tells him whether the buyer saw the download page: sweep-only paid -> shown false; thanks page -> shown true", async () => {
+  setEnv({ ...LIVE, SIGNUPS_KEY: "k".repeat(32) }); withFile();
+  const at = new Date().toISOString();
+  store.set(`orders/${REF}.json`, { body: JSON.stringify({ ref: REF, product: "animation-guide", name: "Test", email: "buyer@example.com", at, sandbox: false }), uploadedAt: at });
+  reply(session({ payment_status: "paid" }));
+  let r = await sweep({ "x-key": "k".repeat(32) }); assert.equal(r.body.paid[0].shown, false);
+  await ask(); r = await sweep({ "x-key": "k".repeat(32) }); assert.equal(r.body.paid[0].shown, true);
+});

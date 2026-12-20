@@ -10,7 +10,7 @@ import { env, isSandbox, PRODUCTS } from "./checkout.js";
 const DAY = 864e5;
 export const LINK_DAYS = 7;
 const tok = () => process.env.BLOB_READ_WRITE_TOKEN;
-const secret = () => { const s = process.env.DOWNLOAD_SECRET || ""; return s.length >= 32 ? s : null; };   // no secret = no links (fail closed)
+export const secret = () => { const s = process.env.DOWNLOAD_SECRET || ""; return s.length >= 32 ? s : null; };   // no secret = no links (fail closed)
 const b64 = (s) => Buffer.from(s).toString("base64url");
 const mac = (s, k) => createHmac("sha256", k).update(s).digest("base64url");
 
@@ -64,7 +64,7 @@ export async function sendMail(o, link, deps = {}) {
 const site = (host) => (isSandbox() ? `https://${host || "localhost"}` : (process.env.SITE_URL || "https://www.alvvoayad.com"));
 
 // Ask Thawani; on "paid" -> link (+ record + email once). Never trusts anything but Thawani's own answer for this ref.
-export async function fulfil(ref, { host, deps } = {}) {
+export async function fulfil(ref, { host, deps, page } = {}) {
   const k = env();
   const r = await fetch(`${k.base}/api/v1/checkout/reference/${ref}`, { headers: { "thawani-api-key": k.secret, Accept: "application/json" } }).catch(() => null);
   if (!r) return { error: 502 };
@@ -80,6 +80,7 @@ export async function fulfil(ref, { host, deps } = {}) {
   const now = new Date().toISOString();
   const o = (await readOrder(ref)) || { ref, product, name: out.name || "", email: String(d.metadata?.["Customer email"] || ""), phone: String(d.metadata?.["Customer phone"] || ""), at: d.created_at, sandbox };
   let dirty = false;
+  if (page && !o.shownAt) { o.shownAt = now; dirty = true; }   // the buyer saw the link on the thanks page
   if (!o.paidAt) { o.paidAt = now; o.amount = d.total_amount; o.invoice = d.invoice; dirty = true; }
   if (!o.emailedAt && o.email && mailOn()) {
     o.emailedAt = now; await saveOrder(o).catch(() => {});   // mark first: two callers never both send

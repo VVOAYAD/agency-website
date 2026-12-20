@@ -8,7 +8,7 @@ export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   const ref = String(req.query.ref || "").replace(/[^A-Z0-9]/gi, "").slice(0, 40);
   if (!ref) return res.status(400).json({ error: "ref required" });
-  const o = await fulfil(ref, { host: req.headers["x-forwarded-host"] || req.headers.host });
+  const o = await fulfil(ref, { host: req.headers["x-forwarded-host"] || req.headers.host, page: true });
   if (o.error === 502) return res.status(502).json({ error: "payment check unavailable, try again" });
   if (o.error) return res.status(404).json({ error: "order not found" });
   return res.status(200).json({ paid: o.paid, status: o.status, product: o.productName, invoice: o.invoice, name: o.name,

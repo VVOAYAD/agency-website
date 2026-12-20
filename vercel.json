@@ -62,7 +62,7 @@
   "crons": [
     {
       "path": "/api/orders",
-      "schedule": "*/5 * * * *"
+      "schedule": "*/15 * * * *"
     }
   ]
 }
