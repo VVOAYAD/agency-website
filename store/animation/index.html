@@ -95,11 +95,11 @@ footer{border-top:1px solid var(--line);padding:30px 24px 50px;text-align:center
 <script>
 // THE PRICE, one place on this page (also api/checkout.js PRODUCTS["animation-guide"].baisa and the /store card).
 // null = not priced yet: shows "soon" + a WhatsApp reserve button, no payment form.
-const PRICE_OMR=null;
+const PRICE_OMR=20;   // his figure (12-06). Checkout still refuses until api/checkout.js open: true (his GO).
 const pr=PRICE_OMR?PRICE_OMR.toFixed(3):null;
 document.querySelectorAll(".pz").forEach(x=>x.innerHTML=pr?"<span class=a>"+pr+" ر.ع</span><span class=e>"+pr+" OMR</span>":"<span class=a>قريباً</span><span class=e>Soon</span>");
 document.querySelectorAll(".pay").forEach(x=>x.textContent=pr?"ادفع "+pr+" ر.ع / Pay "+pr+" OMR":"");
-if(pr){const g=document.getElementById("gcc");g.hidden=false;g.textContent="≈ "+Math.round(PRICE_OMR*9.75)+" SAR · ≈ "+Math.round(PRICE_OMR*9.55)+" AED";}
+if(pr){const g=document.getElementById("gcc");g.hidden=false;g.textContent="≈ $"+Math.round(PRICE_OMR*2.6008)+" USD · ≈ "+Math.round(PRICE_OMR*9.75)+" SAR · ≈ "+Math.round(PRICE_OMR*9.55)+" AED";}   // OMR is pegged: 1 OMR = 2.6008 USD
 else{document.getElementById("f").hidden=true;document.getElementById("wa").hidden=false;document.querySelector("#buy .note").hidden=true;document.querySelectorAll("#buy .sub").forEach(x=>x.hidden=true);document.querySelectorAll(".hero .buy,.bar .buy").forEach(b=>{b.innerHTML="<span class=a>احجز نسختك</span><span class=e>Reserve</span>"});}
 const f=document.getElementById('f'),e=document.getElementById('e');
 if(location.search.includes('cancel=1'))e.textContent='ما تم الدفع، تقدر تحاول مرة ثانية. / Payment cancelled.';
@@ -107,7 +107,9 @@ f.addEventListener('submit',async ev=>{ev.preventDefault();e.textContent='';cons
 const b=f.querySelector('button');b.disabled=true;try{const r=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});const j=await r.json();
 if(j.url){location.href=j.url;return}e.textContent=j.error||'صار خطأ، حاول مرة ثانية';}catch(x){e.textContent='صار خطأ في الاتصال، حاول مرة ثانية';}b.disabled=false;});
 const H=document.documentElement;
-document.getElementById('lang').onclick=()=>{const en=H.lang==='ar';H.lang=en?'en':'ar';H.dir=en?'ltr':'rtl'};
+const setLang=en=>{H.lang=en?'en':'ar';H.dir=en?'ltr':'rtl'};
+document.getElementById('lang').onclick=()=>setLang(H.lang==='ar');
+if(/[?&]lang=en\b/.test(location.search)||location.hash==='#en')setLang(true);   // English link for the global account: /store/animation/?lang=en
 const bar=document.getElementById('bar'),hero=document.querySelector('.hero .buy'),buy=document.getElementById('buy');
 function chk(){const a=hero.getBoundingClientRect().bottom<0,b=buy.getBoundingClientRect().top<innerHeight*.5;bar.classList.toggle('on',a&&!b)}
 addEventListener('scroll',chk,{passive:true});chk();

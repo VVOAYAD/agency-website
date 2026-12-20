@@ -1,19 +1,16 @@
-// alvvoayad.com/shop/thanks -> is this order paid? Asks Thawani directly (Get session by client_reference_id); nothing is stored here
-// and nothing in the URL is trusted except the ref used to ask. The product comes from the session's metadata, which only our
-// checkout writes. Its download link (PRODUCTS[product].file in api/checkout.js) is handed out only when Thawani says "paid",
-// and never on the sandbox keys.
-import { env, isSandbox, fileFor } from "./checkout.js";
-export { fileFor };
+// alvvoayad.com/<store page>/thanks -> is this order paid? fulfil() asks Thawani directly (Get session by client_reference_id);
+// nothing in the URL is trusted except the ref used to ask. On "paid" the buyer gets a signed download link that expires
+// (api/download.js); the order is recorded in private Blob and emailed once if a mail sender is set (api/_store.js).
+// Test keys (sandbox) only ever unlock a small test file, never a real product.
+import { fulfil } from "./_store.js";
+export { fileFor } from "./checkout.js";
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   const ref = String(req.query.ref || "").replace(/[^A-Z0-9]/gi, "").slice(0, 40);
   if (!ref) return res.status(400).json({ error: "ref required" });
-  const k = env();
-  const r = await fetch(`${k.base}/api/v1/checkout/reference/${ref}`, { headers: { "thawani-api-key": k.secret, Accept: "application/json" } }).catch(() => null);
-  if (!r) return res.status(502).json({ error: "payment check unavailable, try again" });
-  const j = await r.json().catch(() => ({})); const d = j.data;
-  if (!j.success || !d || d.client_reference_id !== ref) return res.status(404).json({ error: "order not found" });
-  const paid = d.payment_status === "paid", product = d.metadata?.product;
-  return res.status(200).json({ paid, status: d.payment_status, product: d.products?.[0]?.name, invoice: d.invoice, name: d.metadata?.["Customer name"] ?? d.metadata?.customer_name,
-    download: paid && !isSandbox(k) ? fileFor(product) : null, sandbox: isSandbox(k) || undefined });
+  const o = await fulfil(ref, { host: req.headers["x-forwarded-host"] || req.headers.host });
+  if (o.error === 502) return res.status(502).json({ error: "payment check unavailable, try again" });
+  if (o.error) return res.status(404).json({ error: "order not found" });
+  return res.status(200).json({ paid: o.paid, status: o.status, product: o.productName, invoice: o.invoice, name: o.name,
+    download: o.download || null, emailed: o.emailed, sandbox: o.sandbox || undefined });
 }
