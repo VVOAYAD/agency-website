@@ -28,7 +28,8 @@ export default async function handler(req, res) {
     let o = await readOrder(ref);
     if (!o || !!o.sandbox !== sandbox) continue;
     if (!o.paidAt && now - new Date(o.at).getTime() < 2 * DAY) { const f = await fulfil(ref, { host }); if (f.paid) o = (await readOrder(ref)) || o; }
-    if (o.paidAt) paid.push({ ref: o.ref, product: o.product, amount: o.amount, name: o.name, paidAt: o.paidAt, emailed: !!o.emailedAt, shown: !!o.shownAt, sandbox: o.sandbox || undefined });
+    // an unopened sale waits 10 min before it reaches his feed (the buyer may still be on the way to the thanks page)
+    if (o.paidAt && (o.shownAt || o.emailedAt || now - new Date(o.paidAt).getTime() > 10 * 6e4)) paid.push({ ref: o.ref, product: o.product, amount: o.amount, name: o.name, paidAt: o.paidAt, emailed: !!o.emailedAt, shown: !!o.shownAt, sandbox: o.sandbox || undefined });
   }
   return res.status(200).json({ paid: paid.sort((a, b) => a.paidAt.localeCompare(b.paidAt)) });
 }

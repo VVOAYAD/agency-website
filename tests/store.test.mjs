@@ -231,6 +231,9 @@ test("feed tells him whether the buyer saw the download page: sweep-only paid ->
   const at = new Date().toISOString();
   store.set(`orders/${REF}.json`, { body: JSON.stringify({ ref: REF, product: "animation-guide", name: "Test", email: "buyer@example.com", at, sandbox: false }), uploadedAt: at });
   reply(session({ payment_status: "paid" }));
-  let r = await sweep({ "x-key": "k".repeat(32) }); assert.equal(r.body.paid[0].shown, false);
+  let r = await sweep({ "x-key": "k".repeat(32) }); assert.deepEqual(r.body.paid, [], "fresh, unopened: not yet");
+  const o = JSON.parse(store.get(`orders/${REF}.json`).body); o.paidAt = new Date(Date.now() - 11 * 6e4).toISOString();
+  store.set(`orders/${REF}.json`, { body: JSON.stringify(o), uploadedAt: at });
+  r = await sweep({ "x-key": "k".repeat(32) }); assert.equal(r.body.paid[0].shown, false);
   await ask(); r = await sweep({ "x-key": "k".repeat(32) }); assert.equal(r.body.paid[0].shown, true);
 });
