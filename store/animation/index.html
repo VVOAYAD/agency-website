@@ -98,7 +98,7 @@ footer{border-top:1px solid var(--line);padding:30px 24px 50px;text-align:center
 const PRICE_OMR=20;   // his figure (12-06). Checkout still refuses until api/checkout.js open: true (his GO).
 const pr=PRICE_OMR?PRICE_OMR.toFixed(3):null;
 document.querySelectorAll(".pz").forEach(x=>x.innerHTML=pr?"<span class=a>"+pr+" ر.ع</span><span class=e>"+pr+" OMR</span>":"<span class=a>قريباً</span><span class=e>Soon</span>");
-document.querySelectorAll(".pay").forEach(x=>x.textContent=pr?"ادفع "+pr+" ر.ع / Pay "+pr+" OMR":"");
+document.querySelectorAll(".pay").forEach(x=>x.innerHTML=pr?"<span class=a>ادفع "+pr+" ر.ع</span><span class=e>Pay "+pr+" OMR (≈ $"+Math.round(PRICE_OMR*2.6008)+")</span>":"");
 if(pr){const g=document.getElementById("gcc");g.hidden=false;g.textContent="≈ $"+Math.round(PRICE_OMR*2.6008)+" USD · ≈ "+Math.round(PRICE_OMR*9.75)+" SAR · ≈ "+Math.round(PRICE_OMR*9.55)+" AED";}   // OMR is pegged: 1 OMR = 2.6008 USD
 else{document.getElementById("f").hidden=true;document.getElementById("wa").hidden=false;document.querySelector("#buy .note").hidden=true;document.querySelectorAll("#buy .sub").forEach(x=>x.hidden=true);document.querySelectorAll(".hero .buy,.bar .buy").forEach(b=>{b.innerHTML="<span class=a>احجز نسختك</span><span class=e>Reserve</span>"});}
 const f=document.getElementById('f'),e=document.getElementById('e');
