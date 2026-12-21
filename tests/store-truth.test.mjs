@@ -14,3 +14,11 @@ test("the refund page makes no free-setup promise, and keeps what MD 499/2023 Ar
   const r = read("refund/index.html");
   assert.doesNotMatch(r, /نساعدك ببلاش|help for free/); assert.match(r, /L4016801/); assert.match(r, /mailto:/);
 });
+test("the guide page lists all 17 steps, its proof pictures exist, and it borrows no like/sales counts", () => {
+  const p = read("store/animation/index.html");
+  assert.deepEqual([...p.matchAll(/<li><i>(\d+)<\/i>/g)].map((m) => +m[1]), Array.from({ length: 17 }, (_, i) => i + 1));
+  const imgs = [...p.matchAll(/src="\/(store\/animation\/[^"]+\.webp)"/g)].map((m) => m[1]);
+  assert.equal(imgs.length, 6);
+  for (const i of imgs) assert.ok(readFileSync(new URL("../" + i, import.meta.url)).length > 1000, i);
+  assert.doesNotMatch(p, /37[.,]7|\d+\s?K likes|إعجاب/i);   // the ×11 reel was not made with this guide
+});
