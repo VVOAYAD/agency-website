@@ -76,4 +76,7 @@ const over = (run(["--dump-dom"], { stdio: ["ignore", "pipe", "ignore"] }).toStr
 if (over !== "none") { console.error("RUNS OFF THE PAGE: " + (over || "check did not run")); if (!process.env.DRAFT) process.exit(1); }
 run(["--no-pdf-header-footer", `--print-to-pdf=${tmp}`], { stdio: "ignore" });
 fs.copyFileSync(tmp, out); try { fs.rmSync(prof, { recursive: true, force: true }); } catch {}
+// the /book page states the same counts as the file, always (his 12-24: «I want them to be in alignment with the book in my bio. So like I'm not lying»)
+const PAGE = path.join(ROOT, "book", "index.html"), W = Object.values(NUMW).join("|");
+fs.writeFileSync(PAGE, fs.readFileSync(PAGE, "utf8").replace(/\d+ حيل حسابية/g, `${N} حيل حسابية`).replace(new RegExp(`الحيل (${W})`, "g"), ALL).replace(/(<span class="n">)\d+(<\/span> حيل)/g, `$1${N}$2`).replace(/<span>\d+ صفحة<\/span>/g, `<span>${P.length} صفحة</span>`));
 console.log(`${P.length} pages · ${checked} sums checked · solutions from page ${solPage(0)} · ${Math.round(fs.statSync(out).size / 1024)} KB`);

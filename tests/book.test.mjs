@@ -71,3 +71,11 @@ test("nothing invented: no price, testimonials or download counts", o, () => {
   assert.doesNotMatch(body, /(testimonial|آراء العملاء|قالوا عن)/i, "testimonials");
   assert.doesNotMatch(body, /\d[\d,.]*\+?\s*(تحميل|طالب حمّل|download)/i, "download count");
 });
+
+test("the page states the file's real count (his 12-24: «So like I'm not lying»)", async () => {
+  const { T } = await import(new URL("tools/book-pdf/tricks.mjs", ROOT));
+  const page = readFileSync(new URL("book/index.html", ROOT), "utf8");
+  const said = [...page.matchAll(/(\d+)(?:<\/span>)? حيل حسابية/g)].map((x) => +x[1]);
+  assert.ok(said.length >= 3, "the count is stated");
+  assert.ok(said.every((n) => n === T.length), `page says ${said.join(",")}, the file has ${T.length}`);
+});
